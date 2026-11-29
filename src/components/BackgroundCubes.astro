@@ -12,13 +12,22 @@
 <canvas id="scene" aria-hidden="true"></canvas>
 
 <script>
-  // Wait for the load event, then a quiet moment: the first paint (and its LCP)
-  // is never delayed by the 3D chunk.
-  const load = () => import('../scripts/background-cubes');
-  const schedule = () =>
-    'requestIdleCallback' in window ? requestIdleCallback(load, { timeout: 4000 }) : setTimeout(load, 1500);
-  if (document.readyState === 'complete') setTimeout(schedule, 1500);
-  else addEventListener('load', () => setTimeout(schedule, 1500), { once: true });
+  // The 3D chunk loads on the first sign of a visitor (pointer, scroll, touch,
+  // key) or, failing that, a long while after `load`: the first paint, its LCP
+  // and the main thread stay free for the page itself.
+  const IDLE_FALLBACK_MS = 8000;
+  const EVENTS = ['pointermove', 'scroll', 'touchstart', 'keydown'];
+  let started = false;
+  const load = () => {
+    if (started) return;
+    started = true;
+    EVENTS.forEach((e) => removeEventListener(e, load));
+    import('../scripts/background-cubes');
+  };
+  EVENTS.forEach((e) => addEventListener(e, load, { passive: true, once: true }));
+  const fallback = () => setTimeout(load, IDLE_FALLBACK_MS);
+  if (document.readyState === 'complete') fallback();
+  else addEventListener('load', fallback, { once: true });
 </script>
 
 <style is:global>
