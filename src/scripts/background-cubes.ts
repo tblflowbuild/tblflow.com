@@ -21,11 +21,15 @@ import {
 
 const FRUSTUM_HEIGHT = 11;
 const MAX_PIXEL_RATIO = 2;
-const NARROW_PX = 820;
 const FOLLOW = 0.07;
 const POINTER_FOLLOW = 0.05;
-/** Lower than a full 1: cubes sit behind the hero headline, which must stay readable. */
-const HERO_OPACITY = 0.7;
+/** The hero group sits in the empty left margin, no longer behind text. */
+const HERO_OPACITY = 0.95;
+/** Below this width the left margin is too small: park the group on top, like on mobile. */
+const PARKED_PX = 1100;
+/** Half the width of the group on screen, in world units at scale 1. */
+const GROUP_HALF_EXTENT = 6.4;
+const HERO_SCALE = 0.82;
 const COLORS = [0x6366f1, 0x7c3aed, 0x0ea5e9, 0x06b6d4, 0x4f46e5];
 /** x, y, z, size */
 const CUBES: ReadonlyArray<readonly [number, number, number, number]> = [
@@ -82,6 +86,8 @@ function start(canvas: HTMLCanvasElement): void {
   const state = { ox: 0, oy: 0, rot: 0, spread: 0, scale: 1, opacity: 1, px: 0, py: 0 };
   const pointer = { x: 0, y: 0 };
   let first = true;
+  /** Width in px of the empty band left of the hero title (0 when unknown). */
+  let heroMargin = 0;
 
   function resize(): void {
     const w = innerWidth;
@@ -94,6 +100,8 @@ function start(canvas: HTMLCanvasElement): void {
     camera.top = FRUSTUM_HEIGHT / 2;
     camera.bottom = -FRUSTUM_HEIGHT / 2;
     camera.updateProjectionMatrix();
+    const title = document.querySelector('.intro-dark h1');
+    heroMargin = title ? Math.max(0, title.getBoundingClientRect().left) : 0;
   }
 
   /** Where the group wants to be for the current scroll position. */
@@ -102,14 +110,18 @@ function start(canvas: HTMLCanvasElement): void {
     const total = Math.max(1, document.documentElement.scrollHeight - h);
     const progress = MathUtils.clamp(scrollY / total, 0, 1);
     const hero = smooth(MathUtils.clamp(scrollY / (h * 0.9), 0, 1));
-    const narrow = innerWidth < NARROW_PX;
+    const narrow = innerWidth < PARKED_PX || heroMargin <= 0;
+    // Hero: centre the group in the left margin and shrink it to fit inside.
+    const pxPerUnit = h / FRUSTUM_HEIGHT;
+    const heroX = (heroMargin / 2 - innerWidth / 2) / pxPerUnit;
+    const heroScale = Math.min(HERO_SCALE, (heroMargin * 0.46) / (pxPerUnit * GROUP_HALF_EXTENT));
     const side = Math.sin(progress * Math.PI * 5); // alternates left/right edge
     return {
-      ox: narrow ? 0 : lerp(5.4, side * 5.2, hero),
+      ox: narrow ? 0 : lerp(heroX, side * 5.2, hero),
       oy: narrow ? lerp(3.6, 4.2, hero) : lerp(-0.2, 0.4, hero),
       rot: progress * Math.PI * 2.5,
       spread: lerp(0, 0.55, hero) + Math.abs(Math.sin(progress * Math.PI * 7)) * 0.25,
-      scale: narrow ? 0.4 : lerp(0.82, 0.68, hero),
+      scale: narrow ? 0.4 : lerp(heroScale, 0.68, hero),
       opacity: narrow ? lerp(0.3, 0.14, hero) : lerp(HERO_OPACITY, 0.5, hero),
     };
   }
