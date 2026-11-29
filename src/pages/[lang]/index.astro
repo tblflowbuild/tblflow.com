@@ -1,5 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
+import BackgroundCubes from '@/components/BackgroundCubes.astro';
 import Hero from '@/components/Hero.astro';
 import Journey from '@/components/Journey.astro';
 import PricingTable from '@/components/PricingTable.astro';
@@ -40,6 +41,7 @@ const faqSchema = FAQ.map((item) => ({
   faq={faqSchema}
   product
 >
+  <BackgroundCubes />
   <Hero locale={locale} />
 
   {/* The story in the order a company lives it, from the problem to the time
