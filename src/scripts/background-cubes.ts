@@ -25,8 +25,10 @@ const FOLLOW = 0.07;
 const POINTER_FOLLOW = 0.05;
 /** The hero group sits in the empty left margin, no longer behind text. */
 const HERO_OPACITY = 0.95;
-/** Below this width the left margin is too small: park the group on top, like on mobile. */
-const PARKED_PX = 1280;
+/** Same breakpoint as the hero layout (`lg:ml-[25%]` in Hero.astro): the margin exists only from here. */
+const MARGIN_QUERY = '(min-width: 1024px)';
+/** Narrowest margin (px) that still holds the group without touching the text. */
+const MIN_MARGIN_PX = 200;
 /** Half the width of the group on screen, in world units at scale 1. */
 const GROUP_HALF_EXTENT = 6.4;
 const HERO_SCALE = 0.82;
@@ -110,7 +112,7 @@ function start(canvas: HTMLCanvasElement): void {
     const total = Math.max(1, document.documentElement.scrollHeight - h);
     const progress = MathUtils.clamp(scrollY / total, 0, 1);
     const hero = smooth(MathUtils.clamp(scrollY / (h * 0.9), 0, 1));
-    const narrow = innerWidth < PARKED_PX || heroMargin <= 0;
+    const narrow = !matchMedia(MARGIN_QUERY).matches || heroMargin < MIN_MARGIN_PX;
     // Hero: centre the group in the left margin and shrink it to fit inside.
     const pxPerUnit = h / FRUSTUM_HEIGHT;
     const heroX = (heroMargin / 2 - innerWidth / 2) / pxPerUnit;
