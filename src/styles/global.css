@@ -54,6 +54,8 @@
   --bg: #f5f7fa;
   --bg-subtle: #eceff4;
   --bg-raised: #ffffff;
+  /* Share of a card's colour kept opaque: the rest lets the fixed cubes show through. */
+  --card-opacity: 75%;
   --fg: #111827;
   --fg-muted: #4b5565;
   --fg-subtle: #6b7487;
@@ -299,7 +301,8 @@ button.ai-gradient-bg:hover {
 }
 
 .card {
-  background-color: var(--bg-raised);
+  background-color: color-mix(in srgb, var(--bg-raised) var(--card-opacity), transparent);
+  backdrop-filter: blur(6px);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);

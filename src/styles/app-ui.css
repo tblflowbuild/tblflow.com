@@ -44,7 +44,8 @@
   overflow: hidden;
   border-radius: 14px;
   border: 1px solid var(--tf-border-high);
-  background: var(--tf-bg);
+  background: color-mix(in srgb, var(--tf-bg) var(--card-opacity, 100%), transparent);
+  backdrop-filter: blur(6px);
   color: var(--tf-fg);
   font-size: 13px;
   line-height: 1.4;
@@ -164,7 +165,7 @@
   }
 }
 .tf-canvas {
-  background-color: var(--tf-bg);
+  background-color: transparent;
   background-image: radial-gradient(var(--tf-dot) 1.4px, transparent 1.4px);
   background-size: 26px 26px;
 }
@@ -552,7 +553,9 @@
     margin: 0 auto 2rem;
     border: 1px solid var(--border-strong);
     border-radius: 24px;
-    background: var(--bg-raised);
+    background: color-mix(in srgb, var(--bg-raised) var(--card-opacity), transparent);
+    /* Strong blur: the card slid over still reads as a soft shape, never as text. */
+    backdrop-filter: blur(18px);
     box-shadow: 0 -1px 0 var(--border), 0 12px 32px rgb(17 24 39 / 0.08);
     /* One height for all, so a shorter card never lets the one beneath show below it. */
     display: flex;
