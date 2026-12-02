@@ -14,3 +14,8 @@ Point d'attention : à 1300 px la marge fait ~340 px, le groupe est donc réduit
 Fait : la bascule gauche/haut des cubes suit le point de rupture lg (1024 px) du hero et une marge minimale de 200 px (PR en brouillon).
 Reste à faire : validation de l’utilisateur sur l’aperçu de branche, puis fusion par lui.
 Point d’attention : le seuil n’est plus 1280 px ; la nav complète (xl) apparaît plus tard sans effet sur les cubes.
+
+## [2026-12-01] Audit et complétion de la doc utilisateur (PR 47) [partiel]
+Fait : 9 pages créées et 9 corrigées en 10 langues, FAQ, MCP, pricing, redirections ; carte Apps sans « authentification visiteur » ; billet du 15/11 retiré.
+Reste à faire : ClickUp reste hors Découvrir tant que le connecteur est `unlisted` dans l'app ; lien de support 404 (`support-form.ts`, dépôt de l'app) ; relecture native des traductions.
+Point d'attention : le billet de pré-production pourra revenir quand l'offre concernée (option payante du devis) sera confirmée dans le code.
