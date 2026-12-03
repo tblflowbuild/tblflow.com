@@ -90,7 +90,7 @@ Die Option pro Person und der Pool werden abonniert, sobald der kostenpflichtige
 
 ## Willkommens-Credits
 
-Ein neuer Kostenlos-Space, der ohne Start der Testphase erstellt wird, erhält einmalig 200 KI-Credits. Dieses Guthaben hat kein Ablaufdatum und kommt zum Stand der Aufladungen hinzu. Es wird nur verbraucht, wenn die von TblFlow bereitgestellte KI aktiv ist und die Zählung der Credits angewendet wird; andernfalls bleibt es ohne Wirkung.
+Ein neuer Kostenlos-Space, der ohne Start der Testphase erstellt wird, erhält einmalig 500 KI-Credits. Dieses Guthaben hat kein Ablaufdatum und kommt zum Stand der Aufladungen hinzu. Es wird nur verbraucht, wenn die von TblFlow bereitgestellte KI aktiv ist und die Zählung der Credits angewendet wird; andernfalls bleibt es ohne Wirkung.
 
 Bedingungen:
 

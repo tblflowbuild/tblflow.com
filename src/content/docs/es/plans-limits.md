@@ -90,7 +90,7 @@ La opción por usuario y la bolsa se contratan una vez activado el plan de pago.
 
 ## Crédito de bienvenida
 
-Un espacio Gratis nuevo, creado sin iniciar la prueba, recibe una única vez 200 créditos de IA. Este crédito no tiene fecha de caducidad y se suma al saldo de las recargas. Solo se gasta si la IA proporcionada por TblFlow está activa y se aplica el recuento de créditos; si no, no tiene efecto.
+Un espacio Gratis nuevo, creado sin iniciar la prueba, recibe una única vez 500 créditos de IA. Este crédito no tiene fecha de caducidad y se suma al saldo de las recargas. Solo se gasta si la IA proporcionada por TblFlow está activa y se aplica el recuento de créditos; si no, no tiene efecto.
 
 Condiciones:
 
