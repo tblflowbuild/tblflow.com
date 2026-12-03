@@ -90,7 +90,7 @@ L'opzione per utente e il pool si sottoscrivono una volta attivato il piano a pa
 
 ## Credito di benvenuto
 
-Uno spazio Gratuito nuovo, creato senza avviare la prova, riceve una sola volta 200 crediti IA. Questo credito non ha data di scadenza e si aggiunge al saldo delle ricariche. Si consuma solo se l'IA fornita da TblFlow è attiva e il conteggio dei crediti è applicato; altrimenti resta senza effetto.
+Uno spazio Gratuito nuovo, creato senza avviare la prova, riceve una sola volta 500 crediti IA. Questo credito non ha data di scadenza e si aggiunge al saldo delle ricariche. Si consuma solo se l'IA fornita da TblFlow è attiva e il conteggio dei crediti è applicato; altrimenti resta senza effetto.
 
 Condizioni:
 

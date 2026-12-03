@@ -90,7 +90,7 @@ The per-user option and the pool are subscribed to once the paid plan is active.
 
 ## Welcome credit
 
-A new Free space, created without starting the trial, receives 200 AI credits once. This credit has no expiry date and is added to the balance of top-ups. It is spent only if the AI provided by TblFlow is active and credit metering applies; otherwise, it has no effect.
+A new Free space, created without starting the trial, receives 500 AI credits once. This credit has no expiry date and is added to the balance of top-ups. It is spent only if the AI provided by TblFlow is active and credit metering applies; otherwise, it has no effect.
 
 Conditions:
 

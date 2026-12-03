@@ -90,7 +90,7 @@ Kişi başına seçenek ve ortak havuz, ücretli plan etkinleştirildikten sonra
 
 ## Karşılama kredisi
 
-Deneme başlatılmadan oluşturulan yeni bir Ücretsiz çalışma alanı, bir kez 200 yapay zekâ kredisi alır. Bu kredinin son kullanma tarihi yoktur ve yükleme kredilerinin bakiyesine eklenir. Yalnızca TblFlow'un sağladığı yapay zekâ etkinse ve kredi sayımı uygulanıyorsa harcanır; aksi halde etkisiz kalır.
+Deneme başlatılmadan oluşturulan yeni bir Ücretsiz çalışma alanı, bir kez 500 yapay zekâ kredisi alır. Bu kredinin son kullanma tarihi yoktur ve yükleme kredilerinin bakiyesine eklenir. Yalnızca TblFlow'un sağladığı yapay zekâ etkinse ve kredi sayımı uygulanıyorsa harcanır; aksi halde etkisiz kalır.
 
 Koşullar:
 

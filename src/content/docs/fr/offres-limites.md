@@ -90,7 +90,7 @@ L'option par utilisateur et le pool se souscrivent une fois le palier payant act
 
 ## Crédit d'accueil
 
-Un espace Gratuit neuf, créé sans démarrer l'essai, reçoit une seule fois 200 crédits IA. Ce crédit n'a pas de date d'expiration et il s'ajoute au solde des recharges. Il se dépense seulement si l'IA fournie par TblFlow est active et que le décompte des crédits est appliqué ; sinon, il reste sans effet.
+Un espace Gratuit neuf, créé sans démarrer l'essai, reçoit une seule fois 500 crédits IA. Ce crédit n'a pas de date d'expiration et il s'ajoute au solde des recharges. Il se dépense seulement si l'IA fournie par TblFlow est active et que le décompte des crédits est appliqué ; sinon, il reste sans effet.
 
 Conditions :
 
