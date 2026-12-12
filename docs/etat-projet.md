@@ -54,3 +54,8 @@ Point d'attention : aucun code écrit avant validation ; CSP à mettre à jour p
 - Fait : décision de Tommy, 受注 partout dans la démo (3 textes de la cartographie, PR #97).
 - Reste : en chinois, trancher 流程 ou 体验路线 pour « parcours ».
 - Attention : l'e-mail au client garde ご注文, la formule correcte quand on s'adresse au client.
+
+## [2026-12-12] Page Démo — 流程 conservé en chinois [terminé]
+- Fait : décision de Tommy, 流程 reste le mot pour « parcours » en chinois. Aucun texte modifié.
+- Reste : rien sur les traductions. Les 6 PR (#95 à #100) attendent la fusion par Tommy.
+- Attention : fusionner #95 en premier, puis les parcours, puis #96.
