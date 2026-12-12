@@ -109,9 +109,9 @@ export function GuideHint({ guide }: { guide: Guide }) {
 export function EndCard({ title, text }: { title: string; text: string }) {
   const { texts, signupUrl, restart, next, stage } = useDemo();
   const cta = useRef<HTMLAnchorElement>(null);
-  // Focus left on a control now behind the card moves to the card.
+  // Focus left in the demo window (a control now behind the card, a tab) moves to the card.
   useEffect(() => {
-    if (stage.current?.contains(document.activeElement)) cta.current?.focus({ preventScroll: true });
+    if (stage.current?.closest('.tf-demo')?.contains(document.activeElement)) cta.current?.focus({ preventScroll: true });
   }, [stage]);
   return (
     <div className="absolute inset-0 z-50 flex items-center justify-center bg-background/70 p-4 backdrop-blur-[2px]">
