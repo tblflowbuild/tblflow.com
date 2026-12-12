@@ -49,3 +49,8 @@ Point d'attention : aucun code écrit avant validation ; CSP à mettre à jour p
 - Fait : décision de Tommy, pas d'espace entre caractères latins (ou chiffres, variables, gras) et japonais. Appliqué aux 40 lignes ja de la démo (« AIチャット », « 14日間 », « {n}件 »). La branche #96 a été resynchronisée sur #95, ce qui résout le conflit dans demo.ts.
 - Reste : 受注 ou 注文, et 流程 en chinois, toujours à trancher. Le reste du site japonais n'est pas harmonisé.
 - Attention : le script de la session (ja_nospace) ne touche que les blocs ja ; le chinois garde ses espaces.
+
+## [2026-12-12] Page Démo — 受注 pour « commande » en japonais [terminé]
+- Fait : décision de Tommy, 受注 partout dans la démo (3 textes de la cartographie, PR #97).
+- Reste : en chinois, trancher 流程 ou 体验路线 pour « parcours ».
+- Attention : l'e-mail au client garde ご注文, la formule correcte quand on s'adresse au client.
