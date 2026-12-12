@@ -1,0 +1,87 @@
+/*
+ * Styles of the interactive demo, loaded by /demo only.
+ *
+ * The demo runs the app's own shadcn components (src/demo/ui), so it gets its
+ * own Tailwind pass over src/demo, with the app's tokens (tokens.css) mapped to
+ * the colour names those components use. The site's stylesheet skips src/demo
+ * (global.css), so none of this reaches the other pages.
+ */
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@source '.';
+@import 'tw-animate-css';
+@import '@fontsource-variable/inter';
+@import '@fontsource/jetbrains-mono/latin-400.css';
+@import './tokens.css';
+
+/* The site's three-state theme (global.css), not the app's `.dark` class. */
+@custom-variant dark {
+  :root[data-theme='dark'] & {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) & {
+      @slot;
+    }
+  }
+}
+
+@theme inline {
+  --color-border: hsl(var(--border));
+  --color-border-high: hsl(var(--border-high));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-warning: hsl(var(--warning));
+  --color-warning-foreground: hsl(var(--warning-foreground));
+  --color-success: hsl(var(--success));
+  --color-success-foreground: hsl(var(--success-foreground));
+  --color-info: hsl(var(--info));
+  --color-info-foreground: hsl(var(--info-foreground));
+  --color-surface: hsl(var(--surface));
+  --color-resource-table: var(--resource-table);
+  --color-resource-interface: var(--resource-interface);
+  --color-resource-automation: var(--resource-automation);
+  --color-resource-agent: var(--resource-agent);
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+  --font-app: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-app-mono: var(--font-mono);
+}
+
+/* The app's base layer (global.shadcn.css), scoped to the demo. */
+.tf-demo {
+  font-family: var(--font-app);
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+.tf-demo *,
+.tf-demo ::before,
+.tf-demo ::after {
+  border-color: hsl(var(--border));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tf-demo *,
+  .tf-demo ::before,
+  .tf-demo ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

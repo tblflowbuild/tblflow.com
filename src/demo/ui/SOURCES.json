@@ -1,0 +1,19 @@
+{
+  "commit": "983239d9b",
+  "files": {
+    "packages/ui-lib/src/shadcn/utils.ts": "utils.ts",
+    "packages/ui-lib/src/shadcn/ui/avatar.tsx": "avatar.tsx",
+    "packages/ui-lib/src/shadcn/ui/badge.tsx": "badge.tsx",
+    "packages/ui-lib/src/shadcn/ui/button.tsx": "button.tsx",
+    "packages/ui-lib/src/shadcn/ui/dropdown-menu.tsx": "dropdown-menu.tsx",
+    "packages/ui-lib/src/shadcn/ui/input.tsx": "input.tsx",
+    "packages/ui-lib/src/shadcn/ui/scroll-area.tsx": "scroll-area.tsx",
+    "packages/ui-lib/src/shadcn/ui/separator.tsx": "separator.tsx",
+    "packages/ui-lib/src/shadcn/ui/sheet.tsx": "sheet.tsx",
+    "packages/ui-lib/src/shadcn/ui/skeleton.tsx": "skeleton.tsx",
+    "packages/ui-lib/src/shadcn/ui/switch.tsx": "switch.tsx",
+    "packages/ui-lib/src/shadcn/ui/tabs.tsx": "tabs.tsx",
+    "packages/ui-lib/src/shadcn/ui/textarea.tsx": "textarea.tsx",
+    "packages/ui-lib/src/shadcn/ui/tooltip.tsx": "tooltip.tsx"
+  }
+}

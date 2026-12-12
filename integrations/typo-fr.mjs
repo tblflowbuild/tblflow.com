@@ -12,9 +12,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { frenchSpaces } from './french-spaces.mjs';
 
-const NNBSP = ' ';
-const NBSP = ' ';
+export { frenchSpaces };
+
 
 /** Elements whose content is raw text: skipped up to their closing tag. */
 const RAW_TEXT = new Set(['script', 'style', 'textarea']);
@@ -22,16 +23,6 @@ const RAW_TEXT = new Set(['script', 'style', 'textarea']);
 const LITERAL = new Set(['pre', 'code', 'kbd', 'samp']);
 
 const TAG = /<!--[\s\S]*?-->|<\/?([a-zA-Z][\w:-]*)(?:[^>"']|"[^"]*"|'[^']*')*>/g;
-
-/** The French spacing rules on one run of text (no markup inside). */
-export function frenchSpaces(text) {
-  return text
-    .replace(/ ([?!;])/g, `${NNBSP}$1`)
-    .replace(/ :/g, `${NBSP}:`)
-    .replace(/« /g, `«${NBSP}`)
-    .replace(/ »/g, `${NBSP}»`)
-    .replace(/(\d) (€|%)/g, `$1${NBSP}$2`);
-}
 
 /** Ordinary spaces the rules above would have replaced — empty when the text is clean. */
 export function violations(text) {
