@@ -8,6 +8,7 @@ import { EndCard, GuideHint, useGuide } from '../../tour';
 import { Button } from '../../ui/button';
 import { AgentTrace, Connector, NodeCard } from './Nodes';
 import { ApprovalCard, Journal, logEntries, type Draft } from './Panels';
+import { PROPS, PropertiesPanel, type PropRow } from './Properties';
 import { TEXTS } from './texts';
 import { nodeStates, useRun } from './useRun';
 
@@ -31,6 +32,8 @@ export default function Tour() {
   const guide = useGuide(useMemo(() => texts.hints.map((hint, i) => ({ target: i === 0 ? 'test' : 'approve', hint })), [texts]));
   const run = useRun(reducedMotion);
   const [showEnd, setShowEnd] = useState(false);
+  const [selected, setSelected] = useState<number | null>(null);
+  const props = useMemo(() => localize(PROPS[locale], locale), [locale]);
 
   useEffect(() => {
     if (!guide.done) return;
@@ -48,6 +51,28 @@ export default function Tour() {
     { icon: Sparkles, color: 'var(--resource-agent)', badge: ui.agent, title: texts.agent, subtitle: texts.agentSub },
     { icon: UserCheck, color: 'var(--resource-interface)', badge: ui.human, title: texts.approval, subtitle: texts.approvalSub },
     { icon: Mail, color: 'var(--resource-computer-use)', badge: ui.action, title: texts.send, subtitle: texts.sendSub },
+  ];
+  const rows: PropRow[][] = [
+    [
+      { label: props.table, value: words.tables.orders },
+      { label: props.field, value: words.fields.status },
+      { label: props.value, value: words.statuses.late },
+    ],
+    [
+      { label: props.model, value: props.modelValue },
+      { label: props.prompt, value: props.promptValue },
+      { label: props.reads, value: `${words.tables.orders}, ${words.tables.clients}` },
+    ],
+    [
+      { label: props.approver, value: approver },
+      { label: props.delay, value: props.delayValue },
+      { label: props.ifRefused, value: props.ifRefusedValue },
+    ],
+    [
+      { label: props.recipient, value: fill(props.recipientValue, { table: words.tables.clients }) },
+      { label: texts.subject, value: draft.subject },
+      { label: props.body, value: props.bodyValue },
+    ],
   ];
   const states = nodeStates(run.step, run.decision);
   const entries = logEntries(texts, run.step, run.decision, { order: orderRef, name: approver });
@@ -79,12 +104,23 @@ export default function Tour() {
           {nodes.map((node, i) => (
             <div key={i} className="flex w-full flex-col items-center">
               {i > 0 && <Connector />}
-              <NodeCard {...node} texts={texts} state={states[i]!} tour={i === 2 ? 'approval' : undefined} />
+              <NodeCard
+                {...node}
+                texts={texts}
+                state={states[i]!}
+                tour={i === 2 ? 'approval' : undefined}
+                selected={selected === i}
+                onSelect={() => setSelected(selected === i ? null : i)}
+              />
               {i === 1 && <AgentTrace step={run.step} texts={texts} />}
             </div>
           ))}
         </div>
         <div className="flex flex-col gap-3 border-t p-3 md:w-80 md:shrink-0 md:overflow-y-auto md:border-t-0 md:border-l">
+          {selected !== null && (
+            <PropertiesPanel texts={props} title={nodes[selected]!.title} rows={rows[selected]!} onClose={() => setSelected(null)} />
+          )}
+          {selected === null && run.step === 0 && <p className="text-xs text-muted-foreground">{props.hint}</p>}
           {run.step >= 4 && !run.decision && (
             <ApprovalCard texts={texts} draft={draft} onApprove={() => decide('approved')} onReject={() => decide('refused')} />
           )}
