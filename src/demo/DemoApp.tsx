@@ -25,10 +25,11 @@ function useKeepFocus(root: RefObject<HTMLDivElement>, stage: RefObject<HTMLDivE
     const observer = new MutationObserver(() => {
       if (!inside || (document.activeElement && document.activeElement !== document.body)) return;
       const guided = stage.current?.dataset.guide;
-      const target =
-        el.querySelector<HTMLElement>('[data-end-focus]') ??
-        (guided ? el.querySelector<HTMLElement>(`[data-tour="${guided}"]`) : null) ??
-        el.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]');
+      const end = el.querySelector<HTMLElement>('[data-end-focus]');
+      const next = guided ? el.querySelector<HTMLElement>(`[data-tour="${guided}"]`) : null;
+      // The guide's next target may not be there yet (an answer still coming): wait for it.
+      if (!end && guided && !next) return;
+      const target = end ?? next ?? el.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]');
       const focusable = target?.matches(FOCUSABLE) ? target : target?.querySelector<HTMLElement>(FOCUSABLE);
       (focusable ?? el.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]'))?.focus({ preventScroll: true });
     });
