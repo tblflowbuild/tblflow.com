@@ -29,3 +29,8 @@ Point d'attention : aucun code écrit avant validation ; CSP à mettre à jour p
 - Fait : les 6 PR sont ouvertes (#95 à #100, les parcours empilés sur #95). L'ensemble intégré passe le build et tous les contrôles. Captures des 4 parcours dans les 10 langues, en thème sombre et à 1440 px.
 - Reste : le panneau de propriétés du parcours Agents. Il manque aussi un test au clavier de bout en bout, le thème clair, le mode mobile hors FR/JA et une relecture des traductions (ja, ru, zh).
 - Attention : fusionner #95 en premier, puis les parcours, puis #96 (qui ouvre l'indexation). Les classes de la démo passent par la feuille du site (+5 Ko gzip sur toutes les pages).
+
+## [2026-12-12] Page Démo — clavier et thème clair [terminé]
+- Fait : les 4 parcours se font de bout en bout au clavier et s'affichent bien en thème clair. Le focus ne retombe plus en haut de la page quand le contrôle actif disparaît : il va à la carte de fin, sinon à la cible du guide, sinon à l'onglet. La carte de fin prend le focus.
+- Reste : lecteur d'écran réel non testé ; captures en thème clair prises en FR seulement.
+- Attention : le maintien du focus (useKeepFocus dans DemoApp.tsx) lit l'attribut data-guide que GuideHint pose sur la scène.
