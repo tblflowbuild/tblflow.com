@@ -65,7 +65,11 @@
   --font-app-mono: var(--font-mono);
 }
 
-/* The app's base layer (global.shadcn.css), scoped to the demo. */
+/* The app's base layer (global.shadcn.css), scoped to the demo and its portals. */
+body > [data-radix-popper-content-wrapper] {
+  font-family: var(--font-app);
+  color: hsl(var(--foreground));
+}
 .tf-demo {
   font-family: var(--font-app);
   background: hsl(var(--background));
