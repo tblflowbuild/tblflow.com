@@ -18,7 +18,10 @@ export interface Column {
 
 /** A cell is plain text, or a chip `{ label, color }` for select fields. */
 export type Cell = string | { label: string; color: string };
-export type Row = Record<string, Cell> & { id: string | number };
+export interface Row {
+  id: string | number;
+  [key: string]: Cell | number;
+}
 
 const ICON = { text: Type, select: CircleCheck, number: Hash, date: Calendar, user: User };
 const ROW_HEAD = 70;
