@@ -48,10 +48,11 @@ export function AppChrome({ segments, typeColor, mode = 'view', actions }: AppCh
           const last = i === trail.length - 1;
           return (
             <Fragment key={i}>
-              <li className="flex min-w-0 items-center" aria-current={last ? 'page' : undefined}>
+              {/* A narrow window keeps the current page only. */}
+              <li className={cn('min-w-0 items-center', last ? 'flex' : 'hidden @xl:flex')} aria-current={last ? 'page' : undefined}>
                 <b className={cn('truncate', last ? 'font-semibold' : 'font-normal text-muted-foreground')}>{label}</b>
               </li>
-              {!last && <ChevronRight aria-hidden className="size-3 shrink-0 text-muted-foreground/60" />}
+              {!last && <ChevronRight aria-hidden className="hidden size-3 shrink-0 text-muted-foreground/60 @xl:block" />}
             </Fragment>
           );
         })}

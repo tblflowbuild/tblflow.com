@@ -98,7 +98,7 @@ export default function DemoApp({ locale }: { locale: Locale }) {
     <div ref={root} className="tf-demo overflow-hidden rounded-xl border bg-card text-left shadow-xl">
       <Tabs value={active} onValueChange={(value) => setActive(value as TourId)}>
         <div className="flex items-center gap-3 border-b bg-muted px-3 py-2">
-          <span className="flex gap-1.5" aria-hidden>
+          <span className="hidden gap-1.5 sm:flex" aria-hidden>
             <i className="size-2.5 rounded-full bg-[#ff5f57]" />
             <i className="size-2.5 rounded-full bg-[#febc2e]" />
             <i className="size-2.5 rounded-full bg-[#28c840]" />
