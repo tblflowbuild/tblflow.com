@@ -25,6 +25,8 @@ export interface DemoTexts {
   simulated: string;
   /** The app's own top bar. */
   app: { map: string; view: string; automate: string; create: string; search: string };
+  /** The preview card on the home page. */
+  home: { title: string; text: string; cta: string };
 }
 
 export const DEMO: Record<Locale, DemoTexts> = {
@@ -49,6 +51,7 @@ export const DEMO: Record<Locale, DemoTexts> = {
     ctaNote: '14 jours d’essai, sans carte bancaire',
     simulated: 'Démo simulée : rien n’est enregistré ni envoyé.',
     app: { map: 'Carte', view: 'Vue', automate: 'Automatiser', create: 'Créer', search: 'Rechercher' },
+    home: { title: 'Essayez TblFlow sans créer de compte', text: 'Une base, un chat IA, des agents et la carte des processus, dans la vraie interface et sur des données fictives. Deux minutes suffisent.', cta: 'Tester la démo' },
   },
   en: {
     metaTitle: 'TblFlow interactive demo, no sign-up',
@@ -70,6 +73,7 @@ export const DEMO: Record<Locale, DemoTexts> = {
     ctaNote: '14-day trial, no credit card',
     simulated: 'Simulated demo: nothing is saved or sent.',
     app: { map: 'Map', view: 'View', automate: 'Automate', create: 'Create', search: 'Search' },
+    home: { title: 'Try TblFlow without an account', text: 'A database, AI chat, agents and the process map, in the real interface with made-up data. Two minutes is enough.', cta: 'Try the demo' },
   },
   de: {
     metaTitle: 'Interaktive TblFlow-Demo, ohne Anmeldung',
@@ -91,6 +95,7 @@ export const DEMO: Record<Locale, DemoTexts> = {
     ctaNote: '14 Tage testen, ohne Kreditkarte',
     simulated: 'Simulierte Demo: Nichts wird gespeichert oder gesendet.',
     app: { map: 'Karte', view: 'Ansicht', automate: 'Automatisieren', create: 'Erstellen', search: 'Suchen' },
+    home: { title: 'TblFlow testen, ganz ohne Konto', text: 'Datenbank, KI-Chat, Agenten und Prozesskarte in der echten Oberfläche, mit erfundenen Daten. Zwei Minuten genügen.', cta: 'Demo testen' },
   },
   es: {
     metaTitle: 'Demo interactiva de TblFlow, sin registro',
@@ -112,6 +117,7 @@ export const DEMO: Record<Locale, DemoTexts> = {
     ctaNote: '14 días de prueba, sin tarjeta',
     simulated: 'Demo simulada: no se guarda ni se envía nada.',
     app: { map: 'Mapa', view: 'Vista', automate: 'Automatizar', create: 'Crear', search: 'Buscar' },
+    home: { title: 'Pruebe TblFlow sin crear una cuenta', text: 'Una base de datos, chat con IA, agentes y el mapa de procesos, en la interfaz real y con datos ficticios. Bastan dos minutos.', cta: 'Probar la demo' },
   },
   it: {
     metaTitle: 'Demo interattiva di TblFlow, senza registrazione',
@@ -133,6 +139,7 @@ export const DEMO: Record<Locale, DemoTexts> = {
     ctaNote: '14 giorni di prova, senza carta',
     simulated: 'Demo simulata: non viene salvato né inviato nulla.',
     app: { map: 'Mappa', view: 'Vista', automate: 'Automatizza', create: 'Crea', search: 'Cerca' },
+    home: { title: 'Provi TblFlow senza creare un account', text: 'Un database, la chat IA, gli agenti e la mappa dei processi, nell\'interfaccia reale e con dati fittizi. Bastano due minuti.', cta: 'Prova la demo' },
   },
   ja: {
     metaTitle: 'TblFlow インタラクティブデモ（登録不要）',
@@ -154,6 +161,7 @@ export const DEMO: Record<Locale, DemoTexts> = {
     ctaNote: '14 日間の無料トライアル、カード不要',
     simulated: 'シミュレーションです。何も保存・送信されません。',
     app: { map: 'マップ', view: 'ビュー', automate: '自動化', create: '作成', search: '検索' },
+    home: { title: 'アカウント不要で TblFlow を試す', text: 'データベース、AIチャット、エージェント、プロセスマップを、実際の画面と架空のデータで体験できます。所要時間は2分ほどです。', cta: 'デモを試す' },
   },
   ru: {
     metaTitle: 'Интерактивное демо TblFlow без регистрации',
@@ -175,6 +183,7 @@ export const DEMO: Record<Locale, DemoTexts> = {
     ctaNote: '14 дней бесплатно, без карты',
     simulated: 'Симуляция: ничего не сохраняется и не отправляется.',
     app: { map: 'Карта', view: 'Вид', automate: 'Автоматизировать', create: 'Создать', search: 'Поиск' },
+    home: { title: 'Попробуйте TblFlow без регистрации', text: 'База данных, ИИ-чат, агенты и карта процессов в настоящем интерфейсе, на вымышленных данных. Хватит двух минут.', cta: 'Попробовать демо' },
   },
   tr: {
     metaTitle: 'TblFlow etkileşimli demo, kayıt gerekmez',
@@ -196,6 +205,7 @@ export const DEMO: Record<Locale, DemoTexts> = {
     ctaNote: '14 gün deneme, kart gerekmez',
     simulated: 'Simüle demo: hiçbir şey kaydedilmez veya gönderilmez.',
     app: { map: 'Harita', view: 'Görünüm', automate: 'Otomatikleştir', create: 'Oluştur', search: 'Ara' },
+    home: { title: 'TblFlow\'u hesap açmadan deneyin', text: 'Veritabanı, yapay zekâ sohbeti, ajanlar ve süreç haritası; gerçek arayüzde ve kurgusal verilerle. İki dakika yeter.', cta: 'Demoyu deneyin' },
   },
   uk: {
     metaTitle: 'Інтерактивне демо TblFlow без реєстрації',
@@ -217,6 +227,7 @@ export const DEMO: Record<Locale, DemoTexts> = {
     ctaNote: '14 днів безкоштовно, без картки',
     simulated: 'Симуляція: нічого не зберігається і не надсилається.',
     app: { map: 'Карта', view: 'Вигляд', automate: 'Автоматизувати', create: 'Створити', search: 'Пошук' },
+    home: { title: 'Спробуйте TblFlow без реєстрації', text: 'База даних, ШІ-чат, агенти та карта процесів у справжньому інтерфейсі, на вигаданих даних. Вистачить двох хвилин.', cta: 'Спробувати демо' },
   },
   zh: {
     metaTitle: 'TblFlow 交互式演示，无需注册',
@@ -237,5 +248,6 @@ export const DEMO: Record<Locale, DemoTexts> = {
     ctaNote: '14 天试用，无需信用卡',
     simulated: '模拟演示：不会保存或发送任何内容。',
     app: { map: '地图', view: '视图', automate: '自动化', create: '创建', search: '搜索' },
+    home: { title: '无需注册，直接试用 TblFlow', text: '在真实界面中体验数据库、AI 聊天、智能体和流程地图，数据均为虚构。两分钟就够了。', cta: '试用演示' },
   },
 };

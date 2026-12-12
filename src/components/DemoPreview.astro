@@ -1,0 +1,141 @@
+---
+/**
+ * Preview of the interactive demo, under the home page journey: a short
+ * heading and sentence, then a small coded window of the app (the Orders table
+ * of the demo's fictional company) with a button to /demo. The whole card is
+ * one link. No script: the table is plain HTML, and the data comes from the
+ * demo's own data module (data only, no React component).
+ */
+import { COMPANY, ORDERS, STATUS_COLOR, BASE_NAME } from '@/demo/data/mirabelle';
+import { DEMO } from '@/data/demo';
+import { localePath } from '@/i18n/utils';
+import { formatPrice, type Locale } from '@/config';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = DEMO[locale].home;
+const words = COMPANY[locale];
+const rows = ORDERS.slice(0, 6);
+---
+
+<section class="border-t border-[var(--border)]" aria-labelledby="demo-apercu">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+    <a
+      href={localePath(locale, 'demo')}
+      class="demo-card group grid items-center gap-8 rounded-2xl border border-[var(--border)] p-6 transition-colors hover:border-[var(--border-strong)] sm:p-8 lg:grid-cols-12 lg:gap-12"
+    >
+      <div class="lg:col-span-5">
+        <h2 id="demo-apercu" class="text-3xl font-medium text-balance sm:text-4xl">{copy.title}</h2>
+        <p class="mt-4 text-lg text-[var(--fg-muted)]">{copy.text}</p>
+        <span class="ai-gradient-bg mt-6 inline-flex h-11 items-center gap-2 rounded-lg px-5 text-base font-medium text-white">
+          {copy.cta}
+          <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">→</span>
+        </span>
+      </div>
+
+      <div class="min-w-0 lg:col-span-7" aria-hidden="true">
+        <div class="tf-app demo-window overflow-hidden rounded-xl border text-left text-sm">
+          <div class="tf-top">
+            <span class="flex gap-1.5">
+              <i class="demo-dot"></i><i class="demo-dot"></i><i class="demo-dot"></i>
+            </span>
+            <span class="tf-pill ml-2 min-w-0">
+              <span class="tf-muted">TblFlow</span>
+              <span class="tf-muted">/</span>
+              <span class="tf-muted hidden sm:inline">{BASE_NAME} /</span>
+              <b class="truncate">{words.tables.orders}</b>
+            </span>
+          </div>
+          <table class="demo-table w-full">
+            <thead>
+              <tr>
+                <th>{words.fields.client}</th>
+                <th class="hidden sm:table-cell">{words.fields.product}</th>
+                <th class="hidden text-right sm:table-cell">{words.fields.amount}</th>
+                <th>{words.fields.status}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                rows.map((order) => (
+                  <tr>
+                    <td class="truncate">{words.clients[order.client]}</td>
+                    <td class="hidden sm:table-cell">{order.product}</td>
+                    <td class="tf-mono hidden text-right tabular-nums sm:table-cell">{formatPrice(locale, order.amount)}</td>
+                    <td>
+                      <span class="demo-chip" style={`--c:${STATUS_COLOR[order.status]}`}>
+                        {words.statuses[order.status]}
+                      </span>
+                    </td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<style>
+  .demo-window {
+    background: var(--tf-bg);
+    color: var(--tf-fg);
+    border-color: var(--tf-border);
+    box-shadow: var(--tf-shadow);
+  }
+  .demo-dot {
+    display: block;
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--tf-dot);
+  }
+  .demo-table {
+    border-collapse: collapse;
+    table-layout: auto;
+  }
+  .demo-table th,
+  .demo-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--tf-border);
+    max-width: 11rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .demo-table th {
+    background: var(--tf-head);
+    color: var(--tf-muted);
+    font-weight: 500;
+    font-size: 12px;
+    text-align: left;
+  }
+  .demo-table th.text-right {
+    text-align: right;
+  }
+  .demo-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  .demo-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    color: var(--c);
+    background: color-mix(in srgb, var(--c) 12%, transparent);
+  }
+  .demo-chip::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--c);
+  }
+</style>

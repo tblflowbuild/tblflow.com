@@ -55,8 +55,7 @@ export default defineConfig({
       // gave it a bogus hreflang cluster alongside the real /fr and /en entries.
       filter: (page) => {
         const path = new URL(page).pathname.replace(/\/$/, '');
-        // /demo stays out until its tours are all published (it is noindex until then).
-        return path !== '' && !path.includes('/404') && !path.endsWith('/demo');
+        return path !== '' && !path.includes('/404');
       },
     }),
     // French non-breaking spaces (before ? ! ; :, inside « », before € and %),
