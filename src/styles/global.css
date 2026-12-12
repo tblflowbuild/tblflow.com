@@ -1,6 +1,7 @@
 @import 'tailwindcss';
-/* The demo has its own Tailwind pass (src/demo/demo.css), loaded on /demo only. */
-@source not '../demo';
+/* The interactive demo's classes (src/demo) are part of this pass; its tokens load on /demo only. */
+@import 'tw-animate-css';
+@import '../demo/theme.css';
 @import './app-ui.css';
 
 /*

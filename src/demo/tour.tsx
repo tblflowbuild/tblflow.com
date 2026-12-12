@@ -1,4 +1,4 @@
-import { useCallback, useLayoutEffect, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { RotateCcw, ArrowRight } from 'lucide-react';
 import { Button } from './ui/button';
 import { fill, useDemo } from './context';
@@ -49,6 +49,8 @@ export function GuideHint({ guide }: { guide: Guide }) {
   useLayoutEffect(() => {
     const root = stage.current;
     if (!root || !target) return setBox(null);
+    // Where keyboard focus goes if the focused control disappears (DemoApp).
+    root.dataset.guide = target;
     const measure = () => {
       const el = root.querySelector<HTMLElement>(`[data-tour="${target}"]`);
       if (!el) return setBox(null);
@@ -67,6 +69,7 @@ export function GuideHint({ guide }: { guide: Guide }) {
       observer.disconnect();
       mutations.disconnect();
       root.removeEventListener('scroll', measure, true);
+      delete root.dataset.guide;
     };
   }, [stage, target]);
 
@@ -104,13 +107,20 @@ export function GuideHint({ guide }: { guide: Guide }) {
 
 /** Last screen of a tour: what it showed, and the way to the real thing. */
 export function EndCard({ title, text }: { title: string; text: string }) {
-  const { texts, signupUrl, restart, next } = useDemo();
+  const { texts, signupUrl, restart, next, stage } = useDemo();
+  const cta = useRef<HTMLAnchorElement>(null);
+  // Focus left in the demo window (a control now behind the card, a tab) moves to the card.
+  useEffect(() => {
+    if (stage.current?.closest('.tf-demo')?.contains(document.activeElement)) cta.current?.focus({ preventScroll: true });
+  }, [stage]);
   return (
     <div className="absolute inset-0 z-50 flex items-center justify-center bg-background/70 p-4 backdrop-blur-[2px]">
       <div role="dialog" aria-labelledby="tf-demo-end" className="w-full max-w-sm rounded-xl border bg-card p-6 text-center shadow-lg">
         <h3 id="tf-demo-end" className="text-lg font-medium">{title}</h3>
         <p className="mt-2 text-sm text-muted-foreground">{text}</p>
         <a
+          ref={cta}
+          data-end-focus
           href={signupUrl}
           className="mt-5 inline-flex w-full items-center justify-center rounded-lg bg-[#4f46e5] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#4338ca] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4f46e5]"
         >

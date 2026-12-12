@@ -93,7 +93,7 @@ export const COMPANY: Record<Locale, CompanyWords> = {
     tables: { orders: '受注', clients: '顧客' },
     fields: { client: '顧客', product: '製品', amount: '金額', status: 'ステータス', due: '納期', owner: '担当者' },
     statuses: { new: '新規', production: '製作中', late: '遅延', shipped: '出荷済み', delivered: '納品済み' },
-    clients: ['ホテル革町', 'カフェ港町', 'スタジオ松林', 'ブラッスリー波止場', '柳邸', 'ギャラリー薔薇', 'カウンター北', 'ベルエール企画'],
+    clients: ['ホテル革町', 'カフェ港町', 'スタジオ松林', 'ブラッスリー波止場', '柳屋', '薔薇ギャラリー', '北のカウンター商会', 'ベルエール企画'],
     people: ['佐藤 美咲', '鈴木 大翔', '高橋 結衣', '田中 蓮'],
   },
   ru: {
@@ -122,7 +122,7 @@ export const COMPANY: Record<Locale, CompanyWords> = {
     fields: { client: '客户', product: '产品', amount: '金额', status: '状态', due: '交付日期', owner: '负责人' },
     statuses: { new: '新订单', production: '生产中', late: '已逾期', shipped: '已发货', delivered: '已交付' },
     clients: ['皮匠酒店', '港湾咖啡', '松林工作室', '码头餐酒馆', '柳园', '玫瑰画廊', '北街小铺', '贝莱尔广告'],
-    people: ['林晓雯', '王浩然', '陈思琪', '马立克'],
+    people: ['林晓雯', '王浩然', '陈思琪', '马海涛'],
   },
 };
 

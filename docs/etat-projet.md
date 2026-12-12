@@ -24,3 +24,23 @@ Point d'attention : le billet de pré-production pourra revenir quand l'offre co
 Fait : plan rédigé (docs/plans/demo-interactive-plan.md) : îlot React sur /demo, briques shadcn copiées de l'app avec script de synchro, 4 parcours scriptés, 6 PR.
 Reste à faire : validation du plan par Tommy, puis PR 1 (socle) à 6 (accueil).
 Point d'attention : aucun code écrit avant validation ; CSP à mettre à jour pour le script d'îlot.
+
+## [2026-12-12] Page Démo interactive — 6 PR (socle, Base, Chat IA, Agents, Carto, accueil) [partiel]
+- Fait : les 6 PR sont ouvertes (#95 à #100, les parcours empilés sur #95). L'ensemble intégré passe le build et tous les contrôles. Captures des 4 parcours dans les 10 langues, en thème sombre et à 1440 px.
+- Reste : le panneau de propriétés du parcours Agents. Il manque aussi un test au clavier de bout en bout, le thème clair, le mode mobile hors FR/JA et une relecture des traductions (ja, ru, zh).
+- Attention : fusionner #95 en premier, puis les parcours, puis #96 (qui ouvre l'indexation). Les classes de la démo passent par la feuille du site (+5 Ko gzip sur toutes les pages).
+
+## [2026-12-12] Page Démo — clavier et thème clair [terminé]
+- Fait : les 4 parcours se font de bout en bout au clavier et s'affichent bien en thème clair. Le focus ne retombe plus en haut de la page quand le contrôle actif disparaît : il va à la carte de fin, sinon à la cible du guide, sinon à l'onglet. La carte de fin prend le focus.
+- Reste : lecteur d'écran réel non testé ; captures en thème clair prises en FR seulement.
+- Attention : le maintien du focus (useKeepFocus dans DemoApp.tsx) lit l'attribut data-guide que GuideHint pose sur la scène.
+
+## [2026-12-12] Page Démo — mobile 390 px, 10 langues [terminé]
+- Fait : 4 parcours × 10 langues mesurés à 390 px, sans débordement de page. Barre de l'app réduite à la page courante, pastilles de fenêtre masquées et onglets resserrés sur mobile.
+- Reste : en japonais, la liste d'onglets dépasse d'1 px (invisible). Les noms de page longs restent tronqués avec « … ».
+- Attention : un libellé d'onglet plus long dans une langue refera défiler la liste d'onglets à 390 px.
+
+## [2026-12-12] Page Démo — relecture ja, ru, zh [terminé]
+- Fait : 81 corrections appliquées sur les 6 branches. En russe : accords avec les variables, calques, terminologie одобрение/имитация. En chinois : vouvoiement 您 partout, 审批 pour l'approbation, contresens 录入工具. En japonais : 自動化, titres, formule de l'e-mail. Noms fictifs peu crédibles remplacés.
+- Reste : à trancher par Tommy, l'espace entre latin et japonais (« AI チャット » ou « AIチャット »), 受注 ou 注文, et 流程 pour « parcours » en chinois. Il faut aussi aligner appUi.ts (你, オートメーション).
+- Attention : ces textes ont été relus par des agents, pas par un locuteur natif.
