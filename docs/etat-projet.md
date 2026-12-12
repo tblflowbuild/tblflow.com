@@ -34,3 +34,8 @@ Point d'attention : aucun code écrit avant validation ; CSP à mettre à jour p
 - Fait : les 4 parcours se font de bout en bout au clavier et s'affichent bien en thème clair. Le focus ne retombe plus en haut de la page quand le contrôle actif disparaît : il va à la carte de fin, sinon à la cible du guide, sinon à l'onglet. La carte de fin prend le focus.
 - Reste : lecteur d'écran réel non testé ; captures en thème clair prises en FR seulement.
 - Attention : le maintien du focus (useKeepFocus dans DemoApp.tsx) lit l'attribut data-guide que GuideHint pose sur la scène.
+
+## [2026-12-12] Page Démo — mobile 390 px, 10 langues [terminé]
+- Fait : 4 parcours × 10 langues mesurés à 390 px, sans débordement de page. Barre de l'app réduite à la page courante, pastilles de fenêtre masquées et onglets resserrés sur mobile.
+- Reste : en japonais, la liste d'onglets dépasse d'1 px (invisible). Les noms de page longs restent tronqués avec « … ».
+- Attention : un libellé d'onglet plus long dans une langue refera défiler la liste d'onglets à 390 px.
