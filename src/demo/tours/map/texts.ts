@@ -184,9 +184,9 @@ export const MAP_TEXTS: Record<Locale, MapWords> = {
     endText: 'TblFlow mappa i tuoi processi, quantifica ogni fase e individua le ridigitazioni da eliminare.',
   },
   ja: {
-    process: '注文から納品まで',
+    process: '受注から納品まで',
     mapLabel: 'プロセスのステップ',
-    steps: ['注文の受付', 'ツールへの入力', '見積もりの承認', '製作', '発送', '請求'],
+    steps: ['受注', 'ツールへの入力', '見積もりの承認', '製作', '発送', '請求'],
     tools: [['メール'], ['スプレッドシート', 'TblFlow'], ['TblFlow'], ['工房'], ['運送会社'], ['会計ソフト']],
     stepOf: 'ステップ{n} / {total}',
     details: '詳細',
@@ -202,7 +202,7 @@ export const MAP_TEXTS: Record<Locale, MapWords> = {
     recTitle: '入力を自動化する',
     recGain: '月{h}時間を削減',
     recLevel: '効果：大',
-    recText: '注文はメールで届き、手作業で再入力されています。エージェントが読み取ってテーブルに入力できます。',
+    recText: '受注データはメールで届き、手作業で再入力されています。エージェントが読み取ってテーブルに入力できます。',
     noRec: 'このステップに提案はありません。',
     hints: {
       costs: '「コスト」をクリックすると、各ステップのコストで色分けされます。',
