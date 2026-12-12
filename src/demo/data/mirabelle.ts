@@ -1,4 +1,5 @@
-import type { Locale } from '@/config';
+import { formatPrice, HREFLANG, type Locale } from '@/config';
+import type { Column, Row } from '../Grid';
 
 /**
  * The demo's one fictional company, shared by every tour: Atelier Mirabelle,
@@ -124,3 +125,30 @@ export const COMPANY: Record<Locale, CompanyWords> = {
     people: ['林晓雯', '王浩然', '陈思琪', '马立克'],
   },
 };
+
+/** A date as the grid shows it, in the visitor's language. */
+export const formatDate = (locale: Locale, iso: string): string =>
+  new Intl.DateTimeFormat(HREFLANG[locale], { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(`${iso}T12:00:00`));
+
+/** The orders table as grid columns and rows, for any tour that shows it. */
+export function ordersGrid(locale: Locale, orders: readonly Order[] = ORDERS): { columns: Column[]; rows: Row[] } {
+  const w = COMPANY[locale];
+  const columns: Column[] = [
+    { key: 'client', label: w.fields.client, kind: 'text', width: 190 },
+    { key: 'product', label: w.fields.product, kind: 'text', width: 140 },
+    { key: 'amount', label: w.fields.amount, kind: 'number', width: 110 },
+    { key: 'status', label: w.fields.status, kind: 'select', width: 150 },
+    { key: 'due', label: w.fields.due, kind: 'date', width: 140 },
+    { key: 'owner', label: w.fields.owner, kind: 'user', width: 160 },
+  ];
+  const rows: Row[] = orders.map((o) => ({
+    id: o.id,
+    client: w.clients[o.client] ?? '',
+    product: o.product,
+    amount: formatPrice(locale, o.amount),
+    status: { label: w.statuses[o.status], color: STATUS_COLOR[o.status] },
+    due: formatDate(locale, o.due),
+    owner: w.people[o.owner] ?? '',
+  }));
+  return { columns, rows };
+}
