@@ -106,7 +106,7 @@ export default function DemoApp({ locale }: { locale: Locale }) {
           {TOURS.length > 0 && (
             <TabsList aria-label={texts.toursLabel} className="max-w-full overflow-x-auto">
               {TOURS.map((tour) => (
-                <TabsTrigger key={tour.id} value={tour.id} aria-controls="tf-demo-stage" className="px-2 sm:px-3">
+                <TabsTrigger key={tour.id} value={tour.id} aria-controls="tf-demo-stage" className="px-1.5 sm:px-3">
                   {texts.tours[tour.id]}
                 </TabsTrigger>
               ))}
