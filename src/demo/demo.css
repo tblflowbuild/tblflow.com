@@ -1,0 +1,36 @@
+/*
+ * Tokens, fonts and base styles of the interactive demo, loaded by /demo only.
+ *
+ * The demo's utility classes come from the site's own Tailwind pass
+ * (global.css imports theme.css): two Tailwind outputs on one page fight over
+ * shared class names (`hidden` vs `md:flex`). What lives here is plain CSS:
+ * the app's tokens (tokens.css), its fonts, and its base layer, scoped.
+ */
+@import '@fontsource-variable/inter';
+@import '@fontsource/jetbrains-mono/latin-400.css';
+@import './tokens.css';
+
+/* The app's base layer (global.shadcn.css), scoped to the demo and its portals. */
+body > [data-radix-popper-content-wrapper] {
+  font-family: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  color: hsl(var(--foreground));
+}
+.tf-demo {
+  font-family: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+.tf-demo *,
+.tf-demo ::before,
+.tf-demo ::after {
+  border-color: hsl(var(--border));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tf-demo *,
+  .tf-demo ::before,
+  .tf-demo ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

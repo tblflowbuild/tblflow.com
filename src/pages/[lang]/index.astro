@@ -3,6 +3,7 @@ import Base from '@/layouts/Base.astro';
 import BackgroundCubes from '@/components/BackgroundCubes.astro';
 import Hero from '@/components/Hero.astro';
 import Journey from '@/components/Journey.astro';
+import DemoPreview from '@/components/DemoPreview.astro';
 import PricingTable from '@/components/PricingTable.astro';
 import Faq from '@/components/Faq.astro';
 import CtaBand from '@/components/CtaBand.astro';
@@ -48,6 +49,8 @@ const faqSchema = FAQ.map((item) => ({
       handed back to the team. The detail pages (views, surfaces, MCP,
       comparisons) are linked from the header, the footer and the pricing. */}
   <Journey locale={locale} />
+
+  <DemoPreview locale={locale} />
 
   <Testimonials locale={locale} />
 

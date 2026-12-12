@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 import typoFr from './integrations/typo-fr.mjs';
 
@@ -26,6 +27,8 @@ export default defineConfig({
   },
 
   integrations: [
+    // Only the interactive demo (src/demo) uses React, and only on /demo.
+    react({ include: ['**/src/demo/**/*.tsx'] }),
     sitemap({
       // Tell search engines every locale is a translation of the others. This
       // emits xhtml:link alternates inside the sitemap, the machine-readable
@@ -62,6 +65,8 @@ export default defineConfig({
 
   vite: {
     plugins: [tailwindcss()],
+    // React ships CommonJS: pre-bundle it, or `astro dev` cannot hydrate the demo.
+    optimizeDeps: { include: ['react', 'react-dom', 'react-dom/client', 'react/jsx-runtime', 'react/jsx-dev-runtime'] },
   },
 
   build: {
