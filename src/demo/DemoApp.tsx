@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { SIGNUP_TRIAL_URL, type Locale } from '@/config';
 import { DEMO } from '@/data/demo';
 import { DemoContext, localize, type Demo, type TourId } from './context';
@@ -6,6 +6,42 @@ import { TOURS } from './tours';
 import { Skeleton } from './ui/skeleton';
 import { Tabs, TabsList, TabsTrigger } from './ui/tabs';
 import { TooltipProvider } from './ui/tooltip';
+
+const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+/**
+ * Keyboard users keep their place: when the focused control goes away (a menu
+ * closes, a card moves, a button is disabled while the demo works, a tour
+ * restarts), focus would fall back to the top of the page. It goes instead to
+ * the end card, else to what the guide points at, else to the current tab.
+ */
+function useKeepFocus(root: RefObject<HTMLDivElement>, stage: RefObject<HTMLDivElement>) {
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    let inside = false;
+    const onFocusIn = (e: FocusEvent) => (inside = el.contains(e.target as Node));
+    const onPointerDown = (e: PointerEvent) => (inside = el.contains(e.target as Node));
+    const observer = new MutationObserver(() => {
+      if (!inside || (document.activeElement && document.activeElement !== document.body)) return;
+      const guided = stage.current?.dataset.guide;
+      const target =
+        el.querySelector<HTMLElement>('[data-end-focus]') ??
+        (guided ? el.querySelector<HTMLElement>(`[data-tour="${guided}"]`) : null) ??
+        el.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]');
+      const focusable = target?.matches(FOCUSABLE) ? target : target?.querySelector<HTMLElement>(FOCUSABLE);
+      (focusable ?? el.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]'))?.focus({ preventScroll: true });
+    });
+    observer.observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ['disabled'] });
+    document.addEventListener('focusin', onFocusIn);
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener('focusin', onFocusIn);
+      document.removeEventListener('pointerdown', onPointerDown);
+    };
+  }, [root, stage]);
+}
 
 /** Long enough to read as the app loading, short enough not to wait for it. */
 const LOADING_MS = 450;
@@ -18,6 +54,8 @@ const LOADING_MS = 450;
 export default function DemoApp({ locale }: { locale: Locale }) {
   const texts = useMemo(() => localize(DEMO[locale], locale), [locale]);
   const stage = useRef<HTMLDivElement>(null);
+  const root = useRef<HTMLDivElement>(null);
+  useKeepFocus(root, stage);
   const [active, setActive] = useState<TourId | undefined>(TOURS[0]?.id);
   const [run, setRun] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -56,7 +94,7 @@ export default function DemoApp({ locale }: { locale: Locale }) {
     : null;
 
   return (
-    <div className="tf-demo overflow-hidden rounded-xl border bg-card text-left shadow-xl">
+    <div ref={root} className="tf-demo overflow-hidden rounded-xl border bg-card text-left shadow-xl">
       <Tabs value={active} onValueChange={(value) => setActive(value as TourId)}>
         <div className="flex items-center gap-3 border-b bg-muted px-3 py-2">
           <span className="flex gap-1.5" aria-hidden>
