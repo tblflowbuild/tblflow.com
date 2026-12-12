@@ -18,7 +18,8 @@ import { useDemo } from './context';
 import { cn } from './ui/utils';
 
 /**
- * The app's top bar (nav-chrome in the app): the breadcrumb pill on the left,
+ * The app's top bar (sized on its own width, not the screen's: it also sits
+ * beside the chat panel) (nav-chrome in the app): the breadcrumb pill on the left,
  * the base actions pill, then Create, search and the avatar. The icon row is
  * the app's resource dock; it is decoration here, so it is not focusable.
  */
@@ -39,8 +40,9 @@ export function AppChrome({ segments, typeColor, mode = 'view', actions }: AppCh
   const { texts } = useDemo();
   const trail = ['TblFlow', ...segments];
   return (
+    <div className="@container">
     <header className="flex items-center gap-2 px-4 pt-3 pb-2">
-      <ol className={cn(PILL, 'min-w-0')} aria-label="breadcrumb">
+      <ol className={cn(PILL, 'min-w-0 max-w-[60%] @2xl:max-w-none')} aria-label="breadcrumb">
         {typeColor && <span className="size-1.5 shrink-0 rounded-xs" style={{ backgroundColor: typeColor }} />}
         {trail.map((label, i) => {
           const last = i === trail.length - 1;
@@ -68,15 +70,15 @@ export function AppChrome({ segments, typeColor, mode = 'view', actions }: AppCh
             </span>
           ))}
         </div>
-        <span className="hidden items-center gap-1 px-2 text-xs text-muted-foreground lg:flex" aria-hidden>
+        <span className="hidden items-center gap-1 px-2 text-xs text-muted-foreground @3xl:flex" aria-hidden>
           <Zap className="size-3.5" /> {texts.app.automate}
         </span>
-        <span className="hidden items-center gap-2.5 px-2 text-muted-foreground xl:flex" aria-hidden>
+        <span className="hidden items-center gap-2.5 px-2 text-muted-foreground @5xl:flex" aria-hidden>
           {DOCK.map((Icon, i) => (
             <Icon key={i} className="size-3.5" />
           ))}
         </span>
-        <Bell className="mx-1.5 hidden size-3.5 text-muted-foreground sm:block" aria-hidden />
+        <Bell className="mx-1.5 hidden size-3.5 text-muted-foreground @xl:block" aria-hidden />
         {actions ?? (
           <span className="flex items-center gap-1 rounded-full px-2 py-1 text-xs" aria-hidden>
             <Plus className="size-3.5" /> {texts.app.create}
@@ -89,5 +91,6 @@ export function AppChrome({ segments, typeColor, mode = 'view', actions }: AppCh
         />
       </div>
     </header>
+    </div>
   );
 }
