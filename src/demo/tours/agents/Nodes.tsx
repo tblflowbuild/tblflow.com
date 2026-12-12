@@ -24,7 +24,7 @@ export function NodeCard({ icon: Icon, color, title, subtitle, badge, state, tou
     <div
       data-tour={tour}
       className={cn(
-        'flex w-72 max-w-full items-center gap-3 rounded-lg border bg-card px-3 py-2.5 text-left shadow-sm transition-colors',
+        'flex w-80 max-w-full items-center gap-3 rounded-lg border bg-card px-3 py-2.5 text-left shadow-sm transition-colors',
         state === 'done' && 'border-success/60',
         state === 'waiting' && 'border-warning',
         state === 'refused' && 'border-destructive/60'
