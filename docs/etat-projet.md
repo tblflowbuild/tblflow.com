@@ -39,3 +39,8 @@ Point d'attention : aucun code écrit avant validation ; CSP à mettre à jour p
 - Fait : 4 parcours × 10 langues mesurés à 390 px, sans débordement de page. Barre de l'app réduite à la page courante, pastilles de fenêtre masquées et onglets resserrés sur mobile.
 - Reste : en japonais, la liste d'onglets dépasse d'1 px (invisible). Les noms de page longs restent tronqués avec « … ».
 - Attention : un libellé d'onglet plus long dans une langue refera défiler la liste d'onglets à 390 px.
+
+## [2026-12-12] Page Démo — relecture ja, ru, zh [terminé]
+- Fait : 81 corrections appliquées sur les 6 branches. En russe : accords avec les variables, calques, terminologie одобрение/имитация. En chinois : vouvoiement 您 partout, 审批 pour l'approbation, contresens 录入工具. En japonais : 自動化, titres, formule de l'e-mail. Noms fictifs peu crédibles remplacés.
+- Reste : à trancher par Tommy, l'espace entre latin et japonais (« AI チャット » ou « AIチャット »), 受注 ou 注文, et 流程 pour « parcours » en chinois. Il faut aussi aligner appUi.ts (你, オートメーション).
+- Attention : ces textes ont été relus par des agents, pas par un locuteur natif.
