@@ -137,10 +137,10 @@ export const DEMO: Record<Locale, DemoTexts> = {
   ja: {
     metaTitle: 'TblFlow インタラクティブデモ（登録不要）',
     metaDescription:
-      'ブラウザで TblFlow を体験：データベース、AI チャット、承認付きエージェント、業務プロセスマップ。サンプルデータ、アカウント不要。',
+      'ブラウザで TblFlow を体験：データベース、AI チャット、承認付きエージェント、プロセスマップ。サンプルデータ、アカウント不要。',
     breadcrumb: 'デモ',
     eyebrow: 'インタラクティブデモ',
-    title: 'アカウントなしで TblFlow をここで試す',
+    title: 'アカウント不要。ここで TblFlow を試せます',
     subtitle: '実際の画面を使った 2 分間のツアーが 4 つ。データは架空で、何も保存されません。',
     noscript: 'デモには JavaScript が必要です。TblFlow を直接お試しいただくこともできます。',
     loading: 'デモを読み込み中…',
@@ -148,11 +148,11 @@ export const DEMO: Record<Locale, DemoTexts> = {
     toursLabel: 'デモのツアー',
     tours: { base: 'ベース', chat: 'AI チャット', agents: 'エージェント', map: 'プロセスマップ' },
     step: 'ステップ {n} / {total}',
-    restart: '最初から',
+    restart: 'やり直す',
     nextTour: '次のツアー',
     cta: '無料で試す',
-    ctaNote: '14 日間の無料トライアル、カード不要',
-    simulated: 'シミュレーションです。何も保存・送信されません。',
+    ctaNote: '14 日間の無料トライアル、クレジットカード不要',
+    simulated: 'デモはシミュレーションです。何も保存・送信されません。',
     app: { map: 'マップ', view: 'ビュー', automate: '自動化', create: '作成', search: '検索' },
   },
   ru: {
@@ -173,7 +173,7 @@ export const DEMO: Record<Locale, DemoTexts> = {
     nextTour: 'Следующий сценарий',
     cta: 'Попробовать бесплатно',
     ctaNote: '14 дней бесплатно, без карты',
-    simulated: 'Симуляция: ничего не сохраняется и не отправляется.',
+    simulated: 'Имитация: ничего не сохраняется и не отправляется.',
     app: { map: 'Карта', view: 'Вид', automate: 'Автоматизировать', create: 'Создать', search: 'Поиск' },
   },
   tr: {
