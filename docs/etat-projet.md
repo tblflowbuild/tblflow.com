@@ -19,3 +19,8 @@ Point d’attention : le seuil n’est plus 1280 px ; la nav complète (xl) appa
 Fait : 9 pages créées et 9 corrigées en 10 langues, FAQ, MCP, pricing, redirections ; carte Apps sans « authentification visiteur » ; billet du 15/11 retiré.
 Reste à faire : ClickUp reste hors Découvrir tant que le connecteur est `unlisted` dans l'app ; lien de support 404 (`support-form.ts`, dépôt de l'app) ; relecture native des traductions.
 Point d'attention : le billet de pré-production pourra revenir quand l'offre concernée (option payante du devis) sera confirmée dans le code.
+
+## [2026-12-12] Page Démo interactive — plan [partiel]
+Fait : plan rédigé (docs/plans/demo-interactive-plan.md) : îlot React sur /demo, briques shadcn copiées de l'app avec script de synchro, 4 parcours scriptés, 6 PR.
+Reste à faire : validation du plan par Tommy, puis PR 1 (socle) à 6 (accueil).
+Point d'attention : aucun code écrit avant validation ; CSP à mettre à jour pour le script d'îlot.
