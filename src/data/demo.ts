@@ -248,6 +248,6 @@ export const DEMO: Record<Locale, DemoTexts> = {
     ctaNote: '14 天试用，无需信用卡',
     simulated: '模拟演示：不会保存或发送任何内容。',
     app: { map: '地图', view: '视图', automate: '自动化', create: '创建', search: '搜索' },
-    home: { title: '无需注册，直接试用 TblFlow', text: '在真实界面中体验数据库、AI 聊天、智能体和流程地图，数据均为虚构。两分钟就够了。', cta: '试用演示' },
+    home: { title: '无需注册，直接试用 TblFlow', text: '在真实界面中体验数据库、AI 对话、智能体和流程地图，数据均为虚构。两分钟就够了。', cta: '试用演示' },
   },
 };
