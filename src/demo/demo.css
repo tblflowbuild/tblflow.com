@@ -6,6 +6,9 @@
  * the colour names those components use. The site's stylesheet skips src/demo
  * (global.css), so none of this reaches the other pages.
  */
+/* Same layer order as the site's stylesheet: this file loads first, and the
+   first declaration fixes the order for the whole page. */
+@layer theme, base, components, utilities;
 @import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/utilities.css' layer(utilities) source(none);
 @source '.';
