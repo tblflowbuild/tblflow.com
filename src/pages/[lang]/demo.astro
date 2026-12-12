@@ -11,8 +11,8 @@ export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
 }
 
-/** Indexed and linked once every tour is published (it is out of the sitemap until then too). */
-const INDEXED = false;
+/** The page is open: indexed, in the sitemap, linked from the header, the footer and the home page. */
+const INDEXED = true;
 
 const locale = Astro.params.lang as Locale;
 const t = useTranslations(locale);
