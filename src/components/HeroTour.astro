@@ -83,7 +83,7 @@ const WEEKDAYS = Array.from({ length: 7 }, (_, k) =>
 );
 const GANTT_TICKS = [1, 8, 15, 22, 29].map((day) => ({
   day,
-  label: new Intl.DateTimeFormat(HREFLANG[locale], { day: 'numeric', month: 'short' }).format(new Date(2026, 9, day)),
+  label: new Intl.DateTimeFormat(HREFLANG[locale], { day: 'numeric' }).format(new Date(2026, 9, day)),
 }));
 /** Position on the October timeline, in percent. */
 const onTimeline = (day: number) => ((day - 1) / 31) * 100;
@@ -264,7 +264,7 @@ const LOG_TIMES = ['09:00', '09:01', '09:04', '09:07'];
                 </div>
                 <div class="ht-view ht-gantt" data-v="5" aria-hidden="true">
                   <div class="ht-gr is-head">
-                    <span></span>
+                    <span class="ht-cal__t">{MONTH}</span>
                     <span class="ht-gr__track">
                       {GANTT_TICKS.map((tick) => <span class="ht-tick" style={`left:${onTimeline(tick.day)}%`}>{tick.label}</span>)}
                     </span>
@@ -1170,6 +1170,13 @@ const LOG_TIMES = ['09:00', '09:01', '09:04', '09:07'];
     transform: none;
   }
 
+  /* Gallery, calendar and Gantt views (/v2 only). Six view tabs take two
+     rows on a phone, so the views start below the second row there. */
+  @media (max-width: 639px) {
+    .ht[data-ht-more] .ht-s1 .ht-view {
+      top: calc(5% + 62px);
+    }
+  }
   /* Gallery, calendar and Gantt views (/v2 only). */
   .ht-pop {
     opacity: 0;
