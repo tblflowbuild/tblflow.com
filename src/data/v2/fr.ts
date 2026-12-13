@@ -15,8 +15,8 @@ const copy: V2Copy = {
     title: 'Vos données, vos process et vos outils au même endroit. Une IA qui propose, vous qui validez.',
     subtitle:
       'TblFlow remplace l’empilement de tableurs, d’outils isolés et de ressaisies par un seul espace de travail : vous gardez la main, l’IA prépare le travail répétitif.',
-    cta: 'Essayer gratuitement',
-    ctaSecondary: 'Parler à l’équipe',
+    cta: 'Essayer gratuitement, sans carte',
+    ctaSecondary: 'Tester la démo',
   },
   pillars: [
     {
@@ -101,7 +101,7 @@ const copy: V2Copy = {
     ],
   },
   techTitle: 'Pour les équipes techniques',
-  tech: 'Chaque table est une vraie table PostgreSQL, interrogeable en SQL en lecture seule. Un serveur MCP et une API permettent de brancher vos propres outils et assistants.',
+  tech: 'Chaque table est une vraie table PostgreSQL, interrogeable en SQL en lecture seule. Un serveur MCP et une API permettent de brancher vos propres outils et assistants. L’application est construite avec NestJS et Next.js.',
   replay: "Rejouer",
   mcp: {
     connector: "TblFlow connecté (MCP)",
@@ -118,6 +118,64 @@ const copy: V2Copy = {
     labels: ["Galerie", "Calendrier", "Gantt"],
     p: "Les mêmes données se lisent en grille, kanban, formulaire, galerie, calendrier ou Gantt.",
     alt: "Un tableau de factures, puis la même table en kanban, en formulaire, en galerie, en calendrier des échéances et en diagramme de Gantt.",
+  },
+  extra: {
+    reassurance: 'Essai Essentiel de 14 jours sans carte bancaire. Le diagnostic d’un processus est gratuit.',
+    audience: 'Pensé d’abord pour les PME, utile aussi aux TPE et aux ETI. Voir pour :',
+    trust: {
+      items: [
+        'Hébergé à Vienne (Union européenne)',
+        'Accord de traitement des données (DPA)',
+        'Export standard PostgreSQL (pg_dump)',
+        'Journal d’audit et permissions fines',
+        'Auto-hébergement possible (Entreprise)',
+      ],
+      link: 'Voir la page Confiance',
+    },
+    tourTitle: 'La démarche en cinq étapes',
+    modelChoice: 'Vous choisissez le modèle : l’IA de TblFlow, en crédits, ou votre propre clé chez le fournisseur que vous préférez.',
+    keep: {
+      title: 'Ce que vous gardez',
+      items: [
+        'La relation client, la négociation et les décisions',
+        'Vos outils actuels, tant qu’ils vous servent',
+        'Vos données, exportables au format PostgreSQL standard',
+      ],
+    },
+    example: 'Exemple fictif : les montants de cet écran sont illustratifs, les vôtres se calculent avec vos volumes et vos taux.',
+    proof: {
+      title: 'Ce que TblFlow remplace',
+      before: 'Aujourd’hui',
+      after: 'Avec TblFlow',
+      rows: [
+        { before: 'Un tableur de suivi que chacun recopie', after: 'Une table unique, avec ses vues et ses droits' },
+        { before: 'Des procédures éparpillées, rarement à jour', after: 'Des documents indexés et une carte des process' },
+        { before: 'Des relances et des reports faits à la main', after: 'Des automatisations et des agents que vous validez' },
+      ],
+    },
+    start: {
+      title: 'Démarrer en quatre étapes',
+      steps: [
+        { title: 'Créez votre espace', body: 'Une adresse e-mail suffit, sans carte bancaire.' },
+        { title: 'Décrivez ou importez', body: 'Un besoin en quelques phrases, un modèle, ou vos fichiers CSV et Excel.' },
+        { title: 'Reliez vos outils', body: 'Branchez ceux que vous gardez, au rythme qui vous convient.' },
+        { title: 'Confiez une première tâche', body: 'Une automatisation ou un agent, avec votre validation avant toute action sensible.' },
+      ],
+    },
+    faq: [
+      {
+        question: 'Que se passe-t-il à la fin de l’essai ?',
+        answer: 'Sans abonnement, l’espace revient au palier Gratuit. S’il dépasse les limites du Gratuit, il passe en lecture seule ciblée : la base la plus ancienne reste modifiable, et seul le propriétaire écrit.',
+      },
+      {
+        question: 'Combien de temps faut-il pour démarrer ?',
+        answer: 'Cela dépend de votre point de départ. Un modèle ou un import de fichier donne une base utilisable dès la première séance ; cartographier les process demande de réunir vos documents et de corriger la carte proposée.',
+      },
+    ],
+    closing: {
+      title: 'Voyez ce que cela donne sur votre activité',
+      body: 'Essayez avec vos propres données, ou parlez-nous de votre besoin.',
+    },
   },
 };
 

@@ -19,6 +19,7 @@ import { APP_URL, SIGNUP_TRIAL_URL, type Locale } from '@/config';
 
 interface Props {
   locale: Locale;
+  cta?: string;
 }
 
 const { locale } = Astro.props;
@@ -94,7 +95,7 @@ const isActive = (match?: string) => Boolean(match) && current.startsWith(match!
         href={SIGNUP_TRIAL_URL}
         class="ai-gradient-bg hidden h-9 items-center rounded-lg px-3 text-sm font-medium whitespace-nowrap text-white sm:inline-flex"
       >
-        {t('nav.cta')}
+        {Astro.props.cta ?? t('nav.cta')}
       </a>
 
       {/* Mobile disclosure */}
@@ -147,7 +148,7 @@ const isActive = (match?: string) => Boolean(match) && current.startsWith(match!
               href={SIGNUP_TRIAL_URL}
               class="ai-gradient-bg mt-2 block rounded-lg px-3 py-2 text-center text-sm font-medium text-white"
             >
-              {t('nav.cta')}
+              {Astro.props.cta ?? t('nav.cta')}
             </a>
           </div>
         </div>

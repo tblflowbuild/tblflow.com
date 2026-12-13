@@ -14,6 +14,8 @@ interface Props {
   image?: string;
   ogType?: 'website' | 'article';
   noindex?: boolean;
+  /** Overrides the header's signup button text. */
+  headerCta?: string;
   breadcrumbs?: Array<{ name: string; path: string }>;
   faq?: Array<{ question: string; answer: string }>;
   article?: {
@@ -37,6 +39,7 @@ const {
   image,
   ogType,
   noindex,
+  headerCta,
   breadcrumbs,
   faq,
   article,
@@ -73,7 +76,7 @@ const {
   </head>
 
   <body class="min-h-dvh antialiased">
-    <Header locale={locale} />
+    <Header locale={locale} cta={headerCta} />
     <main id="main">
       <slot />
     </main>

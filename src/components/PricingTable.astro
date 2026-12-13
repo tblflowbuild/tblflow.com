@@ -7,9 +7,11 @@ interface Props {
   locale: Locale;
   /** The full quota grid is worth it on /pricing, too heavy on the home page. */
   showQuotas?: boolean;
+  /** One primary label across a page (/v2): replaces the signup buttons' text. */
+  signupLabel?: string;
 }
 
-const { locale, showQuotas = true } = Astro.props;
+const { locale, showQuotas = true, signupLabel } = Astro.props;
 const t = useTranslations(locale);
 ---
 
@@ -122,7 +124,7 @@ const t = useTranslations(locale);
                 : 'border border-[var(--border-strong)] hover:bg-[var(--bg-subtle)]',
             ]}
           >
-            {tier.cta[locale]}
+            {(tier.ctaHref.includes('/auth/signup') && signupLabel) || tier.cta[locale]}
           </a>
 
           <ul class="mt-6 space-y-3 text-sm">
