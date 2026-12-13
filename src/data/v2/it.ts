@@ -69,6 +69,18 @@ const copy: V2Copy = {
   },
   techTitle: 'Per i team tecnici',
   tech: 'Ogni tabella è una vera tabella PostgreSQL, interrogabile in SQL in sola lettura. Un server MCP e un’API permettono di collegare i tuoi strumenti e assistenti.',
+  replay: "Riproduci",
+  mcp: {
+    connector: "TblFlow collegato (MCP)",
+    table: "Tabella · Fatture",
+    prompt: "Quali fatture sono scadute questo mese?",
+    answer: "{{n}} fatture scadute, {{total}} in totale. Preparo i solleciti secondo la vostra procedura? Nulla parte senza la vostra approvazione.",
+  },
+  result: {
+    label: "Risultato",
+    title: "Il tempo recuperato si vede sulla mappa",
+    body: "Ogni passaggio affidato a un’automazione o a un agente fa salire la quota coperta e il guadagno stimato, a partire dai vostri volumi e tariffe.",
+  },
 };
 
 export default copy;

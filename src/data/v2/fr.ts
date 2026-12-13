@@ -102,6 +102,18 @@ const copy: V2Copy = {
   },
   techTitle: 'Pour les équipes techniques',
   tech: 'Chaque table est une vraie table PostgreSQL, interrogeable en SQL en lecture seule. Un serveur MCP et une API permettent de brancher vos propres outils et assistants.',
+  replay: "Rejouer",
+  mcp: {
+    connector: "TblFlow connecté (MCP)",
+    table: "Table · Factures",
+    prompt: "Quelles factures sont en retard ce mois-ci ?",
+    answer: "{{n}} factures en retard, {{total}} au total. Je prépare les relances selon votre procédure ? Rien ne part sans votre accord.",
+  },
+  result: {
+    label: "Résultat",
+    title: "Le temps rendu se voit sur la carte",
+    body: "Chaque étape confiée à une automatisation ou à un agent fait monter la part couverte et le gain estimé, à partir de vos propres volumes et taux.",
+  },
 };
 
 export default copy;

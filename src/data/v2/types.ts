@@ -18,5 +18,11 @@ export interface V2Copy {
   roadmap: { title: string; note: string; items: string[] };
   techTitle: string;
   tech: string;
+  /** Label of the button that replays an animated scene. */
+  replay: string;
+  /** The "Connect" scene: an assistant reads the tables through MCP. `{{n}}` and `{{total}}` are filled in. */
+  mcp: { connector: string; table: string; prompt: string; answer: string };
+  /** Heading next to the animated result scene (coverage and gain). */
+  result: { label: string; title: string; body: string };
 }
 

@@ -69,6 +69,18 @@ const copy: V2Copy = {
   },
   techTitle: 'Para los equipos técnicos',
   tech: 'Cada tabla es una tabla PostgreSQL real, consultable en SQL de solo lectura. Un servidor MCP y una API permiten conectar sus propias herramientas y asistentes.',
+  replay: "Repetir",
+  mcp: {
+    connector: "TblFlow conectado (MCP)",
+    table: "Tabla · Facturas",
+    prompt: "¿Qué facturas están vencidas este mes?",
+    answer: "{{n}} facturas vencidas, {{total}} en total. ¿Preparo los recordatorios según su procedimiento? Nada sale sin su aprobación.",
+  },
+  result: {
+    label: "Resultado",
+    title: "El tiempo recuperado se ve en el mapa",
+    body: "Cada paso confiado a una automatización o a un agente aumenta la parte cubierta y el ahorro estimado, a partir de sus propios volúmenes y tarifas.",
+  },
 };
 
 export default copy;

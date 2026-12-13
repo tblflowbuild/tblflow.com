@@ -69,6 +69,18 @@ const copy: V2Copy = {
   },
   techTitle: '面向技术团队',
   tech: '每张表都是真正的 PostgreSQL 表，可用只读 SQL 查询。MCP 服务器和 API 可接入您自己的工具和助手。',
+  replay: "重新播放",
+  mcp: {
+    connector: "TblFlow 已连接（MCP）",
+    table: "表格 · 发票",
+    prompt: "本月有哪些发票已逾期？",
+    answer: "共 {{n}} 张逾期发票，合计 {{total}}。需要我按照您的流程准备催款提醒吗？未经您批准，不会发送任何内容。",
+  },
+  result: {
+    label: "成果",
+    title: "节省的时间在地图上一目了然",
+    body: "每一个交给自动化或智能体的步骤，都会根据您自己的数量和费率，提升覆盖比例和预估收益。",
+  },
 };
 
 export default copy;

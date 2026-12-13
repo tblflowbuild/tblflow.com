@@ -69,6 +69,18 @@ const copy: V2Copy = {
   },
   techTitle: 'Teknik ekipler için',
   tech: 'Her tablo gerçek bir PostgreSQL tablosudur ve salt okunur SQL ile sorgulanabilir. Bir MCP sunucusu ve bir API, kendi araçlarınızı ve asistanlarınızı bağlamanıza olanak tanır.',
+  replay: "Yeniden oynat",
+  mcp: {
+    connector: "TblFlow bağlı (MCP)",
+    table: "Tablo · Faturalar",
+    prompt: "Bu ay hangi faturaların vadesi geçti?",
+    answer: "Vadesi geçmiş {{n}} fatura, toplam {{total}}. Prosedürünüze göre hatırlatmaları hazırlayayım mı? Onayınız olmadan hiçbir şey gönderilmez.",
+  },
+  result: {
+    label: "Sonuç",
+    title: "Kazanılan zaman haritada görünür",
+    body: "Bir otomasyona veya ajana devredilen her adım, kapsanan payı ve tahmini kazancı kendi hacim ve oranlarınıza göre artırır.",
+  },
 };
 
 export default copy;

@@ -69,6 +69,18 @@ const copy: V2Copy = {
   },
   techTitle: 'For technical teams',
   tech: 'Every table is a real PostgreSQL table, queryable in read-only SQL. An MCP server and an API let you plug in your own tools and assistants.',
+  replay: "Replay",
+  mcp: {
+    connector: "TblFlow connected (MCP)",
+    table: "Table · Invoices",
+    prompt: "Which invoices are overdue this month?",
+    answer: "{{n}} overdue invoices, {{total}} in total. Shall I prepare reminders following your procedure? Nothing goes out without your approval.",
+  },
+  result: {
+    label: "Result",
+    title: "The time you get back shows on the map",
+    body: "Every step handed to an automation or an agent raises the covered share and the estimated gain, based on your own volumes and rates.",
+  },
 };
 
 export default copy;

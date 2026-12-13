@@ -69,6 +69,18 @@ const copy: V2Copy = {
   },
   techTitle: 'Für technische Teams',
   tech: 'Jede Tabelle ist eine echte PostgreSQL-Tabelle, per SQL lesend abfragbar. Ein MCP-Server und eine API binden Ihre eigenen Tools und Assistenten an.',
+  replay: "Erneut abspielen",
+  mcp: {
+    connector: "TblFlow verbunden (MCP)",
+    table: "Tabelle · Rechnungen",
+    prompt: "Welche Rechnungen sind diesen Monat überfällig?",
+    answer: "{{n}} überfällige Rechnungen, insgesamt {{total}}. Soll ich Mahnungen nach Ihrem Ablauf vorbereiten? Nichts geht ohne Ihre Freigabe raus.",
+  },
+  result: {
+    label: "Ergebnis",
+    title: "Die gewonnene Zeit wird auf der Karte sichtbar",
+    body: "Jeder Schritt, den eine Automatisierung oder ein Agent übernimmt, erhöht den abgedeckten Anteil und den geschätzten Gewinn – auf Basis Ihrer eigenen Mengen und Sätze.",
+  },
 };
 
 export default copy;
