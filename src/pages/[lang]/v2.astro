@@ -1,0 +1,91 @@
+---
+import Base from '@/layouts/Base.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import { v2 } from '@/data/v2';
+import { localePath } from '@/i18n/utils';
+import { LOCALES, SIGNUP_TRIAL_URL, type Locale } from '@/config';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const locale = Astro.params.lang as Locale;
+const c = v2(locale);
+---
+
+<Base
+  locale={locale}
+  title={c.meta.title}
+  description={c.meta.description}
+  path={localePath(locale, 'v2')}
+  noindex
+>
+  {/* Visible marker so nobody mistakes this page for the current home. */}
+  <div class="border-b border-[var(--border)] bg-[var(--bg-subtle)]">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 text-sm sm:px-6">
+      <span class="ai-gradient-bg rounded-full px-3 py-1 text-xs font-medium text-white">{c.badge}</span>
+      <span class="text-[var(--fg-muted)]">{c.banner.text}</span>
+      <a href={localePath(locale)} class="font-medium text-[var(--color-ai-2)] hover:underline">
+        {c.banner.link} <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+
+  <section class="mx-auto max-w-6xl px-4 pb-16 pt-16 sm:px-6 sm:pt-24">
+    <h1 class="max-w-4xl text-4xl font-medium leading-tight sm:text-5xl">{c.hero.title}</h1>
+    <p class="mt-5 max-w-2xl text-lg text-[var(--fg-muted)]">{c.hero.subtitle}</p>
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+      <a href={SIGNUP_TRIAL_URL} class="ai-gradient-bg rounded-lg px-6 py-3 text-center text-base font-medium text-white">{c.hero.cta}</a>
+      <a href="mailto:contact@tblflow.com" class="rounded-lg border border-[var(--border-strong)] px-6 py-3 text-center text-base font-medium transition-colors hover:bg-[var(--bg-subtle)]">{c.hero.ctaSecondary}</a>
+    </div>
+  </section>
+
+  <section class="mx-auto grid max-w-6xl gap-4 px-4 pb-16 sm:px-6 md:grid-cols-3">
+    {c.pillars.map((p) => (
+      <div class="card p-6">
+        <h2 class="text-xl font-medium">{p.title}</h2>
+        <p class="mt-2 text-[var(--fg-muted)]">{p.body}</p>
+      </div>
+    ))}
+  </section>
+
+  <section class="mx-auto max-w-6xl border-t border-[var(--border)] px-4 py-16 sm:px-6">
+    <h2 class="max-w-2xl text-3xl font-medium sm:text-4xl">{c.casesTitle}</h2>
+    <div class="mt-8 grid gap-4 md:grid-cols-2">
+      {c.cases.map((k) => (
+        <article class="card p-6">
+          <p class="text-xs font-medium uppercase tracking-wide text-[var(--color-ai-2)]">{k.label}</p>
+          <h3 class="mt-2 text-xl font-medium">{k.title}</h3>
+          <p class="mt-2 text-[var(--fg-muted)]">{k.body}</p>
+          <ul class="mt-4 space-y-1 text-sm">
+            {k.points.map((pt) => <li class="flex gap-2"><span aria-hidden="true">✓</span>{pt}</li>)}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl border-t border-[var(--border)] px-4 py-16 sm:px-6">
+    <h2 class="text-3xl font-medium sm:text-4xl">{c.controlTitle}</h2>
+    <div class="mt-8 grid gap-4 md:grid-cols-3">
+      {c.control.map((k) => (
+        <div class="card p-6">
+          <h3 class="text-lg font-medium">{k.title}</h3>
+          <p class="mt-2 text-[var(--fg-muted)]">{k.body}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl border-t border-[var(--border)] px-4 py-16 sm:px-6">
+    <h2 class="text-2xl font-medium">{c.roadmap.title}</h2>
+    <p class="mt-2 text-sm text-[var(--fg-muted)]">{c.roadmap.note}</p>
+    <ul class="mt-4 flex flex-wrap gap-2">
+      {c.roadmap.items.map((i) => <li class="rounded-full border border-[var(--border-strong)] px-3 py-1 text-sm">{i}</li>)}
+    </ul>
+    <h2 class="mt-12 text-2xl font-medium">{c.techTitle}</h2>
+    <p class="mt-2 max-w-3xl text-[var(--fg-muted)]">{c.tech}</p>
+  </section>
+
+  <CtaBand locale={locale} />
+</Base>
