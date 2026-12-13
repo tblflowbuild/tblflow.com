@@ -1,0 +1,146 @@
+---
+/**
+ * /{lang}/v2: the new presentation of TblFlow, shown in meetings (noindex).
+ * Platform first where the home is problem first: the product window opens,
+ * then four situations each with its animated product screen (the home's own
+ * scenes, plus the MCP scene), the agent you approve, the measured result,
+ * the no-account demo, and the roadmap of what is still switched off.
+ */
+import Base from '@/layouts/Base.astro';
+import BackgroundCubes from '@/components/BackgroundCubes.astro';
+import HeroTour from '@/components/HeroTour.astro';
+import ProductScene from '@/components/scenes/ProductScene.astro';
+import McpScene from '@/components/scenes/McpScene.astro';
+import DemoPreview from '@/components/DemoPreview.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import { v2 } from '@/data/v2';
+import { localePath } from '@/i18n/utils';
+import { LOCALES, SIGNUP_TRIAL_URL, type Locale } from '@/config';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const locale = Astro.params.lang as Locale;
+const c = v2(locale);
+/** Home journey scene shown with each situation; null = the MCP scene. */
+const CASE_SCENE = [2, 3, 4, null] as const;
+const mark = (i: number) => String(i + 1).padStart(2, '0');
+---
+
+<Base
+  locale={locale}
+  title={c.meta.title}
+  description={c.meta.description}
+  path={localePath(locale, 'v2')}
+  noindex
+>
+  {/* Visible marker so nobody mistakes this page for the current home. */}
+  <div class="relative z-10 border-b border-[var(--border)] bg-[var(--bg-subtle)]">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 text-sm sm:px-6">
+      <span class="ai-gradient-bg rounded-full px-3 py-1 text-xs font-medium text-white">{c.badge}</span>
+      <span class="text-[var(--fg-muted)]">{c.banner.text}</span>
+      <a href={localePath(locale)} class="font-medium text-[var(--color-ai-2)] hover:underline">
+        {c.banner.link} <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+
+  <BackgroundCubes />
+
+  <section class="relative mx-auto max-w-6xl px-4 pt-14 pb-16 sm:px-6 sm:pt-20">
+    <h1 class="animate-enter max-w-4xl text-3xl leading-[1.1] font-medium tracking-[-0.03em] text-balance sm:text-5xl">{c.hero.title}</h1>
+    <p class="animate-enter delay-1 mt-5 max-w-2xl text-lg text-[var(--fg-muted)]">{c.hero.subtitle}</p>
+    <div class="animate-enter delay-2 mt-8 flex flex-col gap-3 sm:flex-row">
+      <a href={SIGNUP_TRIAL_URL} class="ai-gradient-bg rounded-lg px-6 py-3 text-center text-base font-medium text-white">{c.hero.cta}</a>
+      <a href="mailto:contact@tblflow.com" class="rounded-lg border border-[var(--border-strong)] px-6 py-3 text-center text-base font-medium transition-colors hover:bg-[var(--bg-subtle)]">{c.hero.ctaSecondary}</a>
+    </div>
+    <div class="animate-enter delay-3 mt-12">
+      <HeroTour locale={locale} moreViews={c.views} />
+    </div>
+  </section>
+
+  <section class="mx-auto grid max-w-6xl gap-6 border-t border-[var(--border)] px-4 py-14 sm:px-6 md:grid-cols-3">
+    {c.pillars.map((p) => (
+      <div class="border-t border-[var(--border-strong)] pt-4">
+        <h2 class="text-lg font-medium">{p.title}</h2>
+        <p class="mt-2 text-[var(--fg-muted)]">{p.body}</p>
+      </div>
+    ))}
+  </section>
+
+  <section class="border-t border-[var(--border)]">
+    <div class="mx-auto max-w-6xl px-4 pt-16 sm:px-6 sm:pt-20">
+      <h2 class="max-w-2xl text-3xl font-medium text-balance sm:text-4xl">{c.casesTitle}</h2>
+    </div>
+    {c.cases.map((k, i) => (
+      <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:items-center lg:gap-12">
+        <div class:list={['min-w-0 lg:col-span-5', i % 2 === 1 && 'lg:order-2']}>
+          <p class="font-mono text-sm text-[var(--fg-subtle)] tabular-nums">{mark(i)} · {k.label}</p>
+          <h3 class="mt-3 text-2xl font-medium sm:text-3xl">{k.title}</h3>
+          <p class="mt-4 text-lg text-[var(--fg-muted)]">{k.body}</p>
+          <ul class="mt-5 space-y-2">
+            {k.points.map((pt) => (
+              <li class="flex gap-2">
+                <span class="text-[var(--color-ai-2)]" aria-hidden="true">✓</span>{pt}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="min-w-0 lg:col-span-7">
+          {CASE_SCENE[i] === null ? <McpScene locale={locale} /> : <ProductScene locale={locale} step={CASE_SCENE[i]} />}
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <section class="border-t border-[var(--border)]">
+    <div class="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-12 lg:items-center lg:gap-12">
+      <div class="min-w-0 lg:col-span-5">
+        <h2 class="text-3xl font-medium sm:text-4xl">{c.controlTitle}</h2>
+        <ul class="mt-8 space-y-6">
+          {c.control.map((k) => (
+            <li class="border-t border-[var(--border-strong)] pt-4">
+              <h3 class="text-base font-medium">{k.title}</h3>
+              <p class="mt-2 text-[var(--fg-muted)]">{k.body}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="min-w-0 lg:col-span-7">
+        <ProductScene locale={locale} step={5} />
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-[var(--border)]">
+    <div class="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-12 lg:items-center lg:gap-12">
+      <div class="min-w-0 lg:col-span-4">
+        <p class="font-mono text-sm text-[var(--fg-subtle)]">{c.result.label}</p>
+        <h2 class="mt-3 text-3xl font-medium text-balance sm:text-4xl">{c.result.title}</h2>
+        <p class="mt-4 text-lg text-[var(--fg-muted)]">{c.result.body}</p>
+      </div>
+      <div class="min-w-0 lg:col-span-8">
+        <ProductScene locale={locale} step={6} />
+      </div>
+    </div>
+  </section>
+
+  <DemoPreview locale={locale} />
+
+  <section class="mx-auto max-w-6xl border-t border-[var(--border)] px-4 py-16 sm:px-6">
+    <h2 class="text-2xl font-medium">{c.roadmap.title}</h2>
+    <p class="mt-2 text-sm text-[var(--fg-muted)]">{c.roadmap.note}</p>
+    <ul class="mt-4 flex flex-wrap gap-2">
+      {c.roadmap.items.map((i) => <li class="rounded-full border border-[var(--border-strong)] px-3 py-1 text-sm">{i}</li>)}
+    </ul>
+    <h2 class="mt-12 text-2xl font-medium">{c.techTitle}</h2>
+    <p class="mt-2 max-w-3xl text-[var(--fg-muted)]">{c.tech}</p>
+  </section>
+
+  <CtaBand locale={locale} />
+</Base>
+
+<script>
+  import '@/scripts/scenes';
+</script>

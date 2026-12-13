@@ -1,0 +1,84 @@
+---
+/**
+ * The "Connect" scene of the /v2 page: an AI assistant (Claude) reaches the
+ * customer's tables through TblFlow's MCP server, reads the overdue invoices
+ * and answers, offering to prepare reminders rather than sending them.
+ * Same vocabulary and choreography as ProductScene (sc-rise, sc-stack,
+ * played on scroll by scripts/scenes.ts); same fictional invoices as the
+ * hero window (heroTour story).
+ */
+import { APP_UI, fill } from '@/data/appUi';
+import { APP_ICON } from '@/data/appIcons';
+import { v2 } from '@/data/v2';
+import { formatPrice, type Locale } from '@/config';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = APP_UI[locale];
+const c = v2(locale);
+const ICON = APP_ICON;
+
+const LATE = [
+  { client: 'Studio Nova', no: '#1044', amount: 2150 },
+  { client: 'Bureau Duval', no: '#1046', amount: 1720 },
+  { client: 'Atelier Morel', no: '#1042', amount: 1280 },
+];
+const total = formatPrice(locale, LATE.reduce((sum, row) => sum + row.amount, 0));
+const CALLS = [
+  { tool: 'list_records', target: c.mcp.table, result: fill(ui.outResults, { n: LATE.length }) },
+  { tool: 'search_knowledge', target: 'relances-clients.md', result: fill(ui.outResults, { n: 1 }) },
+];
+---
+
+<div data-scene>
+  <div class="tf-app">
+    <div class="tf-top">
+      <span class="tf-pill"><b>Claude</b></span>
+      <span class="tf-pill ml-auto gap-1.5 text-xs">
+        <span class="h-2 w-2 rounded-full bg-[var(--tf-positive)]" aria-hidden="true"></span>
+        {c.mcp.connector}
+      </span>
+    </div>
+    <div class="space-y-3 p-4">
+      <p class="sc-rise ml-auto max-w-[85%] rounded-lg border bg-[var(--tf-muted-bg)] px-3 py-2" style="--d:0">{c.mcp.prompt}</p>
+      <div class="flex gap-2">
+        <span class="sc-fade mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full bg-[#d97757] text-white" style="--d:400" aria-hidden="true">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d={ICON.sparkles} stroke="currentColor" stroke-width="2" stroke-linejoin="round" /></svg>
+        </span>
+        <div class="min-w-0 flex-1 space-y-2">
+          {CALLS.map((call, i) => (
+            <p class="sc-rise flex items-center gap-2 rounded-md border bg-[var(--tf-muted-bg)] px-2 py-1.5 text-xs" style={`--d:${500 + i * 600}`}>
+              <span class="sc-stack" style={`--d:${1000 + i * 600}`} aria-hidden="true">
+                <span class="sc-only-armed tf-spin h-3 w-3 rounded-full border-2 border-[var(--tf-border-high)] border-t-[var(--tf-fg)]"></span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" class="text-[var(--tf-positive)]"><path d={ICON.check} stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </span>
+              <span class="tf-mono truncate">{call.tool} · {call.target}</span>
+              <span class="ml-auto shrink-0 tf-muted">{call.result}</span>
+            </p>
+          ))}
+          <div class="sc-rise rounded-lg border p-3" style="--d:1900">
+            <ul class="tf-mono space-y-1 text-xs">
+              {LATE.map((row) => (
+                <li class="flex gap-3">
+                  <span class="tf-muted">{row.no}</span>
+                  <span class="truncate">{row.client}</span>
+                  <span class="ml-auto tabular-nums">{formatPrice(locale, row.amount)}</span>
+                </li>
+              ))}
+            </ul>
+            <p class="mt-3 text-sm">{fill(c.mcp.answer, { n: LATE.length, total })}</p>
+          </div>
+        </div>
+      </div>
+      <p class="rounded-lg border px-3 py-2 tf-muted" aria-hidden="true">{ui.placeholder}</p>
+    </div>
+  </div>
+
+  <button type="button" class="sc-replay" data-replay>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d={ICON.refresh} stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    {c.replay}
+  </button>
+</div>
