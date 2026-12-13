@@ -18,20 +18,6 @@ const copy: V2Copy = {
     cta: 'Essayer gratuitement, sans carte',
     ctaSecondary: 'Tester la démo',
   },
-  pillars: [
-    {
-      title: 'Des données bien rangées',
-      body: 'Des tableaux aussi simples qu’un tableur, avec de vraies bases de données dessous : liens entre tables, formulaires, calendriers, tableaux de bord.',
-    },
-    {
-      title: 'Des process visibles',
-      body: 'La carte de qui fait quoi, avec quel outil et où l’on ressaisit la même information, construite à partir de vos documents et corrigée par vous.',
-    },
-    {
-      title: 'Des outils reliés',
-      body: 'Vos outils actuels restent branchés : rien ne s’arrête le jour où vous commencez. Vos données sont aussi accessibles depuis votre assistant IA.',
-    },
-  ],
   casesTitle: 'Quatre situations, du premier jour à l’automatisation',
   cases: [
     {

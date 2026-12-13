@@ -12,23 +12,9 @@ const copy: V2Copy = {
     title: 'Sus datos, procesos y herramientas en un solo lugar. Una IA que propone, usted que valida.',
     subtitle:
       'TblFlow sustituye la acumulación de hojas de cálculo, herramientas aisladas y reintroducciones de datos por un único espacio de trabajo: usted mantiene el control, la IA prepara el trabajo repetitivo.',
-    cta: 'Probar gratis',
-    ctaSecondary: 'Hablar con el equipo',
+    cta: 'Probar gratis, sin tarjeta',
+    ctaSecondary: 'Probar la demo',
   },
-  pillars: [
-    {
-      title: 'Datos bien ordenados',
-      body: 'Tablas tan sencillas como una hoja de cálculo, con bases de datos reales debajo: vínculos entre tablas, formularios, calendarios, paneles.',
-    },
-    {
-      title: 'Procesos visibles',
-      body: 'El mapa de quién hace qué, con qué herramienta y dónde se vuelve a introducir la misma información, creado a partir de sus documentos y corregido por usted.',
-    },
-    {
-      title: 'Herramientas conectadas',
-      body: 'Sus herramientas actuales siguen conectadas: nada se detiene el día que empieza. Sus datos también son accesibles desde su asistente de IA.',
-    },
-  ],
   casesTitle: 'Cuatro situaciones, del primer día a la automatización',
   cases: [
     {
@@ -68,7 +54,7 @@ const copy: V2Copy = {
     items: ['Mensajería de equipo integrada', 'Gestión de equipo (agendas, objetivos, sprints)', 'Reuniones: actas y acciones extraídas', 'Facturación electrónica'],
   },
   techTitle: 'Para los equipos técnicos',
-  tech: 'Cada tabla es una tabla PostgreSQL real, consultable en SQL de solo lectura. Un servidor MCP y una API permiten conectar sus propias herramientas y asistentes.',
+  tech: 'Cada tabla es una tabla PostgreSQL real, consultable en SQL de solo lectura. Un servidor MCP y una API permiten conectar sus propias herramientas y asistentes. La aplicación está desarrollada con NestJS y Next.js.',
   replay: "Repetir",
   mcp: {
     connector: "TblFlow conectado (MCP)",
@@ -85,6 +71,64 @@ const copy: V2Copy = {
     labels: ["Galería", "Calendario", "Gantt"],
     p: "Los mismos datos se ven en cuadrícula, kanban, formulario, galería, calendario o Gantt.",
     alt: "Una tabla de facturas y luego la misma tabla en kanban, formulario, galería, calendario de vencimientos y diagrama de Gantt.",
+  },
+  extra: {
+    reassurance: 'Prueba de Esencial de 14 días, sin tarjeta bancaria. El diagnóstico de un proceso es gratuito.',
+    audience: 'Pensado ante todo para las pymes, útil también para las microempresas y las empresas de mediana capitalización. Ver para:',
+    trust: {
+      items: [
+        'Alojado en Viena (Unión Europea)',
+        'Acuerdo de encargo de tratamiento (DPA)',
+        'Exportación estándar de PostgreSQL (pg_dump)',
+        'Registro de auditoría y permisos detallados',
+        'Autoalojamiento posible (Enterprise)',
+      ],
+      link: 'Ver la página Confianza',
+    },
+    tourTitle: 'El método en cinco pasos',
+    modelChoice: 'Usted elige el modelo: la IA de TblFlow, con créditos, o su propia clave del proveedor que prefiera.',
+    keep: {
+      title: 'Lo que usted conserva',
+      items: [
+        'La relación con el cliente, la negociación y las decisiones',
+        'Sus herramientas actuales, mientras le sirvan',
+        'Sus datos, exportables en formato PostgreSQL estándar',
+      ],
+    },
+    example: 'Ejemplo ficticio: los importes de esta pantalla son ilustrativos; los suyos se calculan con sus volúmenes y sus tarifas.',
+    proof: {
+      title: 'Lo que TblFlow sustituye',
+      before: 'Hoy',
+      after: 'Con TblFlow',
+      rows: [
+        { before: 'Una hoja de seguimiento que cada uno copia', after: 'Una tabla única, con sus vistas y sus permisos' },
+        { before: 'Procedimientos dispersos, rara vez actualizados', after: 'Documentos indexados y un mapa de procesos' },
+        { before: 'Recordatorios y traspasos de datos hechos a mano', after: 'Automatizaciones y agentes que usted valida' },
+      ],
+    },
+    start: {
+      title: 'Empezar en cuatro pasos',
+      steps: [
+        { title: 'Cree su espacio', body: 'Basta con una dirección de correo electrónico, sin tarjeta bancaria.' },
+        { title: 'Describa o importe', body: 'Una necesidad en pocas frases, una plantilla o sus archivos CSV y Excel.' },
+        { title: 'Conecte sus herramientas', body: 'Conecte las que conserve, al ritmo que le convenga.' },
+        { title: 'Confíe una primera tarea', body: 'Una automatización o un agente, con su validación antes de cualquier acción sensible.' },
+      ],
+    },
+    faq: [
+      {
+        question: '¿Qué ocurre al terminar la prueba?',
+        answer: 'Sin suscripción, el espacio vuelve al plan Gratis. Si supera los límites del plan Gratis, pasa a solo lectura selectiva: la base más antigua sigue siendo modificable y solo el propietario puede escribir.',
+      },
+      {
+        question: '¿Cuánto tiempo se tarda en empezar?',
+        answer: 'Depende de su punto de partida. Una plantilla o la importación de un archivo proporcionan una base utilizable desde la primera sesión; cartografiar los procesos requiere reunir sus documentos y corregir el mapa propuesto.',
+      },
+    ],
+    closing: {
+      title: 'Vea el resultado aplicado a su actividad',
+      body: 'Pruebe con sus propios datos o cuéntenos su necesidad.',
+    },
   },
 };
 

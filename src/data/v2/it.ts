@@ -12,23 +12,9 @@ const copy: V2Copy = {
     title: 'I tuoi dati, processi e strumenti in un unico posto. Un’IA che propone, tu che convalidi.',
     subtitle:
       'TblFlow sostituisce l’accumulo di fogli di calcolo, strumenti isolati e doppie immissioni con un unico spazio di lavoro: tu mantieni il controllo, l’IA prepara il lavoro ripetitivo.',
-    cta: 'Prova gratis',
-    ctaSecondary: 'Parla con il team',
+    cta: 'Prova gratis, senza carta',
+    ctaSecondary: 'Prova la demo',
   },
-  pillars: [
-    {
-      title: 'Dati ben ordinati',
-      body: 'Tabelle semplici come un foglio di calcolo, con veri database sotto: collegamenti tra tabelle, moduli, calendari, dashboard.',
-    },
-    {
-      title: 'Processi visibili',
-      body: 'La mappa di chi fa cosa, con quale strumento e dove si reinserisce la stessa informazione, costruita dai tuoi documenti e corretta da te.',
-    },
-    {
-      title: 'Strumenti collegati',
-      body: 'I tuoi strumenti attuali restano collegati: nulla si ferma il giorno in cui inizi. I tuoi dati sono accessibili anche dal tuo assistente IA.',
-    },
-  ],
   casesTitle: 'Quattro situazioni, dal primo giorno all’automazione',
   cases: [
     {
@@ -68,7 +54,7 @@ const copy: V2Copy = {
     items: ['Messaggistica di team integrata', 'Gestione del team (agende, obiettivi, sprint)', 'Riunioni: verbali e azioni estratte', 'Fatturazione elettronica'],
   },
   techTitle: 'Per i team tecnici',
-  tech: 'Ogni tabella è una vera tabella PostgreSQL, interrogabile in SQL in sola lettura. Un server MCP e un’API permettono di collegare i tuoi strumenti e assistenti.',
+  tech: 'Ogni tabella è una vera tabella PostgreSQL, interrogabile in SQL in sola lettura. Un server MCP e un’API permettono di collegare i tuoi strumenti e assistenti. L’applicazione è costruita con NestJS e Next.js.',
   replay: "Riproduci",
   mcp: {
     connector: "TblFlow collegato (MCP)",
@@ -85,6 +71,64 @@ const copy: V2Copy = {
     labels: ["Galleria", "Calendario", "Gantt"],
     p: "Gli stessi dati si leggono in griglia, kanban, modulo, galleria, calendario o Gantt.",
     alt: "Una tabella di fatture, poi la stessa tabella in kanban, modulo, galleria, calendario delle scadenze e diagramma di Gantt.",
+  },
+  extra: {
+    reassurance: 'Prova Essenziale di 14 giorni, senza carta. La diagnosi di un processo è gratuita.',
+    audience: 'Pensato innanzitutto per le PMI, utile anche alle microimprese e alle aziende di medie dimensioni. Vedi per:',
+    trust: {
+      items: [
+        'Ospitato a Vienna (Unione Europea)',
+        'Accordo sul trattamento dei dati (DPA)',
+        'Esportazione standard PostgreSQL (pg_dump)',
+        'Registro di audit e permessi granulari',
+        'Self-hosting possibile (Enterprise)',
+      ],
+      link: 'Vedi la pagina Fiducia',
+    },
+    tourTitle: 'Il percorso in cinque passi',
+    modelChoice: 'Scegli il modello: l’IA di TblFlow, a crediti, oppure la tua chiave presso il fornitore che preferisci.',
+    keep: {
+      title: 'Ciò che mantieni',
+      items: [
+        'Il rapporto con i clienti, la trattativa e le decisioni',
+        'I tuoi strumenti attuali, finché ti servono',
+        'I tuoi dati, esportabili nel formato PostgreSQL standard',
+      ],
+    },
+    example: 'Esempio fittizio: gli importi di questa schermata sono illustrativi; i tuoi si calcolano con i tuoi volumi e le tue tariffe.',
+    proof: {
+      title: 'Ciò che TblFlow sostituisce',
+      before: 'Oggi',
+      after: 'Con TblFlow',
+      rows: [
+        { before: 'Un foglio di monitoraggio che ognuno ricopia', after: 'Una tabella unica, con le sue viste e i suoi permessi' },
+        { before: 'Procedure sparse, raramente aggiornate', after: 'Documenti indicizzati e una mappa dei processi' },
+        { before: 'Solleciti e rinvii fatti a mano', after: 'Automazioni e agenti che tu convalidi' },
+      ],
+    },
+    start: {
+      title: 'Iniziare in quattro passi',
+      steps: [
+        { title: 'Crea il tuo spazio', body: 'Basta un indirizzo e-mail, senza carta.' },
+        { title: 'Descrivi o importa', body: 'Un’esigenza in poche frasi, un modello, oppure i tuoi file CSV ed Excel.' },
+        { title: 'Collega i tuoi strumenti', body: 'Collega quelli che mantieni, al ritmo che preferisci.' },
+        { title: 'Affida un primo compito', body: 'Un’automazione o un agente, con la tua convalida prima di ogni azione sensibile.' },
+      ],
+    },
+    faq: [
+      {
+        question: 'Cosa succede alla fine della prova?',
+        answer: 'Senza abbonamento, lo spazio torna al piano Gratuito. Se supera i limiti del Gratuito, passa alla sola lettura mirata: la base più vecchia resta modificabile, e solo il proprietario scrive.',
+      },
+      {
+        question: 'Quanto tempo serve per iniziare?',
+        answer: 'Dipende dal punto di partenza. Un modello o l’importazione di un file dà una base utilizzabile già alla prima sessione; mappare i processi richiede di raccogliere i documenti e correggere la mappa proposta.',
+      },
+    ],
+    closing: {
+      title: 'Guarda che cosa cambia per la tua attività',
+      body: 'Prova con i tuoi dati, oppure raccontaci la tua esigenza.',
+    },
   },
 };
 

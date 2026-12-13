@@ -2,10 +2,10 @@
  * Copy for the /{lang}/v2 presentation page (noindex, shown in meetings).
  * One file per language in this folder, registered in index.ts. Non-French
  * translations are to be reviewed by a native speaker.
- * Only what is open in production belongs in `cases` and `pillars`; anything
+ * Only what is open in production belongs in `cases`; anything
  * behind a switched-off flag goes in `roadmap`, without dates.
  */
-/** Sections from the V1/V2 comparison. Optional until every language has them. */
+/** Sections from the V1/V2 comparison. */
 export interface V2Extra {
   /** Under the hero buttons: what the trial asks and gives. */
   reassurance: string;
@@ -24,12 +24,11 @@ export interface V2Extra {
 }
 
 export interface V2Copy {
-  extra?: V2Extra;
+  extra: V2Extra;
   badge: string;
   banner: { text: string; link: string };
   meta: { title: string; description: string };
   hero: { title: string; subtitle: string; cta: string; ctaSecondary: string };
-  pillars: { title: string; body: string }[];
   casesTitle: string;
   cases: { label: string; title: string; body: string; points: string[] }[];
   controlTitle: string;

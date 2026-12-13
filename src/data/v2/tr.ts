@@ -12,23 +12,9 @@ const copy: V2Copy = {
     title: 'Verileriniz, süreçleriniz ve araçlarınız tek bir yerde. Yapay zekâ önerir, siz onaylarsınız.',
     subtitle:
       'TblFlow, birikmiş tabloları, birbirinden kopuk araçları ve tekrar veri girişini tek bir çalışma alanıyla değiştirir: kontrol sizde kalır, yapay zekâ tekrarlayan işi hazırlar.',
-    cta: 'Ücretsiz deneyin',
-    ctaSecondary: 'Ekiple konuşun',
+    cta: 'Kart gerekmeden ücretsiz deneyin',
+    ctaSecondary: 'Demoyu deneyin',
   },
-  pillars: [
-    {
-      title: 'Düzenli veriler',
-      body: 'Elektronik tablo kadar basit tablolar, altında gerçek veritabanları: tablolar arası bağlantılar, formlar, takvimler, panolar.',
-    },
-    {
-      title: 'Görünür süreçler',
-      body: 'Kimin neyi hangi araçla yaptığının ve aynı bilginin nerede yeniden girildiğinin haritası; belgelerinizden oluşturulur ve sizin tarafınızdan düzeltilir.',
-    },
-    {
-      title: 'Bağlı araçlar',
-      body: 'Mevcut araçlarınız bağlı kalır: başladığınız gün hiçbir şey durmaz. Verilerinize yapay zekâ asistanınızdan da erişebilirsiniz.',
-    },
-  ],
   casesTitle: 'İlk günden otomasyona dört durum',
   cases: [
     {
@@ -68,7 +54,7 @@ const copy: V2Copy = {
     items: ['Entegre ekip mesajlaşması', 'Ekip yönetimi (ajandalar, hedefler, sprintler)', 'Toplantılar: tutanaklar ve çıkarılan eylemler', 'Elektronik faturalama'],
   },
   techTitle: 'Teknik ekipler için',
-  tech: 'Her tablo gerçek bir PostgreSQL tablosudur ve salt okunur SQL ile sorgulanabilir. Bir MCP sunucusu ve bir API, kendi araçlarınızı ve asistanlarınızı bağlamanıza olanak tanır.',
+  tech: 'Her tablo gerçek bir PostgreSQL tablosudur ve salt okunur SQL ile sorgulanabilir. Bir MCP sunucusu ve bir API, kendi araçlarınızı ve asistanlarınızı bağlamanıza olanak tanır. Uygulama NestJS ve Next.js ile geliştirilmiştir.',
   replay: "Yeniden oynat",
   mcp: {
     connector: "TblFlow bağlı (MCP)",
@@ -85,6 +71,64 @@ const copy: V2Copy = {
     labels: ["Galeri", "Takvim", "Gantt"],
     p: "Aynı veriler ızgara, kanban, form, galeri, takvim veya Gantt olarak görüntülenir.",
     alt: "Bir fatura tablosu, ardından aynı tablo kanban, form, galeri, vade takvimi ve Gantt şeması olarak.",
+  },
+  extra: {
+    reassurance: '14 günlük Essential denemesi, kart gerekmez. Süreç teşhisi ücretsizdir.',
+    audience: 'Öncelikle KOBİ’ler için tasarlandı; mikro işletmeler ve orta ölçekli şirketler için de faydalıdır. Kullanım alanlarına bakın:',
+    trust: {
+      items: [
+        'Viyana’da barındırma (Avrupa Birliği)',
+        'Veri işleme sözleşmesi (DPA)',
+        'Standart PostgreSQL dışa aktarımı (pg_dump)',
+        'Denetim günlüğü ve ince ayarlı yetkiler',
+        'Kendi sunucunuzda barındırma mümkün (Enterprise)',
+      ],
+      link: 'Güven sayfasını görün',
+    },
+    tourTitle: 'Beş adımda yaklaşım',
+    modelChoice: 'Modeli siz seçersiniz: TblFlow yapay zekâsı (kredi ile) ya da tercih ettiğiniz sağlayıcıdan kendi anahtarınız.',
+    keep: {
+      title: 'Sizde kalanlar',
+      items: [
+        'Müşteri ilişkisi, müzakere ve kararlar',
+        'Mevcut araçlarınız, işinize yaradığı sürece',
+        'Verileriniz, standart PostgreSQL biçiminde dışa aktarılabilir',
+      ],
+    },
+    example: 'Kurgusal örnek: bu ekrandaki tutarlar örnek amaçlıdır; sizinkiler kendi hacim ve oranlarınızla hesaplanır.',
+    proof: {
+      title: 'TblFlow neyin yerini alır',
+      before: 'Bugün',
+      after: 'TblFlow ile',
+      rows: [
+        { before: 'Herkesin yeniden kopyaladığı bir takip tablosu', after: 'Görünümleri ve yetkileriyle tek bir tablo' },
+        { before: 'Dağınık, çoğu zaman güncel olmayan prosedürler', after: 'Dizinlenmiş belgeler ve bir süreç haritası' },
+        { before: 'Hatırlatmalar ve erteleme işlemleri elle yapılıyor', after: 'Sizin onayladığınız otomasyonlar ve ajanlar' },
+      ],
+    },
+    start: {
+      title: 'Dört adımda başlayın',
+      steps: [
+        { title: 'Alanınızı oluşturun', body: 'Bir e-posta adresi yeterli, kart gerekmez.' },
+        { title: 'Anlatın ya da içe aktarın', body: 'Birkaç cümleyle ihtiyacınızı, bir şablonu ya da CSV ve Excel dosyalarınızı kullanın.' },
+        { title: 'Araçlarınızı bağlayın', body: 'Tuttuklarınızı, size uygun bir hızda bağlayın.' },
+        { title: 'İlk görevi devredin', body: 'Bir otomasyon ya da ajan; hassas her işlemden önce onayınızla.' },
+      ],
+    },
+    faq: [
+      {
+        question: 'Deneme bittiğinde ne olur?',
+        answer: 'Abonelik yoksa alan Ücretsiz plana döner. Ücretsiz planın sınırlarını aşarsa hedefli salt okunur moda geçer: en eski veritabanı düzenlenebilir kalır ve yalnızca sahibi yazabilir.',
+      },
+      {
+        question: 'Başlamak ne kadar sürer?',
+        answer: 'Başlangıç noktanıza bağlı. Bir şablon ya da dosya içe aktarımı, ilk oturumdan itibaren kullanılabilir bir veritabanı verir; süreçleri haritalamak ise belgelerinizi toplamanızı ve önerilen haritayı düzeltmenizi gerektirir.',
+      },
+    ],
+    closing: {
+      title: 'Bunun işinizde nasıl bir sonuç verdiğini görün',
+      body: 'Kendi verilerinizle deneyin ya da ihtiyacınızı bize anlatın.',
+    },
   },
 };
 
