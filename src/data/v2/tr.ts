@@ -81,6 +81,11 @@ const copy: V2Copy = {
     title: "Kazanılan zaman haritada görünür",
     body: "Bir otomasyona veya ajana devredilen her adım, kapsanan payı ve tahmini kazancı kendi hacim ve oranlarınıza göre artırır.",
   },
+  views: {
+    labels: ["Galeri", "Takvim", "Gantt"],
+    p: "Aynı veriler ızgara, kanban, form, galeri, takvim veya Gantt olarak görüntülenir.",
+    alt: "Bir fatura tablosu, ardından aynı tablo kanban, form, galeri, vade takvimi ve Gantt şeması olarak.",
+  },
 };
 
 export default copy;

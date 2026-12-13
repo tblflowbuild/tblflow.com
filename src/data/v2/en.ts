@@ -81,6 +81,11 @@ const copy: V2Copy = {
     title: "The time you get back shows on the map",
     body: "Every step handed to an automation or an agent raises the covered share and the estimated gain, based on your own volumes and rates.",
   },
+  views: {
+    labels: ["Gallery", "Calendar", "Gantt"],
+    p: "The same data reads as a grid, kanban, form, gallery, calendar or Gantt chart.",
+    alt: "An invoice table, then the same table as a kanban board, a form, a gallery, a calendar of due dates and a Gantt chart.",
+  },
 };
 
 export default copy;

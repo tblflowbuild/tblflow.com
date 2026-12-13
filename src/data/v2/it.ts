@@ -81,6 +81,11 @@ const copy: V2Copy = {
     title: "Il tempo recuperato si vede sulla mappa",
     body: "Ogni passaggio affidato a un’automazione o a un agente fa salire la quota coperta e il guadagno stimato, a partire dai vostri volumi e tariffe.",
   },
+  views: {
+    labels: ["Galleria", "Calendario", "Gantt"],
+    p: "Gli stessi dati si leggono in griglia, kanban, modulo, galleria, calendario o Gantt.",
+    alt: "Una tabella di fatture, poi la stessa tabella in kanban, modulo, galleria, calendario delle scadenze e diagramma di Gantt.",
+  },
 };
 
 export default copy;

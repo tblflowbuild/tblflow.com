@@ -22,6 +22,8 @@ export interface V2Copy {
   replay: string;
   /** The "Connect" scene: an assistant reads the tables through MCP. `{{n}}` and `{{total}}` are filled in. */
   mcp: { connector: string; table: string; prompt: string; answer: string };
+  /** Extra views of the product window's tables scene (gallery, calendar, Gantt) and its text. */
+  views: { labels: [string, string, string]; p: string; alt: string };
   /** Heading next to the animated result scene (coverage and gain). */
   result: { label: string; title: string; body: string };
 }

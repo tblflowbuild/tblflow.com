@@ -21,10 +21,22 @@ import { formatPrice, HREFLANG, type Locale } from '@/config';
 
 interface Props {
   locale: Locale;
+  /**
+   * Adds gallery, calendar and Gantt views to the tables scene (used by /v2;
+   * the home keeps three views). Labels and the scene text come with it.
+   */
+  moreViews?: { labels: [string, string, string]; p: string; alt: string };
 }
 
-const { locale } = Astro.props;
-const t = HERO_TOUR[locale];
+const { locale, moreViews } = Astro.props;
+const base = HERO_TOUR[locale];
+const t = moreViews
+  ? {
+      ...base,
+      views: [...base.views, ...moreViews.labels],
+      scenes: base.scenes.map((scene, i) => (i === 1 ? { ...scene, p: moreViews.p, alt: moreViews.alt } : scene)),
+    }
+  : base;
 const fill = (text: string, values: Record<string, string | number>) =>
   text.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key]));
 const price = (amount: number) => formatPrice(locale, amount);
@@ -60,12 +72,27 @@ const ROWS = [
 ];
 const due = new Intl.DateTimeFormat(HREFLANG[locale], { day: 'numeric', month: 'long' }).format(new Date(2026, 9, 12));
 const FORM = [ROWS[0].client, price(ROWS[0].amount), due, t.status[1]];
+/** October 2026 for the calendar and Gantt views: issue and due day of each invoice (#1042 is due on the 12th, as in the form). */
+const ISSUE = [1, 6, 1, 12, 3];
+const DUE = [12, 19, 5, 26, 14];
+const OCT_OFFSET = 3; // 1 October 2026 is a Thursday; weeks start on Monday.
+const CAL_CELLS = Array.from({ length: 35 }, (_, k) => k - OCT_OFFSET + 1);
+const MONTH = new Intl.DateTimeFormat(HREFLANG[locale], { month: 'long', year: 'numeric' }).format(new Date(2026, 9, 1));
+const WEEKDAYS = Array.from({ length: 7 }, (_, k) =>
+  new Intl.DateTimeFormat(HREFLANG[locale], { weekday: 'narrow' }).format(new Date(2026, 9, 5 + k))
+);
+const GANTT_TICKS = [1, 8, 15, 22, 29].map((day) => ({
+  day,
+  label: new Intl.DateTimeFormat(HREFLANG[locale], { day: 'numeric', month: 'short' }).format(new Date(2026, 9, day)),
+}));
+/** Position on the October timeline, in percent. */
+const onTimeline = (day: number) => ((day - 1) / 31) * 100;
 const AGENT_TOOLS = [2, 3, 1];
 const AGENT_END = ['wait', 'done', 'done'] as const;
 const LOG_TIMES = ['09:00', '09:01', '09:04', '09:07'];
 ---
 
-<div class="ht" data-ht>
+<div class="ht" data-ht data-ht-more={moreViews ? '' : undefined}>
   {SCENES.map((i) => <input type="radio" name="hero-tour" id={`ht-r${i}`} class="ht-radio sr-only" checked={i === 0} />)}
 
   <div class="ht-window tf-app text-left">
@@ -207,6 +234,56 @@ const LOG_TIMES = ['09:00', '09:01', '09:04', '09:07'];
             }
             <span class="ht-save">{t.save}</span>
           </div>
+          {
+            moreViews && (
+              <>
+                <div class="ht-view ht-gal" data-v="3" aria-hidden="true">
+                  {ROWS.map((row) => (
+                    <div class="ht-gc ht-pop is-show">
+                      <span class="ht-gc__img"><span class="ht-logo" set:html={TOOL_LOGOS[row.tool]} /></span>
+                      <b>{row.client}</b>
+                      <span class="ht-gc__m">{row.no} · {price(row.amount)}</span>
+                      <span class:list={['ht-pill', row.late ? 'is-late' : 'is-ok']}>{t.status[row.late ? 1 : 0]}</span>
+                    </div>
+                  ))}
+                </div>
+                <div class="ht-view ht-cal" data-v="4" aria-hidden="true">
+                  <p class="ht-cal__t">{MONTH}</p>
+                  {WEEKDAYS.map((day) => <span class="ht-cal__h">{day}</span>)}
+                  {CAL_CELLS.map((day) => {
+                    const due = ROWS.filter((_, k) => DUE[k] === day);
+                    return (
+                      <div class:list={['ht-cal__d', (day < 1 || day > 31) && 'is-out']}>
+                        {day >= 1 && day <= 31 && <span class="ht-cal__n">{day}</span>}
+                        {due.map((row) => (
+                          <span class:list={['ht-chip ht-pop is-show', row.late ? 'is-late' : 'is-ok']}>{row.client}</span>
+                        ))}
+                      </div>
+                    );
+                  })}
+                </div>
+                <div class="ht-view ht-gantt" data-v="5" aria-hidden="true">
+                  <div class="ht-gr is-head">
+                    <span></span>
+                    <span class="ht-gr__track">
+                      {GANTT_TICKS.map((tick) => <span class="ht-tick" style={`left:${onTimeline(tick.day)}%`}>{tick.label}</span>)}
+                    </span>
+                  </div>
+                  {ROWS.map((row, k) => (
+                    <div class="ht-gr">
+                      <span class="ht-gr__l">{row.no} · {row.client}</span>
+                      <span class="ht-gr__track">
+                        <span
+                          class:list={['ht-bar ht-pop is-show', row.late ? 'is-late' : 'is-ok']}
+                          style={`left:${onTimeline(ISSUE[k])}%;width:${onTimeline(DUE[k] + 1) - onTimeline(ISSUE[k])}%`}
+                        ></span>
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </>
+            )
+          }
         </div>
 
         {/* 3. Assistant: the model is picked once, then the task runs on it. */}
@@ -296,6 +373,8 @@ const LOG_TIMES = ['09:00', '09:01', '09:04', '09:07'];
   const HOLD_MS = 2500;
   /** Rough length of each scene's animation, so the progress bar matches it. */
   const ANIM_MS = [4300, 8300, 7000, 4800, 2300];
+  /** Extra time of the tables scene when it also plays gallery, calendar and Gantt. */
+  const MORE_VIEWS_MS = 8500;
 
   type Alive = () => boolean;
   const sleep = (ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, ms));
@@ -369,6 +448,20 @@ const LOG_TIMES = ['09:00', '09:01', '09:04', '09:07'];
           await sleep(600);
         }
         fields.forEach((el) => el.classList.remove('is-on'));
+        // Extra views (/v2): gallery cards, calendar chips, then Gantt bars come in.
+        for (const view of [3, 4, 5]) {
+          const pops = all(scene, `[data-v='${view}'] .ht-pop`);
+          if (pops.length === 0 || !alive()) break;
+          pops.forEach((el) => el.classList.remove('is-show'));
+          setView(view);
+          await sleep(300);
+          for (const el of pops) {
+            if (!alive()) return;
+            el.classList.add('is-show');
+            await sleep(260);
+          }
+          await sleep(900);
+        }
         await sleep(300);
         if (alive()) setView(0);
       },
@@ -460,7 +553,7 @@ const LOG_TIMES = ['09:00', '09:01', '09:04', '09:07'];
       // CJK has no spaces: count roughly 6 characters per reading unit there.
       return Math.max(text.split(/\s+/).length, Math.round(text.replace(/\s/g, '').length / 6));
     };
-    const duration = (i: number) => Math.max(MIN_SCENE_MS, units(i) * MS_PER_WORD, ANIM_MS[i] + HOLD_MS);
+    const duration = (i: number) => Math.max(MIN_SCENE_MS, units(i) * MS_PER_WORD, ANIM_MS[i] + (i === 1 && root.dataset.htMore !== undefined ? MORE_VIEWS_MS : 0) + HOLD_MS);
     const whenVisible = async () => {
       while (!onScreen || document.hidden) await sleep(400);
     };
@@ -873,8 +966,10 @@ const LOG_TIMES = ['09:00', '09:01', '09:04', '09:07'];
   .ht-views {
     position: absolute;
     left: 5%;
+    right: 5%;
     top: 5%;
     display: flex;
+    flex-wrap: wrap;
     gap: 6px;
     z-index: 1;
   }
@@ -908,7 +1003,10 @@ const LOG_TIMES = ['09:00', '09:01', '09:04', '09:07'];
   }
   .ht-s1[data-view='0'] [data-v='0'],
   .ht-s1[data-view='1'] [data-v='1'],
-  .ht-s1[data-view='2'] [data-v='2'] {
+  .ht-s1[data-view='2'] [data-v='2'],
+  .ht-s1[data-view='3'] [data-v='3'],
+  .ht-s1[data-view='4'] [data-v='4'],
+  .ht-s1[data-view='5'] [data-v='5'] {
     opacity: 1;
     visibility: visible;
   }
@@ -1069,6 +1167,162 @@ const LOG_TIMES = ['09:00', '09:01', '09:04', '09:07'];
   }
   :is(.ht-row, .ht-kc).is-show {
     opacity: 1;
+    transform: none;
+  }
+
+  /* Gallery, calendar and Gantt views (/v2 only). */
+  .ht-pop {
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 400ms var(--ease-out-soft), transform 400ms var(--ease-out-soft);
+  }
+  .ht-pop.is-show {
+    opacity: 1;
+    transform: none;
+  }
+  .ht-gal {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .ht-gc {
+    display: grid;
+    gap: 4px;
+    padding: 7px;
+    border: 1px solid var(--tf-border-high);
+    border-radius: 8px;
+    background: var(--tf-card);
+    font-size: 11px;
+    min-width: 0;
+  }
+  .ht-gc__img {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    border-radius: 6px;
+    background: var(--tf-head);
+  }
+  .ht-gc__img .ht-logo {
+    width: 24px;
+    height: 24px;
+    padding: 3px;
+    border-radius: 5px;
+  }
+  .ht-gc b {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 500;
+  }
+  .ht-gc__m {
+    color: var(--tf-muted);
+    white-space: nowrap;
+  }
+  .ht-cal {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 3px;
+    padding: 7px;
+    border: 1px solid var(--tf-border-high);
+    border-radius: 8px;
+    background: var(--tf-card);
+  }
+  .ht-cal__t {
+    grid-column: 1 / -1;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+  }
+  .ht-cal__h {
+    text-align: center;
+    font: 500 9.5px var(--tf-mono);
+    color: var(--tf-muted);
+  }
+  .ht-cal__d {
+    display: grid;
+    align-content: start;
+    gap: 2px;
+    min-width: 0;
+    height: 44px;
+    padding: 2px 3px;
+    border-radius: 4px;
+    background: var(--tf-head);
+  }
+  .ht-cal__d.is-out {
+    background: transparent;
+  }
+  .ht-cal__n {
+    font-size: 9.5px;
+    color: var(--tf-muted);
+  }
+  .ht-chip {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding: 0 4px;
+    border-radius: 3px;
+    font-size: 9px;
+    line-height: 14px;
+  }
+  .ht-chip.is-ok,
+  .ht-bar.is-ok {
+    color: var(--tf-positive);
+    background: var(--tf-positive-bg);
+  }
+  .ht-chip.is-late,
+  .ht-bar.is-late {
+    color: var(--tf-warning);
+    background: color-mix(in oklab, var(--tf-warning) 18%, transparent);
+  }
+  .ht-gantt {
+    display: grid;
+    gap: 6px;
+    padding: 9px;
+    border: 1px solid var(--tf-border-high);
+    border-radius: 8px;
+    background: var(--tf-card);
+  }
+  .ht-gr {
+    display: grid;
+    grid-template-columns: 38% 1fr;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+  }
+  .ht-gr__l {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .ht-gr__track {
+    position: relative;
+    height: 16px;
+    border-radius: 4px;
+    background: var(--tf-head);
+  }
+  .ht-gr.is-head .ht-gr__track {
+    background: transparent;
+  }
+  .ht-tick {
+    position: absolute;
+    top: 0;
+    font: 500 9px var(--tf-mono);
+    color: var(--tf-muted);
+    white-space: nowrap;
+  }
+  .ht-bar {
+    position: absolute;
+    top: 2px;
+    bottom: 2px;
+    border-radius: 3px;
+    transform-origin: left center;
+  }
+  /* Bars grow from their start date instead of rising. */
+  .ht-bar.ht-pop {
+    transform: scaleX(0);
+  }
+  .ht-bar.ht-pop.is-show {
     transform: none;
   }
 

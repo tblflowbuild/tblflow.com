@@ -81,6 +81,11 @@ const copy: V2Copy = {
     title: "Die gewonnene Zeit wird auf der Karte sichtbar",
     body: "Jeder Schritt, den eine Automatisierung oder ein Agent übernimmt, erhöht den abgedeckten Anteil und den geschätzten Gewinn – auf Basis Ihrer eigenen Mengen und Sätze.",
   },
+  views: {
+    labels: ["Galerie", "Kalender", "Gantt"],
+    p: "Dieselben Daten als Raster, Kanban, Formular, Galerie, Kalender oder Gantt-Diagramm.",
+    alt: "Eine Rechnungstabelle, dann dieselbe Tabelle als Kanban, Formular, Galerie, Fälligkeitskalender und Gantt-Diagramm.",
+  },
 };
 
 export default copy;

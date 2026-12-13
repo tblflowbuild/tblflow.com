@@ -81,6 +81,11 @@ const copy: V2Copy = {
     title: "El tiempo recuperado se ve en el mapa",
     body: "Cada paso confiado a una automatización o a un agente aumenta la parte cubierta y el ahorro estimado, a partir de sus propios volúmenes y tarifas.",
   },
+  views: {
+    labels: ["Galería", "Calendario", "Gantt"],
+    p: "Los mismos datos se ven en cuadrícula, kanban, formulario, galería, calendario o Gantt.",
+    alt: "Una tabla de facturas y luego la misma tabla en kanban, formulario, galería, calendario de vencimientos y diagrama de Gantt.",
+  },
 };
 
 export default copy;

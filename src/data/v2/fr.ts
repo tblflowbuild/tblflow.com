@@ -114,6 +114,11 @@ const copy: V2Copy = {
     title: "Le temps rendu se voit sur la carte",
     body: "Chaque étape confiée à une automatisation ou à un agent fait monter la part couverte et le gain estimé, à partir de vos propres volumes et taux.",
   },
+  views: {
+    labels: ["Galerie", "Calendrier", "Gantt"],
+    p: "Les mêmes données se lisent en grille, kanban, formulaire, galerie, calendrier ou Gantt.",
+    alt: "Un tableau de factures, puis la même table en kanban, en formulaire, en galerie, en calendrier des échéances et en diagramme de Gantt.",
+  },
 };
 
 export default copy;
