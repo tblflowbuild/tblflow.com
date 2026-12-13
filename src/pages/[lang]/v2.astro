@@ -25,6 +25,8 @@ const locale = Astro.params.lang as Locale;
 const c = v2(locale);
 /** Home journey scene shown with each situation; null = the MCP scene. */
 const CASE_SCENE = [2, 3, 4, null] as const;
+/** The process map is wide in the app: its situation gives it two thirds of the row, as on the home. */
+const WIDE_SCENE = 2;
 const mark = (i: number) => String(i + 1).padStart(2, '0');
 ---
 
@@ -75,7 +77,7 @@ const mark = (i: number) => String(i + 1).padStart(2, '0');
     </div>
     {c.cases.map((k, i) => (
       <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:items-center lg:gap-12">
-        <div class:list={['min-w-0 lg:col-span-5', i % 2 === 1 && 'lg:order-2']}>
+        <div class:list={['min-w-0', CASE_SCENE[i] === WIDE_SCENE ? 'lg:col-span-4' : 'lg:col-span-5', i % 2 === 1 && 'lg:order-2']}>
           <p class="font-mono text-sm text-[var(--fg-subtle)] tabular-nums">{mark(i)} · {k.label}</p>
           <h3 class="mt-3 text-2xl font-medium sm:text-3xl">{k.title}</h3>
           <p class="mt-4 text-lg text-[var(--fg-muted)]">{k.body}</p>
@@ -87,7 +89,7 @@ const mark = (i: number) => String(i + 1).padStart(2, '0');
             ))}
           </ul>
         </div>
-        <div class="min-w-0 lg:col-span-7">
+        <div class:list={['min-w-0', CASE_SCENE[i] === WIDE_SCENE ? 'lg:col-span-8' : 'lg:col-span-7']}>
           {CASE_SCENE[i] === null ? <McpScene locale={locale} /> : <ProductScene locale={locale} step={CASE_SCENE[i]} />}
         </div>
       </div>
