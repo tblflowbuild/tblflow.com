@@ -1,0 +1,22 @@
+/**
+ * Copy for the /{lang}/v2 presentation page (noindex, shown in meetings).
+ * One file per language in this folder, registered in index.ts. Non-French
+ * translations are to be reviewed by a native speaker.
+ * Only what is open in production belongs in `cases` and `pillars`; anything
+ * behind a switched-off flag goes in `roadmap`, without dates.
+ */
+export interface V2Copy {
+  badge: string;
+  banner: { text: string; link: string };
+  meta: { title: string; description: string };
+  hero: { title: string; subtitle: string; cta: string; ctaSecondary: string };
+  pillars: { title: string; body: string }[];
+  casesTitle: string;
+  cases: { label: string; title: string; body: string; points: string[] }[];
+  controlTitle: string;
+  control: { title: string; body: string }[];
+  roadmap: { title: string; note: string; items: string[] };
+  techTitle: string;
+  tech: string;
+}
+

@@ -1,29 +1,6 @@
-import type { Locale } from '@/config';
+import type { V2Copy } from './types';
 
-/**
- * Copy for the /{lang}/v2 presentation page (noindex, shown in meetings).
- * French first; add a language by adding its key to COPY. A locale with no
- * entry falls back to French rather than 404-ing, so the route exists in all
- * ten languages from day one.
- * Only what is open in production belongs in `cases` and `pillars`; anything
- * behind a switched-off flag goes in `roadmap`, without dates.
- */
-export interface V2Copy {
-  badge: string;
-  banner: { text: string; link: string };
-  meta: { title: string; description: string };
-  hero: { title: string; subtitle: string; cta: string; ctaSecondary: string };
-  pillars: { title: string; body: string }[];
-  casesTitle: string;
-  cases: { label: string; title: string; body: string; points: string[] }[];
-  controlTitle: string;
-  control: { title: string; body: string }[];
-  roadmap: { title: string; note: string; items: string[] };
-  techTitle: string;
-  tech: string;
-}
-
-const fr: V2Copy = {
+const copy: V2Copy = {
   badge: 'Nouvelle présentation',
   banner: {
     text: 'Vous consultez la nouvelle présentation de TblFlow.',
@@ -127,6 +104,4 @@ const fr: V2Copy = {
   tech: 'Chaque table est une vraie table PostgreSQL, interrogeable en SQL en lecture seule. Un serveur MCP et une API permettent de brancher vos propres outils et assistants.',
 };
 
-const COPY: Partial<Record<Locale, V2Copy>> = { fr };
-
-export const v2 = (locale: Locale): V2Copy => COPY[locale] ?? fr;
+export default copy;
