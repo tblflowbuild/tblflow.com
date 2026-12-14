@@ -118,7 +118,7 @@ const t = useTranslations(locale);
           </div>
 
           <a
-            href={tier.ctaHref}
+            href={tier.ctaHref.endsWith('/enterprise-quote') ? `${tier.ctaHref}?lang=${locale}` : tier.ctaHref}
             class:list={[
               'mt-6 block rounded-lg px-4 py-2 text-center text-sm font-medium transition-colors',
               tier.featured
