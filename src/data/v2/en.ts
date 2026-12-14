@@ -12,23 +12,9 @@ const copy: V2Copy = {
     title: 'Your data, processes and tools in one place. An AI that proposes, you who approve.',
     subtitle:
       'TblFlow replaces the pile of spreadsheets, isolated tools and re-keying with a single workspace: you stay in control, the AI prepares the repetitive work.',
-    cta: 'Try it free',
-    ctaSecondary: 'Talk to the team',
+    cta: 'Try it free, no card',
+    ctaSecondary: 'Try the demo',
   },
-  pillars: [
-    {
-      title: 'Well-organised data',
-      body: 'Tables as simple as a spreadsheet, with real databases underneath: links between tables, forms, calendars, dashboards.',
-    },
-    {
-      title: 'Visible processes',
-      body: 'A map of who does what, with which tool, and where the same information is re-entered — built from your documents and corrected by you.',
-    },
-    {
-      title: 'Connected tools',
-      body: 'Your current tools stay plugged in: nothing stops the day you start. Your data is also reachable from your AI assistant.',
-    },
-  ],
   casesTitle: 'Four situations, from day one to automation',
   cases: [
     {
@@ -68,7 +54,7 @@ const copy: V2Copy = {
     items: ['Built-in team messaging', 'Team management (calendars, objectives, sprints)', 'Meetings: minutes and extracted actions', 'Electronic invoicing'],
   },
   techTitle: 'For technical teams',
-  tech: 'Every table is a real PostgreSQL table, queryable in read-only SQL. An MCP server and an API let you plug in your own tools and assistants.',
+  tech: 'Every table is a real PostgreSQL table, queryable in read-only SQL. An MCP server and an API let you plug in your own tools and assistants. The application is built with NestJS and Next.js.',
   replay: "Replay",
   mcp: {
     connector: "TblFlow connected (MCP)",
@@ -85,6 +71,64 @@ const copy: V2Copy = {
     labels: ["Gallery", "Calendar", "Gantt"],
     p: "The same data reads as a grid, kanban, form, gallery, calendar or Gantt chart.",
     alt: "An invoice table, then the same table as a kanban board, a form, a gallery, a calendar of due dates and a Gantt chart.",
+  },
+  extra: {
+    reassurance: '14-day Essential trial, no credit card. The diagnosis of one process is free.',
+    audience: 'Designed first for SMEs, useful for very small businesses and mid-sized companies too. See for:',
+    trust: {
+      items: [
+        'Hosted in Vienna (European Union)',
+        'Data processing agreement (DPA)',
+        'Standard PostgreSQL export (pg_dump)',
+        'Audit log and fine-grained permissions',
+        'Self-hosting available (Enterprise)',
+      ],
+      link: 'See the Trust page',
+    },
+    tourTitle: 'The approach in five steps',
+    modelChoice: 'You choose the model: TblFlow AI, on credits, or your own key with the provider you prefer.',
+    keep: {
+      title: 'What you keep',
+      items: [
+        'Customer relationships, negotiation and decisions',
+        'Your current tools, as long as they serve you',
+        'Your data, exportable in standard PostgreSQL format',
+      ],
+    },
+    example: 'Fictitious example: the amounts on this screen are illustrative; yours are calculated from your volumes and rates.',
+    proof: {
+      title: 'What TblFlow replaces',
+      before: 'Today',
+      after: 'With TblFlow',
+      rows: [
+        { before: 'A tracking spreadsheet that everyone copies', after: 'A single table, with its views and permissions' },
+        { before: 'Scattered procedures, rarely up to date', after: 'Indexed documents and a process map' },
+        { before: 'Reminders and carry-overs done by hand', after: 'Automations and agents that you approve' },
+      ],
+    },
+    start: {
+      title: 'Get started in four steps',
+      steps: [
+        { title: 'Create your workspace', body: 'An email address is all it takes, no credit card.' },
+        { title: 'Describe or import', body: 'A need in a few sentences, a template, or your CSV and Excel files.' },
+        { title: 'Connect your tools', body: 'Plug in the ones you keep, at your own pace.' },
+        { title: 'Hand over a first task', body: 'An automation or an agent, with your approval before any sensitive action.' },
+      ],
+    },
+    faq: [
+      {
+        question: 'What happens at the end of the trial?',
+        answer: 'Without a subscription, the workspace goes back to the Free plan. If it exceeds the Free limits, it moves to targeted read-only: the oldest database stays editable, and only the owner can write.',
+      },
+      {
+        question: 'How long does it take to get started?',
+        answer: 'It depends on where you start from. A template or a file import gives you a usable database in the very first session; mapping your processes means gathering your documents and correcting the proposed map.',
+      },
+    ],
+    closing: {
+      title: 'See what it looks like for your business',
+      body: 'Try it with your own data, or tell us about your needs.',
+    },
   },
 };
 

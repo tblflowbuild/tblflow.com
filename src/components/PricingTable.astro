@@ -7,9 +7,13 @@ interface Props {
   locale: Locale;
   /** The full quota grid is worth it on /pricing, too heavy on the home page. */
   showQuotas?: boolean;
+  /** One primary label across a page (/v2): replaces the signup buttons' text. */
+  signupLabel?: string;
+  /** Where the self-hosting panel sends; mail by default. */
+  contactHref?: string;
 }
 
-const { locale, showQuotas = true } = Astro.props;
+const { locale, showQuotas = true, signupLabel, contactHref = `mailto:${SUPPORT_EMAIL}` } = Astro.props;
 const t = useTranslations(locale);
 ---
 
@@ -122,7 +126,7 @@ const t = useTranslations(locale);
                 : 'border border-[var(--border-strong)] hover:bg-[var(--bg-subtle)]',
             ]}
           >
-            {tier.cta[locale]}
+            {(tier.ctaHref.includes('/auth/signup') && signupLabel) || tier.cta[locale]}
           </a>
 
           <ul class="mt-6 space-y-3 text-sm">
@@ -212,7 +216,7 @@ const t = useTranslations(locale);
         <p class="mt-2 max-w-2xl text-sm text-[var(--fg-muted)]">{t('pricing.selfhost.body')}</p>
       </div>
       <a
-        href={`mailto:${SUPPORT_EMAIL}`}
+        href={contactHref}
         class="justify-self-start rounded-lg border border-[var(--border-strong)] px-5 py-2 text-sm font-medium whitespace-nowrap transition-colors hover:bg-[var(--bg-subtle)] sm:justify-self-end"
       >
         {t('pricing.selfhost.cta')}

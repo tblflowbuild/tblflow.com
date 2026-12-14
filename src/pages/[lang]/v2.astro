@@ -1,10 +1,9 @@
 ---
 /**
  * /{lang}/v2: the new presentation of TblFlow, shown in meetings (noindex).
- * Platform first where the home is problem first: the product window opens,
- * then four situations each with its animated product screen (the home's own
- * scenes, plus the MCP scene), the agent you approve, the measured result,
- * the no-account demo, and the roadmap of what is still switched off.
+ * Trust band, four animated situations, the five-step product window, the
+ * agent you approve, proof, getting started, demo, pricing, roadmap of what is
+ * still switched off, FAQ.
  */
 import Base from '@/layouts/Base.astro';
 import BackgroundCubes from '@/components/BackgroundCubes.astro';
@@ -12,10 +11,13 @@ import HeroTour from '@/components/HeroTour.astro';
 import ProductScene from '@/components/scenes/ProductScene.astro';
 import McpScene from '@/components/scenes/McpScene.astro';
 import DemoPreview from '@/components/DemoPreview.astro';
-import CtaBand from '@/components/CtaBand.astro';
+import PricingTable from '@/components/PricingTable.astro';
+import Faq from '@/components/Faq.astro';
+import { AUDIENCE_SLUGS, SOLUTIONS } from '@/data/solutions';
+import { useTranslations } from '@/i18n/ui';
 import { v2 } from '@/data/v2';
 import { localePath } from '@/i18n/utils';
-import { LOCALES, SIGNUP_TRIAL_URL, type Locale } from '@/config';
+import { APP_URL, LOCALES, SIGNUP_TRIAL_URL, type Locale } from '@/config';
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
@@ -23,6 +25,11 @@ export function getStaticPaths() {
 
 const locale = Astro.params.lang as Locale;
 const c = v2(locale);
+const x = c.extra;
+const t = useTranslations(locale);
+/** The app's public quote form: the site itself collects nothing. */
+const QUOTE_URL = `${APP_URL}/enterprise-quote`;
+const secondaryHref = localePath(locale, 'demo');
 /** Home journey scene shown with each situation; null = the MCP scene. */
 const CASE_SCENE = [2, 3, 4, null] as const;
 /** The process map is wide in the app: its situation gives it two thirds of the row, as on the home. */
@@ -36,6 +43,7 @@ const mark = (i: number) => String(i + 1).padStart(2, '0');
   description={c.meta.description}
   path={localePath(locale, 'v2')}
   noindex
+  headerCta={c.hero.cta}
 >
   {/* Visible marker so nobody mistakes this page for the current home. */}
   <div class="relative z-10 border-b border-[var(--border)] bg-[var(--bg-subtle)]">
@@ -55,20 +63,26 @@ const mark = (i: number) => String(i + 1).padStart(2, '0');
     <p class="animate-enter delay-1 mt-5 max-w-2xl text-lg text-[var(--fg-muted)]">{c.hero.subtitle}</p>
     <div class="animate-enter delay-2 mt-8 flex flex-col gap-3 sm:flex-row">
       <a href={SIGNUP_TRIAL_URL} class="ai-gradient-bg rounded-lg px-6 py-3 text-center text-base font-medium text-white">{c.hero.cta}</a>
-      <a href="mailto:contact@tblflow.com" class="rounded-lg border border-[var(--border-strong)] px-6 py-3 text-center text-base font-medium transition-colors hover:bg-[var(--bg-subtle)]">{c.hero.ctaSecondary}</a>
+      <a href={secondaryHref} class="rounded-lg border border-[var(--border-strong)] px-6 py-3 text-center text-base font-medium transition-colors hover:bg-[var(--bg-subtle)]">{c.hero.ctaSecondary}</a>
     </div>
-    <div class="animate-enter delay-3 mt-12">
-      <HeroTour locale={locale} moreViews={c.views} />
-    </div>
+      <div class="animate-enter delay-3 mt-4 text-sm text-[var(--fg-muted)]">
+        <p>{x.reassurance}</p>
+        <p class="mx-auto mt-3 max-w-3xl">
+          {x.audience}{' '}
+          {AUDIENCE_SLUGS.map((slug, i) => (
+            <Fragment>{i > 0 && ' · '}<a class="underline underline-offset-2 hover:text-[var(--fg)]" href={localePath(locale, `for/${slug}`)}>{SOLUTIONS[locale].audiences[slug].nav}</a></Fragment>
+          ))}
+        </p>
+      </div>
   </section>
 
-  <section class="mx-auto grid max-w-6xl gap-6 border-t border-[var(--border)] px-4 py-14 sm:px-6 md:grid-cols-3">
-    {c.pillars.map((p) => (
-      <div class="border-t border-[var(--border-strong)] pt-4">
-        <h2 class="text-lg font-medium">{p.title}</h2>
-        <p class="mt-2 text-[var(--fg-muted)]">{p.body}</p>
-      </div>
-    ))}
+  <section class="border-y border-[var(--border)] bg-[var(--bg-subtle)]">
+    <ul class="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-6 gap-y-2 px-4 py-5 text-sm sm:px-6">
+      {x.trust.items.map((item) => (
+        <li class="flex gap-2"><span class="text-[var(--color-ai-2)]" aria-hidden="true">✓</span>{item}</li>
+      ))}
+      <li><a class="underline underline-offset-2" href={localePath(locale, 'trust')}>{x.trust.link}</a></li>
+    </ul>
   </section>
 
   <section class="border-t border-[var(--border)]">
@@ -96,10 +110,18 @@ const mark = (i: number) => String(i + 1).padStart(2, '0');
     ))}
   </section>
 
+    <section class="border-t border-[var(--border)]">
+      <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+        <h2 class="mb-10 max-w-2xl text-3xl font-medium text-balance sm:text-4xl">{x.tourTitle}</h2>
+        <HeroTour locale={locale} moreViews={c.views} />
+      </div>
+    </section>
+
   <section class="border-t border-[var(--border)]">
     <div class="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-12 lg:items-center lg:gap-12">
       <div class="min-w-0 lg:col-span-5">
         <h2 class="text-3xl font-medium sm:text-4xl">{c.controlTitle}</h2>
+        <p class="mt-4 text-lg text-[var(--fg-muted)]">{x.modelChoice}</p>
         <ul class="mt-8 space-y-6">
           {c.control.map((k) => (
             <li class="border-t border-[var(--border-strong)] pt-4">
@@ -108,6 +130,14 @@ const mark = (i: number) => String(i + 1).padStart(2, '0');
             </li>
           ))}
         </ul>
+          <div class="card mt-8 p-5">
+            <h3 class="text-base font-medium">{x.keep.title}</h3>
+            <ul class="mt-3 space-y-2 text-[var(--fg-muted)]">
+              {x.keep.items.map((item) => (
+                <li class="flex gap-2"><span class="text-[var(--color-ai-2)]" aria-hidden="true">✓</span>{item}</li>
+              ))}
+            </ul>
+          </div>
       </div>
       <div class="min-w-0 lg:col-span-7">
         <ProductScene locale={locale} step={5} />
@@ -121,6 +151,7 @@ const mark = (i: number) => String(i + 1).padStart(2, '0');
         <p class="font-mono text-sm text-[var(--fg-subtle)]">{c.result.label}</p>
         <h2 class="mt-3 text-3xl font-medium text-balance sm:text-4xl">{c.result.title}</h2>
         <p class="mt-4 text-lg text-[var(--fg-muted)]">{c.result.body}</p>
+        <p class="mt-4 text-sm text-[var(--fg-subtle)]">{x.example}</p>
       </div>
       <div class="min-w-0 lg:col-span-8">
         <ProductScene locale={locale} step={6} />
@@ -128,19 +159,65 @@ const mark = (i: number) => String(i + 1).padStart(2, '0');
     </div>
   </section>
 
+      <section class="mx-auto max-w-6xl border-t border-[var(--border)] px-4 py-16 sm:px-6">
+        <h2 class="text-3xl font-medium sm:text-4xl">{x.proof.title}</h2>
+        <table class="mt-8 w-full text-left">
+          <thead>
+            <tr class="text-sm text-[var(--fg-subtle)]">
+              <th class="w-1/2 py-2 pr-4 font-normal">{x.proof.before}</th>
+              <th class="py-2 font-normal">{x.proof.after}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {x.proof.rows.map((r) => (
+              <tr class="border-t border-[var(--border)] align-top">
+                <td class="py-3 pr-4 text-[var(--fg-muted)]">{r.before}</td>
+                <td class="py-3 font-medium">{r.after}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
+      <section class="mx-auto max-w-6xl border-t border-[var(--border)] px-4 py-16 sm:px-6">
+        <h2 class="text-3xl font-medium sm:text-4xl">{x.start.title}</h2>
+        <ol class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {x.start.steps.map((step, i) => (
+            <li class="border-t border-[var(--border-strong)] pt-4">
+              <p class="font-mono text-sm text-[var(--fg-subtle)]">{mark(i)}</p>
+              <h3 class="mt-2 text-base font-medium">{step.title}</h3>
+              <p class="mt-2 text-[var(--fg-muted)]">{step.body}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
   <DemoPreview locale={locale} />
 
+  <PricingTable locale={locale} showQuotas={false} signupLabel={c.hero.cta} contactHref={QUOTE_URL} />
+
   <section class="mx-auto max-w-6xl border-t border-[var(--border)] px-4 py-16 sm:px-6">
-    <h2 class="text-2xl font-medium">{c.roadmap.title}</h2>
+    <h2 class="text-2xl font-medium">{c.techTitle}</h2>
+    <p class="mt-2 max-w-3xl text-[var(--fg-muted)]">{c.tech}</p>
+    <h2 class="mt-12 text-2xl font-medium">{c.roadmap.title}</h2>
     <p class="mt-2 text-sm text-[var(--fg-muted)]">{c.roadmap.note}</p>
     <ul class="mt-4 flex flex-wrap gap-2">
       {c.roadmap.items.map((i) => <li class="rounded-full border border-[var(--border-strong)] px-3 py-1 text-sm">{i}</li>)}
     </ul>
-    <h2 class="mt-12 text-2xl font-medium">{c.techTitle}</h2>
-    <p class="mt-2 max-w-3xl text-[var(--fg-muted)]">{c.tech}</p>
   </section>
 
-  <CtaBand locale={locale} />
+      <Faq locale={locale} extra={x.faq} />
+      <section class="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+        <div class="card px-6 py-14 text-center sm:px-14">
+          <h2 class="text-3xl font-medium text-balance sm:text-4xl">{x.closing.title}</h2>
+          <p class="mx-auto mt-3 max-w-xl text-lg text-[var(--fg-muted)]">{x.closing.body}</p>
+          <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+            <a href={SIGNUP_TRIAL_URL} class="ai-gradient-bg rounded-lg px-6 py-3 text-base font-medium text-white">{c.hero.cta}</a>
+            <a href={secondaryHref} class="rounded-lg border border-[var(--border-strong)] px-6 py-3 text-base font-medium transition-colors hover:bg-[var(--bg-subtle)]">{c.hero.ctaSecondary}</a>
+          </div>
+          <p class="mt-4 text-sm"><a class="underline underline-offset-2" href={QUOTE_URL}>{t('cta.secondary')}</a></p>
+        </div>
+      </section>
 </Base>
 
 <script>

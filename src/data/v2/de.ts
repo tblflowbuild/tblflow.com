@@ -12,23 +12,9 @@ const copy: V2Copy = {
     title: 'Ihre Daten, Prozesse und Tools an einem Ort. Eine KI, die vorschlägt – Sie geben frei.',
     subtitle:
       'TblFlow ersetzt den Stapel aus Tabellen, isolierten Tools und Mehrfacheingaben durch einen einzigen Arbeitsbereich: Sie behalten die Kontrolle, die KI übernimmt die wiederkehrende Arbeit.',
-    cta: 'Kostenlos testen',
-    ctaSecondary: 'Mit dem Team sprechen',
+    cta: 'Kostenlos testen, ohne Karte',
+    ctaSecondary: 'Demo testen',
   },
-  pillars: [
-    {
-      title: 'Gut geordnete Daten',
-      body: 'Tabellen so einfach wie eine Tabellenkalkulation, mit echten Datenbanken darunter: Verknüpfungen, Formulare, Kalender, Dashboards.',
-    },
-    {
-      title: 'Sichtbare Prozesse',
-      body: 'Die Karte, wer was womit tut und wo dieselbe Information erneut erfasst wird – aus Ihren Dokumenten erstellt und von Ihnen korrigiert.',
-    },
-    {
-      title: 'Verbundene Tools',
-      body: 'Ihre bisherigen Tools bleiben angeschlossen: Am Starttag steht nichts still. Ihre Daten sind auch aus Ihrem KI-Assistenten erreichbar.',
-    },
-  ],
   casesTitle: 'Vier Situationen – vom ersten Tag bis zur Automatisierung',
   cases: [
     {
@@ -68,7 +54,7 @@ const copy: V2Copy = {
     items: ['Integrierte Team-Nachrichten', 'Teamsteuerung (Kalender, Ziele, Sprints)', 'Meetings: Protokolle und extrahierte Aufgaben', 'Elektronische Rechnungsstellung'],
   },
   techTitle: 'Für technische Teams',
-  tech: 'Jede Tabelle ist eine echte PostgreSQL-Tabelle, per SQL lesend abfragbar. Ein MCP-Server und eine API binden Ihre eigenen Tools und Assistenten an.',
+  tech: 'Jede Tabelle ist eine echte PostgreSQL-Tabelle, per SQL lesend abfragbar. Ein MCP-Server und eine API binden Ihre eigenen Tools und Assistenten an. Die Anwendung ist mit NestJS und Next.js entwickelt.',
   replay: "Erneut abspielen",
   mcp: {
     connector: "TblFlow verbunden (MCP)",
@@ -85,6 +71,64 @@ const copy: V2Copy = {
     labels: ["Galerie", "Kalender", "Gantt"],
     p: "Dieselben Daten als Raster, Kanban, Formular, Galerie, Kalender oder Gantt-Diagramm.",
     alt: "Eine Rechnungstabelle, dann dieselbe Tabelle als Kanban, Formular, Galerie, Fälligkeitskalender und Gantt-Diagramm.",
+  },
+  extra: {
+    reassurance: '14 Tage Essential testen, ohne Kreditkarte. Die Diagnose eines Prozesses ist kostenlos.',
+    audience: 'In erster Linie für KMU konzipiert, auch für Kleinstunternehmen und größere Mittelständler nützlich. Ansehen für:',
+    trust: {
+      items: [
+        'Gehostet in Wien (Europäische Union)',
+        'Auftragsverarbeitungsvertrag (DPA)',
+        'Standardexport in PostgreSQL (pg_dump)',
+        'Audit-Protokoll und feingranulare Berechtigungen',
+        'Selbsthosting möglich (Enterprise)',
+      ],
+      link: 'Zur Seite „Vertrauen“',
+    },
+    tourTitle: 'Das Vorgehen in fünf Schritten',
+    modelChoice: 'Sie wählen das Modell: die TblFlow-KI mit Credits oder Ihren eigenen Schlüssel beim Anbieter Ihrer Wahl.',
+    keep: {
+      title: 'Was Sie behalten',
+      items: [
+        'Die Kundenbeziehung, die Verhandlung und die Entscheidungen',
+        'Ihre bisherigen Tools, solange sie Ihnen nützen',
+        'Ihre Daten, exportierbar im Standardformat von PostgreSQL',
+      ],
+    },
+    example: 'Fiktives Beispiel: Die Beträge auf diesem Bildschirm dienen der Veranschaulichung; Ihre werden mit Ihren Mengen und Sätzen berechnet.',
+    proof: {
+      title: 'Was TblFlow ersetzt',
+      before: 'Heute',
+      after: 'Mit TblFlow',
+      rows: [
+        { before: 'Eine Übersichtstabelle, die jeder für sich kopiert', after: 'Eine einzige Tabelle mit ihren Ansichten und Rechten' },
+        { before: 'Verstreute, selten aktuelle Arbeitsanweisungen', after: 'Indexierte Dokumente und eine Prozesslandkarte' },
+        { before: 'Von Hand erledigte Erinnerungen und Überträge', after: 'Automatisierungen und Agenten, die Sie freigeben' },
+      ],
+    },
+    start: {
+      title: 'In vier Schritten starten',
+      steps: [
+        { title: 'Erstellen Sie Ihren Arbeitsbereich', body: 'Eine E-Mail-Adresse genügt, ohne Kreditkarte.' },
+        { title: 'Beschreiben oder importieren', body: 'Ein Bedarf in wenigen Sätzen, eine Vorlage oder Ihre CSV- und Excel-Dateien.' },
+        { title: 'Verbinden Sie Ihre Tools', body: 'Schließen Sie die an, die Sie behalten, in Ihrem eigenen Tempo.' },
+        { title: 'Übergeben Sie eine erste Aufgabe', body: 'Eine Automatisierung oder ein Agent, mit Ihrer Freigabe vor jeder sensiblen Aktion.' },
+      ],
+    },
+    faq: [
+      {
+        question: 'Was passiert am Ende des Testzeitraums?',
+        answer: 'Ohne Abonnement kehrt der Arbeitsbereich zum Kostenlos-Tarif zurück. Überschreitet er dessen Grenzen, wechselt er in einen gezielten Nur-Lese-Modus: Die älteste Datenbank bleibt bearbeitbar, und nur der Eigentümer kann schreiben.',
+      },
+      {
+        question: 'Wie lange dauert der Einstieg?',
+        answer: 'Das hängt von Ihrem Ausgangspunkt ab. Eine Vorlage oder ein Dateiimport liefert schon in der ersten Sitzung eine nutzbare Datenbank; um die Prozesse abzubilden, müssen Sie Ihre Dokumente zusammentragen und die vorgeschlagene Karte korrigieren.',
+      },
+    ],
+    closing: {
+      title: 'Sehen Sie, was das für Ihr Geschäft bedeutet',
+      body: 'Testen Sie mit Ihren eigenen Daten oder schildern Sie uns Ihren Bedarf.',
+    },
   },
 };
 
