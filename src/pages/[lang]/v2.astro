@@ -28,7 +28,7 @@ const c = v2(locale);
 const x = c.extra;
 const t = useTranslations(locale);
 /** The app's public quote form: the site itself collects nothing. */
-const QUOTE_URL = `${APP_URL}/enterprise-quote`;
+const QUOTE_URL = `${APP_URL}/enterprise-quote?lang=${locale}`;
 const secondaryHref = localePath(locale, 'demo');
 /** Home journey scene shown with each situation; null = the MCP scene. */
 const CASE_SCENE = [2, 3, 4, null] as const;
