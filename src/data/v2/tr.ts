@@ -12,7 +12,7 @@ const copy: V2Copy = {
     title: 'Verileriniz, süreçleriniz ve araçlarınız tek bir yerde. Yapay zekâ önerir, siz onaylarsınız.',
     subtitle:
       'TblFlow, birikmiş tabloları, birbirinden kopuk araçları ve tekrar veri girişini tek bir çalışma alanıyla değiştirir: kontrol sizde kalır, yapay zekâ tekrarlayan işi hazırlar.',
-    cta: 'Kart gerekmeden ücretsiz deneyin',
+    cta: '14 gün deneme, kart gerekmez',
     ctaSecondary: 'Demoyu deneyin',
     trialNote: '14 gün ücretsiz deneme, kart gerekmez.',
     tourLabel: 'Beş adımda ürüne genel bakış',

@@ -12,7 +12,7 @@ const copy: V2Copy = {
     title: 'Ihre Daten, Prozesse und Tools an einem Ort. Eine KI, die vorschlägt – Sie geben frei.',
     subtitle:
       'TblFlow ersetzt den Stapel aus Tabellen, isolierten Tools und Mehrfacheingaben durch einen einzigen Arbeitsbereich: Sie behalten die Kontrolle, die KI übernimmt die wiederkehrende Arbeit.',
-    cta: 'Kostenlos testen, ohne Karte',
+    cta: '14 Tage testen, ohne Karte',
     ctaSecondary: 'Demo testen',
     trialNote: '14 Tage kostenlos testen, ohne Kreditkarte.',
     tourLabel: 'Produktüberblick in fünf Schritten',

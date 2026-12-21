@@ -12,7 +12,7 @@ const copy: V2Copy = {
     title: '数据、流程与工具集中在一处。AI 提出建议，由您审批。',
     subtitle:
       'TblFlow 用一个统一的工作空间取代堆积的表格、彼此孤立的工具和重复录入：主导权在您手中，重复性工作交给 AI 准备。',
-    cta: '免费试用，无需绑卡',
+    cta: '14天试用，无需绑卡',
     ctaSecondary: '体验演示',
     trialNote: '14 天免费试用，无需信用卡。',
     tourLabel: '五步了解产品',

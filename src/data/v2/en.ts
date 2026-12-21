@@ -12,7 +12,7 @@ const copy: V2Copy = {
     title: 'Your data, processes and tools in one place. An AI that proposes, you who approve.',
     subtitle:
       'TblFlow replaces the pile of spreadsheets, isolated tools and re-keying with a single workspace: you stay in control, the AI prepares the repetitive work.',
-    cta: 'Try it free, no card',
+    cta: '14-day trial, no card',
     ctaSecondary: 'Try the demo',
     trialNote: '14-day free trial, no credit card.',
     tourLabel: 'Product overview in five steps',

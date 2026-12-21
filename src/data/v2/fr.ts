@@ -15,7 +15,7 @@ const copy: V2Copy = {
     title: 'Vos données, vos process et vos outils au même endroit. Une IA qui propose, vous qui validez.',
     subtitle:
       'TblFlow remplace l’empilement de tableurs, d’outils isolés et de ressaisies par un seul espace de travail : vous gardez la main, l’IA prépare le travail répétitif.',
-    cta: 'Essayer gratuitement, sans carte',
+    cta: 'Essai 14 jours, sans carte',
     ctaSecondary: 'Tester la démo',
     trialNote: '14 jours d’essai gratuit, sans carte bancaire.',
     tourLabel: 'Aperçu du produit en cinq étapes',
