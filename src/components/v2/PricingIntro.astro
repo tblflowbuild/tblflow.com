@@ -1,0 +1,28 @@
+---
+/** Heading of the pricing section, with the links to the comparisons and the features. */
+import { features } from '@/data/features';
+import { useTranslations } from '@/i18n/ui';
+import { localePath } from '@/i18n/utils';
+import type { Locale } from '@/config';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<div class="mx-auto max-w-6xl border-t border-[var(--border)] px-4 pt-16 sm:px-6 sm:pt-20">
+  <header class="max-w-2xl">
+    <h2 class="text-3xl font-medium sm:text-4xl">{t('pricing.title')}</h2>
+    <p class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
+      <a href={localePath(locale, 'compare')} class="inline-flex items-center gap-2 text-[var(--color-ai-2)] hover:underline">
+        {t('compare.seeAll')} <span aria-hidden="true">→</span>
+      </a>
+      <a href={localePath(locale, 'features')} class="inline-flex items-center gap-2 text-[var(--color-ai-2)] hover:underline">
+        {features(locale).home.link} <span aria-hidden="true">→</span>
+      </a>
+    </p>
+  </header>
+</div>

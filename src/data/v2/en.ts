@@ -12,9 +12,12 @@ const copy: V2Copy = {
     title: 'Your data, processes and tools in one place. An AI that proposes, you who approve.',
     subtitle:
       'TblFlow replaces the pile of spreadsheets, isolated tools and re-keying with a single workspace: you stay in control, the AI prepares the repetitive work.',
-    cta: 'Try it free, no card',
+    cta: '14-day trial, no card',
     ctaSecondary: 'Try the demo',
+    trialNote: '14-day free trial, no credit card.',
+    tourLabel: 'Product overview in five steps',
   },
+  headerCta: '14-day trial',
   /** Pricing-grid buttons: one label per tier, not the hero's. */
   tierCta: { free: 'Create a free account', pro: '14-day trial, no card', business: 'Choose Team' },
   casesTitle: 'Four situations, from day one to automation',
@@ -33,8 +36,8 @@ const copy: V2Copy = {
     },
     {
       label: 'Automate',
-      title: 'An agent that prepares, you who decide',
-      body: 'Tasks with a simple rule become automations; those that require reading or writing go to an agent.',
+      title: "An accepted quote creates the order, no re-entry",
+      body: "One rule is enough: when a quote becomes Accepted, the order is created and the customer is notified. Anything that requires reading or writing goes to an agent.",
       points: ['No sensitive action without your approval', 'A log of what the agent did and why', 'Notification when scheduled runs finish'],
     },
     {
@@ -57,13 +60,16 @@ const copy: V2Copy = {
   },
   techTitle: 'For technical teams',
   tech: 'Every table is a real PostgreSQL table, queryable in read-only SQL. An MCP server and an API let you plug in your own tools and assistants. The application is built with NestJS and Next.js.',
+  techShort: 'Every table is a real PostgreSQL table, queryable in read-only SQL. An MCP server and an API let you plug in your own tools and assistants.',
+  viewTabs: { label: 'Choose a view', names: ['Grid', 'Kanban', 'Form', 'Gallery', 'Calendar', 'Gantt'] },
   replay: "Replay",
   mcp: {
     connector: "TblFlow connected (MCP)",
-    table: "Table · Invoices",
-    prompt: "Which invoices are overdue this month?",
-    answer: "{{n}} overdue invoices, {{total}} in total. Shall I prepare reminders following your procedure? Nothing goes out without your approval.",
+    table: "Table · Orders",
+    prompt: "Which orders are waiting for approval?",
+    answer: "{{n}} orders waiting for approval, {{total}} in total. Shall I mark them as approved? Nothing is changed without your approval.",
   },
+  scenes: { agentTitle: "“Reminders” agent", autoConfirm: "Confirm the order to the customer" },
   result: {
     label: "Result",
     title: "The time you get back shows on the map",
@@ -86,6 +92,7 @@ const copy: V2Copy = {
         'Self-hosting available (Enterprise)',
       ],
       link: 'See the Trust page',
+      linksLabel: 'By role:',
     },
     tourTitle: 'The approach in five steps',
     modelChoice: 'You choose the model: TblFlow AI, on credits, or your own key with the provider you prefer.',

@@ -1,0 +1,37 @@
+---
+/** "What TblFlow replaces": before / after table, then the time you get back (result scene). */
+import Result from '@/components/v2/Result.astro';
+import type { Locale } from '@/config';
+import type { V2Copy } from '@/data/v2';
+import type { V2Extra } from '@/data/v2/types';
+
+interface Props {
+  locale: Locale;
+  proof: V2Extra['proof'];
+  result: V2Copy['result'];
+  example: string;
+}
+
+const { locale, proof, result, example } = Astro.props;
+---
+
+<section class="mx-auto max-w-6xl border-t border-[var(--border)] px-4 py-16 sm:px-6">
+  <h2 class="text-3xl font-medium sm:text-4xl">{proof.title}</h2>
+  <table class="mt-8 w-full text-left">
+    <thead>
+      <tr class="text-sm text-[var(--fg-subtle)]">
+        <th class="w-1/2 py-2 pr-4 font-normal">{proof.before}</th>
+        <th class="py-2 font-normal">{proof.after}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {proof.rows.map((r) => (
+        <tr class="border-t border-[var(--border)] align-top">
+          <td class="py-3 pr-4 text-[var(--fg-muted)]">{r.before}</td>
+          <td class="py-3 font-medium">{r.after}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <Result locale={locale} result={result} example={example} />
+</section>

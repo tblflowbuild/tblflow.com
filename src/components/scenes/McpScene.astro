@@ -4,12 +4,13 @@
  * customer's tables through TblFlow's MCP server, reads the overdue invoices
  * and answers, offering to prepare reminders rather than sending them.
  * Same vocabulary and choreography as ProductScene (sc-rise, sc-stack,
- * played on scroll by scripts/scenes.ts); same fictional invoices as the
- * hero window (heroTour story).
+ * played on scroll by scripts/scenes.ts); the orders come from the
+ * accepted quotes of the hero demo.
  */
 import { APP_UI, fill } from '@/data/appUi';
 import { APP_ICON } from '@/data/appIcons';
 import { v2 } from '@/data/v2';
+import { V2_PENDING_ORDERS } from '@/data/v2/scenarios';
 import { formatPrice, type Locale } from '@/config';
 
 interface Props {
@@ -21,15 +22,11 @@ const ui = APP_UI[locale];
 const c = v2(locale);
 const ICON = APP_ICON;
 
-const LATE = [
-  { client: 'Studio Nova', no: '#1044', amount: 2150 },
-  { client: 'Bureau Duval', no: '#1046', amount: 1720 },
-  { client: 'Atelier Morel', no: '#1042', amount: 1280 },
-];
-const total = formatPrice(locale, LATE.reduce((sum, row) => sum + row.amount, 0));
+const ORDERS = V2_PENDING_ORDERS;
+const total = formatPrice(locale, ORDERS.reduce((sum, row) => sum + row.amount, 0));
 const CALLS = [
-  { tool: 'list_records', target: c.mcp.table, result: fill(ui.outResults, { n: LATE.length }) },
-  { tool: 'search_knowledge', target: 'relances-clients.md', result: fill(ui.outResults, { n: 1 }) },
+  { tool: 'list_records', target: c.mcp.table, result: fill(ui.outResults, { n: ORDERS.length }) },
+  { tool: 'aggregate_records', target: c.mcp.table, result: fill(ui.outResults, { n: 1 }) },
 ];
 ---
 
@@ -61,19 +58,18 @@ const CALLS = [
           ))}
           <div class="sc-rise rounded-lg border p-3" style="--d:1900">
             <ul class="tf-mono space-y-1 text-xs">
-              {LATE.map((row) => (
+              {ORDERS.map((row) => (
                 <li class="flex gap-3">
-                  <span class="tf-muted">{row.no}</span>
-                  <span class="truncate">{row.client}</span>
+                  <span class="truncate">{row.label}</span>
                   <span class="ml-auto tabular-nums">{formatPrice(locale, row.amount)}</span>
                 </li>
               ))}
             </ul>
-            <p class="mt-3 text-sm">{fill(c.mcp.answer, { n: LATE.length, total })}</p>
+            <p class="mt-3 text-sm">{fill(c.mcp.answer, { n: ORDERS.length, total })}</p>
           </div>
         </div>
       </div>
-      <p class="rounded-lg border px-3 py-2 tf-muted" aria-hidden="true">{ui.placeholder}</p>
+      <p class="pointer-events-none cursor-default select-none rounded-lg border px-3 py-2 tf-muted" role="presentation" aria-hidden="true">{ui.placeholder}</p>
     </div>
   </div>
 

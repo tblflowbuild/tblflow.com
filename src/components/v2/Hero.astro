@@ -1,0 +1,42 @@
+---
+/**
+ * First screen, two columns from lg: the promise, the two buttons and the
+ * trial note on the left, the five-step product carousel on the right. Below
+ * lg the carousel sits under the buttons, full width. The H1 is plain
+ * server-rendered text (no entrance animation, so the largest paint is not
+ * delayed). The audience links live in TrustBar, not here.
+ */
+import HeroTour from '@/components/HeroTour.astro';
+import { pm } from '@/data/processMap';
+import { SIGNUP_TRIAL_URL, type Locale } from '@/config';
+import type { V2Copy } from '@/data/v2';
+
+interface Props {
+  locale: Locale;
+  hero: V2Copy['hero'];
+  /** Gallery, calendar and Gantt views of the carousel's tables scene. */
+  views: V2Copy['views'];
+  /** Accessible name of the carousel's view tabs. */
+  viewTabs: V2Copy['viewTabs'];
+  secondaryHref: string;
+}
+
+const { locale, hero, views, viewTabs, secondaryHref } = Astro.props;
+---
+
+<section class="relative mx-auto max-w-6xl px-4 pt-12 pb-14 sm:px-6 sm:pt-16 lg:pt-20">
+  <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-12">
+    <div>
+      <h1 class="max-w-2xl text-3xl leading-[1.1] font-medium tracking-[-0.03em] text-balance sm:text-5xl">{pm(locale, 'home.hero.title')}</h1>
+      <p class="animate-enter delay-1 mt-5 max-w-xl text-lg text-[var(--fg-muted)]">{hero.title}</p>
+      <div class="animate-enter delay-2 mt-8 flex flex-col gap-3 sm:flex-row">
+        <a href={SIGNUP_TRIAL_URL} class="ai-gradient-bg rounded-lg px-6 py-3 text-center text-base font-medium text-white">{hero.cta}</a>
+        <a href={secondaryHref} class="rounded-lg border border-[var(--border-strong)] px-6 py-3 text-center text-base font-medium transition-colors hover:bg-[var(--bg-subtle)]">{hero.ctaSecondary}</a>
+      </div>
+      <p class="animate-enter delay-3 mt-4 text-sm text-[var(--fg-muted)]">{hero.trialNote}</p>
+    </div>
+    <div class="animate-enter delay-2 min-w-0">
+      <HeroTour locale={locale} moreViews={views} viewsLabel={viewTabs.label} label={hero.tourLabel} />
+    </div>
+  </div>
+</section>

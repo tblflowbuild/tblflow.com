@@ -12,9 +12,12 @@ const copy: V2Copy = {
     title: 'Sus datos, procesos y herramientas en un solo lugar. Una IA que propone, usted que valida.',
     subtitle:
       'TblFlow sustituye la acumulación de hojas de cálculo, herramientas aisladas y reintroducciones de datos por un único espacio de trabajo: usted mantiene el control, la IA prepara el trabajo repetitivo.',
-    cta: 'Probar gratis, sin tarjeta',
+    cta: 'Prueba de 14 días, sin tarjeta',
     ctaSecondary: 'Probar la demo',
+    trialNote: '14 días de prueba gratuita, sin tarjeta.',
+    tourLabel: 'Vista del producto en cinco pasos',
   },
+  headerCta: 'Prueba de 14 días',
   /** Pricing-grid buttons: one label per tier, not the hero's. */
   tierCta: { free: 'Crear una cuenta gratuita', pro: 'Prueba de 14 días, sin tarjeta', business: 'Elegir Equipo' },
   casesTitle: 'Cuatro situaciones, del primer día a la automatización',
@@ -33,8 +36,8 @@ const copy: V2Copy = {
     },
     {
       label: 'Automatizar',
-      title: 'Un agente que prepara, usted que decide',
-      body: 'Las tareas con regla sencilla pasan a automatización; las que exigen leer o redactar van a un agente.',
+      title: "El presupuesto aceptado crea el pedido, sin reintroducir datos",
+      body: "Basta una regla: cuando un presupuesto pasa a Aceptado, se crea el pedido y se avisa al cliente. Lo que exige leer o redactar va a un agente.",
       points: ['Ninguna acción sensible sin su validación', 'Registro de lo que hizo el agente y por qué', 'Notificación al terminar las ejecuciones programadas'],
     },
     {
@@ -57,13 +60,16 @@ const copy: V2Copy = {
   },
   techTitle: 'Para los equipos técnicos',
   tech: 'Cada tabla es una tabla PostgreSQL real, consultable en SQL de solo lectura. Un servidor MCP y una API permiten conectar sus propias herramientas y asistentes. La aplicación está desarrollada con NestJS y Next.js.',
+  techShort: 'Cada tabla es una tabla PostgreSQL real, consultable en SQL de solo lectura. Un servidor MCP y una API permiten conectar sus propias herramientas y asistentes.',
+  viewTabs: { label: 'Elegir una vista', names: ['Cuadrícula', 'Kanban', 'Formulario', 'Galería', 'Calendario', 'Gantt'] },
   replay: "Repetir",
   mcp: {
     connector: "TblFlow conectado (MCP)",
-    table: "Tabla · Facturas",
-    prompt: "¿Qué facturas están vencidas este mes?",
-    answer: "{{n}} facturas vencidas, {{total}} en total. ¿Preparo los recordatorios según su procedimiento? Nada sale sin su aprobación.",
+    table: "Tabla · Pedidos",
+    prompt: "¿Qué pedidos están pendientes de validación?",
+    answer: "{{n}} pedidos pendientes de validación, {{total}} en total. ¿Los marco como validados? No se modifica nada sin su aprobación.",
   },
+  scenes: { agentTitle: "Agente «Recordatorios»", autoConfirm: "Confirmar el pedido al cliente" },
   result: {
     label: "Resultado",
     title: "El tiempo recuperado se ve en el mapa",
@@ -86,6 +92,7 @@ const copy: V2Copy = {
         'Autoalojamiento posible (Enterprise)',
       ],
       link: 'Ver la página Confianza',
+      linksLabel: 'Por perfil:',
     },
     tourTitle: 'El método en cinco pasos',
     modelChoice: 'Usted elige el modelo: la IA de TblFlow, con créditos, o su propia clave del proveedor que prefiera.',

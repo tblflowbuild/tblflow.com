@@ -1,0 +1,25 @@
+---
+/** "The time you get back": coverage and gain, next to the animated result scene (step 6). A sub-block of "What TblFlow replaces". */
+import ProductScene from '@/components/scenes/ProductScene.astro';
+import type { Locale } from '@/config';
+import type { V2Copy } from '@/data/v2';
+
+interface Props {
+  locale: Locale;
+  result: V2Copy['result'];
+  example: string;
+}
+
+const { locale, result, example } = Astro.props;
+---
+
+<div class="mt-14 grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+  <div class="min-w-0 lg:col-span-4">
+    <h3 class="text-2xl font-medium text-balance sm:text-3xl">{result.title}</h3>
+    <p class="mt-4 text-lg text-[var(--fg-muted)]">{result.body}</p>
+    <p class="mt-4 text-sm text-[var(--fg-subtle)]">{example}</p>
+  </div>
+  <div class="min-w-0 lg:col-span-8">
+    <ProductScene locale={locale} step={6} />
+  </div>
+</div>

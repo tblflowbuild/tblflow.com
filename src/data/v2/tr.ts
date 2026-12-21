@@ -12,9 +12,12 @@ const copy: V2Copy = {
     title: 'Verileriniz, süreçleriniz ve araçlarınız tek bir yerde. Yapay zekâ önerir, siz onaylarsınız.',
     subtitle:
       'TblFlow, birikmiş tabloları, birbirinden kopuk araçları ve tekrar veri girişini tek bir çalışma alanıyla değiştirir: kontrol sizde kalır, yapay zekâ tekrarlayan işi hazırlar.',
-    cta: 'Kart gerekmeden ücretsiz deneyin',
+    cta: '14 gün deneme, kart gerekmez',
     ctaSecondary: 'Demoyu deneyin',
+    trialNote: '14 gün ücretsiz deneme, kart gerekmez.',
+    tourLabel: 'Beş adımda ürüne genel bakış',
   },
+  headerCta: '14 gün deneme',
   /** Pricing-grid buttons: one label per tier, not the hero's. */
   tierCta: { free: 'Ücretsiz hesap oluştur', pro: '14 gün deneme, kart gerekmez', business: 'Team planını seç' },
   casesTitle: 'İlk günden otomasyona dört durum',
@@ -33,8 +36,8 @@ const copy: V2Copy = {
     },
     {
       label: 'Otomatikleştirmek',
-      title: 'Ajan hazırlar, siz karar verirsiniz',
-      body: 'Basit kurallı görevler otomasyona, okumayı veya yazmayı gerektirenler ajana gider.',
+      title: "Kabul edilen teklif, yeniden giriş olmadan siparişi oluşturur",
+      body: "Tek bir kural yeter: teklif Kabul edildi durumuna geçince sipariş oluşturulur ve müşteri bilgilendirilir. Okumayı veya yazmayı gerektiren işler ajana gider.",
       points: ['Onayınız olmadan hassas işlem yapılmaz', 'Ajanın ne yaptığının ve nedeninin kaydı', 'Zamanlanmış çalıştırmalar bitince bildirim'],
     },
     {
@@ -57,13 +60,16 @@ const copy: V2Copy = {
   },
   techTitle: 'Teknik ekipler için',
   tech: 'Her tablo gerçek bir PostgreSQL tablosudur ve salt okunur SQL ile sorgulanabilir. Bir MCP sunucusu ve bir API, kendi araçlarınızı ve asistanlarınızı bağlamanıza olanak tanır. Uygulama NestJS ve Next.js ile geliştirilmiştir.',
+  techShort: 'Her tablo gerçek bir PostgreSQL tablosudur ve salt okunur SQL ile sorgulanabilir. Bir MCP sunucusu ve bir API, kendi araçlarınızı ve asistanlarınızı bağlamanıza olanak tanır.',
+  viewTabs: { label: 'Bir görünüm seçin', names: ['Izgara', 'Kanban', 'Form', 'Galeri', 'Takvim', 'Gantt'] },
   replay: "Yeniden oynat",
   mcp: {
     connector: "TblFlow bağlı (MCP)",
-    table: "Tablo · Faturalar",
-    prompt: "Bu ay hangi faturaların vadesi geçti?",
-    answer: "Vadesi geçmiş {{n}} fatura, toplam {{total}}. Prosedürünüze göre hatırlatmaları hazırlayayım mı? Onayınız olmadan hiçbir şey gönderilmez.",
+    table: "Tablo · Siparişler",
+    prompt: "Hangi siparişler onay bekliyor?",
+    answer: "Onay bekleyen {{n}} sipariş, toplam {{total}}. Onaylandı olarak işaretleyeyim mi? Onayınız olmadan hiçbir şey değişmez.",
   },
+  scenes: { agentTitle: "«Hatırlatma» ajanı", autoConfirm: "Siparişi müşteriye onayla" },
   result: {
     label: "Sonuç",
     title: "Kazanılan zaman haritada görünür",
@@ -86,6 +92,7 @@ const copy: V2Copy = {
         'Kendi sunucunuzda barındırma mümkün (Enterprise)',
       ],
       link: 'Güven sayfasını görün',
+      linksLabel: 'Role göre:',
     },
     tourTitle: 'Beş adımda yaklaşım',
     modelChoice: 'Modeli siz seçersiniz: TblFlow yapay zekâsı (kredi ile) ya da tercih ettiğiniz sağlayıcıdan kendi anahtarınız.',
