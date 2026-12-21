@@ -14,7 +14,10 @@ const copy: V2Copy = {
       'TblFlow 用一个统一的工作空间取代堆积的表格、彼此孤立的工具和重复录入：主导权在您手中，重复性工作交给 AI 准备。',
     cta: '免费试用，无需绑卡',
     ctaSecondary: '体验演示',
+    trialNote: '14 天免费试用，无需信用卡。',
+    tourLabel: '五步了解产品',
   },
+  headerCta: '14 天试用',
   /** Pricing-grid buttons: one label per tier, not the hero's. */
   tierCta: { free: '创建免费账户', pro: '14天试用，无需绑卡', business: '选择团队版' },
   casesTitle: '从第一天到自动化的四种场景',
@@ -57,6 +60,8 @@ const copy: V2Copy = {
   },
   techTitle: '面向技术团队',
   tech: '每张表都是真正的 PostgreSQL 表，可用只读 SQL 查询。MCP 服务器和 API 可接入您自己的工具和助手。本应用基于 NestJS 和 Next.js 构建。',
+  techShort: '每张表都是真正的 PostgreSQL 表，可用只读 SQL 查询。MCP 服务器和 API 可接入您自己的工具和助手。',
+  viewTabs: { label: '选择视图', names: ['网格', '看板', '表单', '画廊', '日历', '甘特图'] },
   replay: "重新播放",
   mcp: {
     connector: "TblFlow 已连接（MCP）",
@@ -86,6 +91,7 @@ const copy: V2Copy = {
         '支持自托管（企业版）',
       ],
       link: '查看信任页面',
+      linksLabel: '按角色：',
     },
     tourTitle: '五步了解整个流程',
     modelChoice: '模型由您选择：TblFlow 自带的 AI（按额度计费），或您在所选服务商处获取的自有密钥。',

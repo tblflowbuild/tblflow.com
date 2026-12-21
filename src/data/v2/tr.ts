@@ -14,7 +14,10 @@ const copy: V2Copy = {
       'TblFlow, birikmiş tabloları, birbirinden kopuk araçları ve tekrar veri girişini tek bir çalışma alanıyla değiştirir: kontrol sizde kalır, yapay zekâ tekrarlayan işi hazırlar.',
     cta: 'Kart gerekmeden ücretsiz deneyin',
     ctaSecondary: 'Demoyu deneyin',
+    trialNote: '14 gün ücretsiz deneme, kart gerekmez.',
+    tourLabel: 'Beş adımda ürüne genel bakış',
   },
+  headerCta: '14 gün deneme',
   /** Pricing-grid buttons: one label per tier, not the hero's. */
   tierCta: { free: 'Ücretsiz hesap oluştur', pro: '14 gün deneme, kart gerekmez', business: 'Team planını seç' },
   casesTitle: 'İlk günden otomasyona dört durum',
@@ -57,6 +60,8 @@ const copy: V2Copy = {
   },
   techTitle: 'Teknik ekipler için',
   tech: 'Her tablo gerçek bir PostgreSQL tablosudur ve salt okunur SQL ile sorgulanabilir. Bir MCP sunucusu ve bir API, kendi araçlarınızı ve asistanlarınızı bağlamanıza olanak tanır. Uygulama NestJS ve Next.js ile geliştirilmiştir.',
+  techShort: 'Her tablo gerçek bir PostgreSQL tablosudur ve salt okunur SQL ile sorgulanabilir. Bir MCP sunucusu ve bir API, kendi araçlarınızı ve asistanlarınızı bağlamanıza olanak tanır.',
+  viewTabs: { label: 'Bir görünüm seçin', names: ['Izgara', 'Kanban', 'Form', 'Galeri', 'Takvim', 'Gantt'] },
   replay: "Yeniden oynat",
   mcp: {
     connector: "TblFlow bağlı (MCP)",
@@ -86,6 +91,7 @@ const copy: V2Copy = {
         'Kendi sunucunuzda barındırma mümkün (Enterprise)',
       ],
       link: 'Güven sayfasını görün',
+      linksLabel: 'Role göre:',
     },
     tourTitle: 'Beş adımda yaklaşım',
     modelChoice: 'Modeli siz seçersiniz: TblFlow yapay zekâsı (kredi ile) ya da tercih ettiğiniz sağlayıcıdan kendi anahtarınız.',

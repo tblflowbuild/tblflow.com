@@ -14,7 +14,10 @@ const copy: V2Copy = {
       'TblFlow は、散らばった表計算、孤立したツール、二重入力を一つのワークスペースに置き換えます。主導権はあなたに、繰り返しの作業の準備は AI に。',
     cta: 'カード不要で無料で試す',
     ctaSecondary: 'デモを試す',
+    trialNote: '14日間の無料トライアル。クレジットカードは不要です。',
+    tourLabel: '5つのステップで見る製品の概要',
   },
+  headerCta: '14日間お試し',
   /** Pricing-grid buttons: one label per tier, not the hero's. */
   tierCta: { free: '無料アカウントを作成', pro: '14日間無料トライアル、カード不要', business: 'チームを選ぶ' },
   casesTitle: '初日から自動化まで、四つの場面',
@@ -57,6 +60,8 @@ const copy: V2Copy = {
   },
   techTitle: '技術チーム向け',
   tech: '各テーブルは本物の PostgreSQL テーブルで、読み取り専用の SQL で照会できます。MCP サーバーと API で、独自のツールやアシスタントを接続できます。本アプリケーションは NestJS と Next.js で構築されています。',
+  techShort: '各テーブルは本物の PostgreSQL テーブルで、読み取り専用の SQL で照会できます。MCP サーバーと API で、独自のツールやアシスタントを接続できます。',
+  viewTabs: { label: '表示を選ぶ', names: ['グリッド', 'カンバン', 'フォーム', 'ギャラリー', 'カレンダー', 'ガント'] },
   replay: "もう一度再生",
   mcp: {
     connector: "TblFlow 接続済み（MCP）",
@@ -86,6 +91,7 @@ const copy: V2Copy = {
         'セルフホストも可能（Enterprise）',
       ],
       link: '信頼性ページを見る',
+      linksLabel: '職種別：',
     },
     tourTitle: '5 つのステップで見る進め方',
     modelChoice: 'モデルはお選びいただけます：TblFlow の AI（クレジット制）か、お好みのプロバイダーで取得した独自のキー。',

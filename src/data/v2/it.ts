@@ -14,7 +14,10 @@ const copy: V2Copy = {
       'TblFlow sostituisce l’accumulo di fogli di calcolo, strumenti isolati e doppie immissioni con un unico spazio di lavoro: tu mantieni il controllo, l’IA prepara il lavoro ripetitivo.',
     cta: 'Prova gratis, senza carta',
     ctaSecondary: 'Prova la demo',
+    trialNote: '14 giorni di prova gratuita, senza carta.',
+    tourLabel: 'Panoramica del prodotto in cinque passaggi',
   },
+  headerCta: 'Prova di 14 giorni',
   /** Pricing-grid buttons: one label per tier, not the hero's. */
   tierCta: { free: 'Crea un account gratuito', pro: 'Prova di 14 giorni, senza carta', business: 'Scegli Team' },
   casesTitle: 'Quattro situazioni, dal primo giorno all’automazione',
@@ -57,6 +60,8 @@ const copy: V2Copy = {
   },
   techTitle: 'Per i team tecnici',
   tech: 'Ogni tabella è una vera tabella PostgreSQL, interrogabile in SQL in sola lettura. Un server MCP e un’API permettono di collegare i tuoi strumenti e assistenti. L’applicazione è costruita con NestJS e Next.js.',
+  techShort: 'Ogni tabella è una vera tabella PostgreSQL, interrogabile in SQL in sola lettura. Un server MCP e un’API permettono di collegare i tuoi strumenti e assistenti.',
+  viewTabs: { label: 'Scegli una vista', names: ['Griglia', 'Kanban', 'Modulo', 'Galleria', 'Calendario', 'Gantt'] },
   replay: "Riproduci",
   mcp: {
     connector: "TblFlow collegato (MCP)",
@@ -86,6 +91,7 @@ const copy: V2Copy = {
         'Self-hosting possibile (Enterprise)',
       ],
       link: 'Vedi la pagina Fiducia',
+      linksLabel: 'Per ruolo:',
     },
     tourTitle: 'Il percorso in cinque passi',
     modelChoice: 'Scegli il modello: l’IA di TblFlow, a crediti, oppure la tua chiave presso il fornitore che preferisci.',

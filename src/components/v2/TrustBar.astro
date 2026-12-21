@@ -1,0 +1,22 @@
+---
+/** Band of reassurance points under the hero, with a link to the Trust page. */
+import { localePath } from '@/i18n/utils';
+import type { Locale } from '@/config';
+import type { V2Extra } from '@/data/v2/types';
+
+interface Props {
+  locale: Locale;
+  trust: V2Extra['trust'];
+}
+
+const { locale, trust } = Astro.props;
+---
+
+<section class="border-y border-[var(--border)] bg-[var(--bg-subtle)]">
+  <ul class="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-6 gap-y-2 px-4 py-5 text-sm sm:px-6">
+    {trust.items.map((item) => (
+      <li class="flex gap-2"><span class="text-[var(--color-ai-2)]" aria-hidden="true">✓</span>{item}</li>
+    ))}
+    <li><a class="underline underline-offset-2" href={localePath(locale, 'trust')}>{trust.link}</a></li>
+  </ul>
+</section>

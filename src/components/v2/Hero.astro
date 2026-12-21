@@ -1,0 +1,35 @@
+---
+/** First screen: heading, two buttons, reassurance line and the audience links. */
+import { AUDIENCE_SLUGS, SOLUTIONS } from '@/data/solutions';
+import { localePath } from '@/i18n/utils';
+import { SIGNUP_TRIAL_URL, type Locale } from '@/config';
+import type { V2Copy } from '@/data/v2';
+
+interface Props {
+  locale: Locale;
+  hero: V2Copy['hero'];
+  reassurance: string;
+  audience: string;
+  secondaryHref: string;
+}
+
+const { locale, hero, reassurance, audience, secondaryHref } = Astro.props;
+---
+
+<section class="relative mx-auto max-w-6xl px-4 pt-14 pb-16 sm:px-6 sm:pt-20">
+  <h1 class="animate-enter max-w-4xl text-3xl leading-[1.1] font-medium tracking-[-0.03em] text-balance sm:text-5xl">{hero.title}</h1>
+  <p class="animate-enter delay-1 mt-5 max-w-2xl text-lg text-[var(--fg-muted)]">{hero.subtitle}</p>
+  <div class="animate-enter delay-2 mt-8 flex flex-col gap-3 sm:flex-row">
+    <a href={SIGNUP_TRIAL_URL} class="ai-gradient-bg rounded-lg px-6 py-3 text-center text-base font-medium text-white">{hero.cta}</a>
+    <a href={secondaryHref} class="rounded-lg border border-[var(--border-strong)] px-6 py-3 text-center text-base font-medium transition-colors hover:bg-[var(--bg-subtle)]">{hero.ctaSecondary}</a>
+  </div>
+  <div class="animate-enter delay-3 mt-4 text-sm text-[var(--fg-muted)]">
+    <p>{reassurance}</p>
+    <p class="mx-auto mt-3 max-w-3xl">
+      {audience}{' '}
+      {AUDIENCE_SLUGS.map((slug, i) => (
+        <Fragment>{i > 0 && ' · '}<a class="underline underline-offset-2 hover:text-[var(--fg)]" href={localePath(locale, `for/${slug}`)}>{SOLUTIONS[locale].audiences[slug].nav}</a></Fragment>
+      ))}
+    </p>
+  </div>
+</section>

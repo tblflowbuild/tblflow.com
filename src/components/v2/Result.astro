@@ -1,0 +1,28 @@
+---
+/** "The time you get back": coverage and gain, next to the animated result scene (step 6). */
+import ProductScene from '@/components/scenes/ProductScene.astro';
+import type { Locale } from '@/config';
+import type { V2Copy } from '@/data/v2';
+
+interface Props {
+  locale: Locale;
+  result: V2Copy['result'];
+  example: string;
+}
+
+const { locale, result, example } = Astro.props;
+---
+
+<section class="border-t border-[var(--border)]">
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-12 lg:items-center lg:gap-12">
+    <div class="min-w-0 lg:col-span-4">
+      <p class="font-mono text-sm text-[var(--fg-subtle)]">{result.label}</p>
+      <h2 class="mt-3 text-3xl font-medium text-balance sm:text-4xl">{result.title}</h2>
+      <p class="mt-4 text-lg text-[var(--fg-muted)]">{result.body}</p>
+      <p class="mt-4 text-sm text-[var(--fg-subtle)]">{example}</p>
+    </div>
+    <div class="min-w-0 lg:col-span-8">
+      <ProductScene locale={locale} step={6} />
+    </div>
+  </div>
+</section>

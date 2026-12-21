@@ -14,7 +14,10 @@ const copy: V2Copy = {
       'TblFlow ersetzt den Stapel aus Tabellen, isolierten Tools und Mehrfacheingaben durch einen einzigen Arbeitsbereich: Sie behalten die Kontrolle, die KI übernimmt die wiederkehrende Arbeit.',
     cta: 'Kostenlos testen, ohne Karte',
     ctaSecondary: 'Demo testen',
+    trialNote: '14 Tage kostenlos testen, ohne Kreditkarte.',
+    tourLabel: 'Produktüberblick in fünf Schritten',
   },
+  headerCta: '14 Tage testen',
   /** Pricing-grid buttons: one label per tier, not the hero's. */
   tierCta: { free: 'Kostenloses Konto erstellen', pro: '14 Tage testen, ohne Karte', business: 'Team wählen' },
   casesTitle: 'Vier Situationen – vom ersten Tag bis zur Automatisierung',
@@ -57,6 +60,8 @@ const copy: V2Copy = {
   },
   techTitle: 'Für technische Teams',
   tech: 'Jede Tabelle ist eine echte PostgreSQL-Tabelle, per SQL lesend abfragbar. Ein MCP-Server und eine API binden Ihre eigenen Tools und Assistenten an. Die Anwendung ist mit NestJS und Next.js entwickelt.',
+  techShort: 'Jede Tabelle ist eine echte PostgreSQL-Tabelle, per SQL lesend abfragbar. Ein MCP-Server und eine API binden Ihre eigenen Tools und Assistenten an.',
+  viewTabs: { label: 'Ansicht wählen', names: ['Raster', 'Kanban', 'Formular', 'Galerie', 'Kalender', 'Gantt'] },
   replay: "Erneut abspielen",
   mcp: {
     connector: "TblFlow verbunden (MCP)",
@@ -86,6 +91,7 @@ const copy: V2Copy = {
         'Selbsthosting möglich (Enterprise)',
       ],
       link: 'Zur Seite „Vertrauen“',
+      linksLabel: 'Nach Rolle:',
     },
     tourTitle: 'Das Vorgehen in fünf Schritten',
     modelChoice: 'Sie wählen das Modell: die TblFlow-KI mit Credits oder Ihren eigenen Schlüssel beim Anbieter Ihrer Wahl.',
