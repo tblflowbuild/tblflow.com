@@ -1,12 +1,18 @@
 ---
-/** "What TblFlow replaces": before / after table. */
+/** "What TblFlow replaces": before / after table, then the time you get back (result scene). */
+import Result from '@/components/v2/Result.astro';
+import type { Locale } from '@/config';
+import type { V2Copy } from '@/data/v2';
 import type { V2Extra } from '@/data/v2/types';
 
 interface Props {
+  locale: Locale;
   proof: V2Extra['proof'];
+  result: V2Copy['result'];
+  example: string;
 }
 
-const { proof } = Astro.props;
+const { locale, proof, result, example } = Astro.props;
 ---
 
 <section class="mx-auto max-w-6xl border-t border-[var(--border)] px-4 py-16 sm:px-6">
@@ -27,4 +33,5 @@ const { proof } = Astro.props;
       ))}
     </tbody>
   </table>
+  <Result locale={locale} result={result} example={example} />
 </section>
