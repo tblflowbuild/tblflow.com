@@ -22,7 +22,7 @@ import PricingIntro from '@/components/v2/PricingIntro.astro';
 import ClosingCta from '@/components/v2/ClosingCta.astro';
 import { v2 } from '@/data/v2';
 import { localePath } from '@/i18n/utils';
-import { APP_URL, LOCALES, SIGNUP_FREE_URL, SIGNUP_TRIAL_URL, type Locale } from '@/config';
+import { LOCALES, signupUrl, type LandingVariant, type Locale } from '@/config';
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
@@ -31,11 +31,14 @@ export function getStaticPaths() {
 const locale = Astro.params.lang as Locale;
 const c = v2(locale);
 const x = c.extra;
+/** Variant of the A/B test this page serves. The test is not running: this page is A, a /v2-b page would pass 'B'. */
+const VARIANT: LandingVariant = 'A';
+const trialHref = signupUrl('trial', VARIANT);
 /** Pricing-grid buttons: one label and destination per tier (Enterprise keeps its quote form). */
 const TIER_CTAS = {
-  free: { label: c.tierCta.free, href: SIGNUP_FREE_URL },
-  pro: { label: c.tierCta.pro, href: SIGNUP_TRIAL_URL },
-  business: { label: c.tierCta.business, href: `${APP_URL}/auth/signup?plan=business` },
+  free: { label: c.tierCta.free, href: signupUrl('free', VARIANT) },
+  pro: { label: c.tierCta.pro, href: signupUrl('trial', VARIANT) },
+  business: { label: c.tierCta.business, href: signupUrl('business', VARIANT) },
 };
 const secondaryHref = localePath(locale, 'demo');
 /** Home journey scene shown with each situation; null = the MCP scene. */
@@ -55,20 +58,22 @@ const WIDE_SCENE = 2;
 >
   <NoticeBanner locale={locale} badge={c.badge} banner={c.banner} />
   <BackgroundCubes />
-  <Hero locale={locale} hero={c.hero} views={c.views} viewTabs={c.viewTabs} secondaryHref={secondaryHref} />
+  <Hero locale={locale} hero={c.hero} views={c.views} viewTabs={c.viewTabs} secondaryHref={secondaryHref} signupHref={trialHref} />
   <TrustBar locale={locale} trust={x.trust} />
   <ProofSlot proof={x.proofCase} />
   <Situations locale={locale} title={c.casesTitle} cases={c.cases} caseScene={CASE_SCENE} wideScene={WIDE_SCENE} />
   <AiControl locale={locale} title={c.controlTitle} control={c.control} modelChoice={x.modelChoice} keep={x.keep} techShort={c.techShort} />
-  <Replaces locale={locale} proof={x.proof} result={c.result} example={x.example} />
+  <Replaces locale={locale} proof={x.proof} result={c.result} ctaLabel={c.hero.cta} ctaHref={trialHref} />
   <GetStarted start={x.start} />
   <DemoPreview locale={locale} />
   <PricingIntro locale={locale} />
   <PricingTable locale={locale} showQuotas={false} tierCtas={TIER_CTAS} />
   <Faq locale={locale} extra={x.faq} />
-  <ClosingCta locale={locale} closing={x.closing} hero={c.hero} secondaryHref={secondaryHref} />
+  <ClosingCta locale={locale} closing={x.closing} hero={c.hero} secondaryHref={secondaryHref} signupHref={trialHref} />
 </Base>
 
 <script>
   import '@/scripts/scenes';
+  import '@/scripts/calculator';
+  import '@/scripts/lp-events';
 </script>

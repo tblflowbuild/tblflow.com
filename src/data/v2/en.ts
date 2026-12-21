@@ -72,8 +72,7 @@ const copy: V2Copy = {
   scenes: { agentTitle: "“Reminders” agent", autoConfirm: "Confirm the order to the customer" },
   result: {
     label: "Result",
-    title: "The time you get back shows on the map",
-    body: "Every step handed to an automation or an agent raises the covered share and the estimated gain, based on your own volumes and rates.",
+    title: "The time you get back, calculated from your own volumes",
   },
   views: {
     labels: ["Gallery", "Calendar", "Gantt"],
@@ -104,7 +103,6 @@ const copy: V2Copy = {
         'Your data, exportable in standard PostgreSQL format',
       ],
     },
-    example: 'Fictitious example: the amounts on this screen are illustrative; yours are calculated from your volumes and rates.',
     proof: {
       title: 'What TblFlow replaces',
       before: 'Today',

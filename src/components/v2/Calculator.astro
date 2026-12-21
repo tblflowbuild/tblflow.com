@@ -1,0 +1,118 @@
+---
+/**
+ * Personal re-keying calculator ("The time you get back"). The default values
+ * and their result are computed here, on the server, so they read without
+ * JavaScript; src/scripts/calculator.ts then recomputes as the visitor types.
+ * The hourly rate is an assumption, labelled as such. No motion: the figures
+ * simply change, so prefers-reduced-motion needs no special case.
+ */
+import { calculatorCopy } from '@/data/v2/calculator';
+import {
+  DEFAULT_INPUTS,
+  INPUT_MAX,
+  computeLoss,
+  fillTemplate,
+  formatEuros,
+  formatNumber,
+} from '@/lib/calculator';
+import type { Locale } from '@/config';
+
+interface Props {
+  locale: Locale;
+  /** Label and destination of the trial button that follows the calculator. */
+  ctaLabel: string;
+  ctaHref: string;
+}
+
+const { locale, ctaLabel, ctaHref } = Astro.props;
+const copy = calculatorCopy(locale);
+const { hours, cost } = computeLoss(DEFAULT_INPUTS);
+
+/** Formatted values of the formula placeholders, as the server renders them. */
+const tokens: Record<string, string> = {
+  q: formatNumber(locale, DEFAULT_INPUTS.quotes),
+  r: formatNumber(locale, DEFAULT_INPUTS.redo),
+  m: formatNumber(locale, DEFAULT_INPUTS.minutes),
+  h: formatNumber(locale, hours),
+  rate: formatEuros(locale, DEFAULT_INPUTS.rate, 2),
+  c: formatEuros(locale, cost),
+};
+
+/** Splits "{q} devis × …" into text and placeholder parts, so each figure is an updatable span. */
+const parts = (template: string) =>
+  template.split(/(\{\w+\})/).filter(Boolean).map((part) => {
+    const key = /^\{(\w+)\}$/.exec(part)?.[1];
+    return key ? { key, text: tokens[key] ?? part } : { text: part };
+  });
+
+const fields = [
+  { id: 'quotes', label: copy.quotes, hint: undefined },
+  { id: 'redo', label: copy.redo, hint: undefined },
+  { id: 'minutes', label: copy.minutes, hint: undefined },
+  { id: 'rate', label: copy.rate, hint: 'calc-rate-hint' },
+] as const;
+
+const hoursText = fillTemplate(copy.hoursFormat, { h: tokens.h });
+---
+
+<div
+  class="card p-5 sm:p-6"
+  data-calculator
+  data-locale={locale}
+  data-hours-format={copy.hoursFormat}
+  data-max={JSON.stringify(INPUT_MAX)}
+>
+  <p class="text-[var(--fg-muted)]">{copy.intro}</p>
+  <noscript><p class="mt-2 text-sm text-[var(--fg-subtle)]">{copy.noscript}</p></noscript>
+
+  <fieldset class="mt-5">
+    <legend class="text-sm font-medium">{copy.legend}</legend>
+    <p class="mt-1 text-sm text-[var(--fg-subtle)]">{copy.startValues}</p>
+    <div class="mt-3 grid gap-4 sm:grid-cols-2">
+      {fields.map((f) => (
+        <div>
+          <label for={`calc-${f.id}`} class="block text-sm text-[var(--fg-muted)]">{f.label}</label>
+          <input
+            id={`calc-${f.id}`}
+            name={f.id}
+            data-input={f.id}
+            type="number"
+            inputmode="decimal"
+            min="0"
+            max={INPUT_MAX[f.id]}
+            step="any"
+            value={DEFAULT_INPUTS[f.id]}
+            aria-describedby={f.hint}
+            class="mt-1 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-3 py-2 text-base focus-visible:outline-2 focus-visible:outline-offset-2"
+          />
+        </div>
+      ))}
+    </div>
+    <p id="calc-rate-hint" class="mt-3 text-sm text-[var(--fg-subtle)]">{fillTemplate(copy.rateHint, { rate: tokens.rate })}</p>
+  </fieldset>
+
+  <p class="mt-4 hidden text-sm font-medium text-[var(--fg)]" data-invalid role="alert">{copy.invalid}</p>
+
+  <dl class="mt-6 grid gap-4 sm:grid-cols-2" data-results>
+    <div>
+      <dt class="text-sm text-[var(--fg-muted)]">{copy.hoursLabel}</dt>
+      <dd class="mt-1 text-3xl font-medium" data-result="hours">{hoursText}</dd>
+    </div>
+    <div>
+      <dt class="text-sm text-[var(--fg-muted)]">{copy.costLabel}</dt>
+      <dd class="mt-1 text-3xl font-medium" data-result="cost">{tokens.c}</dd>
+    </div>
+  </dl>
+
+  <p class="mt-5 text-sm font-medium">{copy.formulaTitle}</p>
+  <p class="mt-1 text-sm text-[var(--fg-muted)]">
+    {parts(copy.formulaHours).map((p) => (p.key ? <span data-f={p.key}>{p.text}</span> : p.text))}
+  </p>
+  <p class="mt-1 text-sm text-[var(--fg-muted)]">
+    {parts(copy.formulaCost).map((p) => (p.key ? <span data-f={p.key}>{p.text}</span> : p.text))}
+  </p>
+
+  <p class="sr-only" role="status" aria-live="polite" aria-atomic="true" data-status></p>
+
+  <a href={ctaHref} data-calculator-cta class="ai-gradient-bg mt-6 inline-block rounded-lg px-6 py-3 text-center text-base font-medium text-white">{ctaLabel}</a>
+</div>

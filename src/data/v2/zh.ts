@@ -72,8 +72,7 @@ const copy: V2Copy = {
   scenes: { agentTitle: "“催款”智能体", autoConfirm: "向客户确认订单" },
   result: {
     label: "成果",
-    title: "节省的时间在地图上一目了然",
-    body: "每一个交给自动化或智能体的步骤，都会根据您自己的数量和费率，提升覆盖比例和预估收益。",
+    title: "用您自己的业务量，算出节省的时间",
   },
   views: {
     labels: ["画廊", "日历", "甘特图"],
@@ -104,7 +103,6 @@ const copy: V2Copy = {
         '您的数据，可导出为标准 PostgreSQL 格式',
       ],
     },
-    example: '虚构示例：本界面的金额仅供参考，您的金额将根据您的数量和费率计算。',
     proof: {
       title: 'TblFlow 替代什么',
       before: '现在',

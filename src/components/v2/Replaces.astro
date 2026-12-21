@@ -9,10 +9,11 @@ interface Props {
   locale: Locale;
   proof: V2Extra['proof'];
   result: V2Copy['result'];
-  example: string;
+  ctaLabel: string;
+  ctaHref: string;
 }
 
-const { locale, proof, result, example } = Astro.props;
+const { locale, proof, result, ctaLabel, ctaHref } = Astro.props;
 ---
 
 <section class="mx-auto max-w-6xl border-t border-[var(--border)] px-4 py-16 sm:px-6">
@@ -33,5 +34,5 @@ const { locale, proof, result, example } = Astro.props;
       ))}
     </tbody>
   </table>
-  <Result locale={locale} result={result} example={example} />
+  <Result locale={locale} result={result} ctaLabel={ctaLabel} ctaHref={ctaHref} />
 </section>
