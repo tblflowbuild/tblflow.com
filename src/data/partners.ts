@@ -40,7 +40,7 @@ export const PARTNERS: Record<Locale, PartnersTexts> = {
     intro:
       "Vous mettez en place des outils chez vos clients ? Avec TblFlow, vous gardez vos honoraires de maintenance, facturés par vous, et vous touchez en plus une commission mensuelle récurrente sur l'abonnement de chaque client que vous apportez.",
     status:
-      "Le programme s'ouvre progressivement. Les candidatures sont examinées au cas par cas par courriel ; les conditions détaillées vous sont communiquées avant toute signature.",
+      "Le programme s'ouvre progressivement. Les candidatures sont examinées au cas par cas par courriel ; les conditions détaillées vous sont communiquées avant toute signature. Le parcours de candidature en ligne arrive, sans date annoncée.",
     promiseTitle: "Ce que vous y gagnez",
     promise:
       "Une commission mensuelle récurrente tant que votre client est actif, en plus de vos propres honoraires de maintenance. Ces honoraires restent entre vous et votre client, en dehors de TblFlow.",
@@ -115,7 +115,7 @@ export const PARTNERS: Record<Locale, PartnersTexts> = {
     intro:
       "You set up tools for your clients? With TblFlow you keep your own maintenance fees, billed by you, and you also earn a recurring monthly commission on the subscription of each client you bring.",
     status:
-      "The program is opening gradually. Applications are reviewed one by one by email, and the detailed terms are shared with you before anything is signed.",
+      "The program is opening gradually. Applications are reviewed one by one by email, and the detailed terms are shared with you before anything is signed. The online application path is coming, with no date announced.",
     promiseTitle: "What you get",
     promise:
       "A recurring monthly commission as long as your client stays active, on top of your own maintenance fees. Those fees stay between you and your client, outside TblFlow.",
@@ -190,7 +190,7 @@ export const PARTNERS: Record<Locale, PartnersTexts> = {
     intro:
       "Sie richten Tools bei Ihren Kunden ein? Mit TblFlow behalten Sie Ihre eigenen Wartungshonorare, die Sie selbst abrechnen, und erhalten zusätzlich eine wiederkehrende monatliche Provision auf das Abonnement jedes Kunden, den Sie vermitteln.",
     status:
-      "Das Programm öffnet schrittweise. Bewerbungen werden einzeln per E-Mail geprüft, die genauen Bedingungen erhalten Sie vor jeder Unterschrift.",
+      "Das Programm öffnet schrittweise. Bewerbungen werden einzeln per E-Mail geprüft, die genauen Bedingungen erhalten Sie vor jeder Unterschrift. Der Online-Bewerbungsweg kommt, ein Termin steht noch nicht fest.",
     promiseTitle: "Ihr Vorteil",
     promise:
       "Eine wiederkehrende monatliche Provision, solange Ihr Kunde aktiv bleibt, zusätzlich zu Ihren eigenen Wartungshonoraren. Diese Honorare bleiben zwischen Ihnen und Ihrem Kunden, außerhalb von TblFlow.",
@@ -265,7 +265,7 @@ export const PARTNERS: Record<Locale, PartnersTexts> = {
     intro:
       "¿Implanta herramientas en sus clientes? Con TblFlow conserva sus honorarios de mantenimiento, que factura usted, y además recibe una comisión mensual recurrente sobre la suscripción de cada cliente que aporte.",
     status:
-      "El programa se abre de forma progresiva. Las candidaturas se estudian una a una por correo, y las condiciones detalladas se le comunican antes de firmar nada.",
+      "El programa se abre de forma progresiva. Las candidaturas se estudian una a una por correo, y las condiciones detalladas se le comunican antes de firmar nada. El proceso de candidatura en línea llegará, sin fecha anunciada.",
     promiseTitle: "Lo que obtiene",
     promise:
       "Una comisión mensual recurrente mientras su cliente siga activo, además de sus propios honorarios de mantenimiento. Esos honorarios quedan entre usted y su cliente, fuera de TblFlow.",
@@ -340,7 +340,7 @@ export const PARTNERS: Record<Locale, PartnersTexts> = {
     intro:
       "Avviate strumenti presso i vostri clienti? Con TblFlow mantenete i vostri onorari di manutenzione, fatturati da voi, e ricevete in più una commissione mensile ricorrente sull'abbonamento di ogni cliente che portate.",
     status:
-      "Il programma si apre gradualmente. Le candidature sono esaminate una a una via e-mail e le condizioni dettagliate vi vengono comunicate prima di qualsiasi firma.",
+      "Il programma si apre gradualmente. Le candidature sono esaminate una a una via e-mail e le condizioni dettagliate vi vengono comunicate prima di qualsiasi firma. Il percorso di candidatura online arriverà, senza una data annunciata.",
     promiseTitle: "Cosa ottenete",
     promise:
       "Una commissione mensile ricorrente finché il cliente resta attivo, oltre ai vostri onorari di manutenzione. Quegli onorari restano tra voi e il cliente, al di fuori di TblFlow.",
@@ -415,7 +415,7 @@ export const PARTNERS: Record<Locale, PartnersTexts> = {
     intro:
       "お客様にツールを導入されていますか。TblFlow なら、ご自身で請求する保守料金はそのままに、紹介したお客様の契約ごとに継続的な月額コミッションを受け取れます。",
     status:
-      "プログラムは段階的に開始しています。応募はメールで一件ずつ確認し、詳しい条件は署名の前にお伝えします。",
+      "プログラムは段階的に開始しています。応募はメールで一件ずつ確認し、詳しい条件は署名の前にお伝えします。オンラインの応募手続きは準備中で、時期は未定です。",
     promiseTitle: "得られるもの",
     promise:
       "お客様が利用を続ける限り継続する月額コミッションを、ご自身の保守料金に加えて受け取れます。保守料金はあなたとお客様の間のもので、TblFlow は関与しません。",
@@ -490,7 +490,7 @@ export const PARTNERS: Record<Locale, PartnersTexts> = {
     intro:
       "Вы внедряете инструменты у клиентов? С TblFlow вы сохраняете свои гонорары за сопровождение, которые выставляете сами, и дополнительно получаете регулярную ежемесячную комиссию с подписки каждого приведённого клиента.",
     status:
-      "Программа открывается постепенно. Заявки рассматриваются по одной по электронной почте, подробные условия сообщаются до подписания.",
+      "Программа открывается постепенно. Заявки рассматриваются по одной по электронной почте, подробные условия сообщаются до подписания. Онлайн-процесс подачи заявки появится, дата пока не объявлена.",
     promiseTitle: "Что вы получаете",
     promise:
       "Регулярную ежемесячную комиссию, пока клиент остаётся активным, сверх ваших гонораров за сопровождение. Эти гонорары остаются между вами и клиентом, вне TblFlow.",
@@ -565,7 +565,7 @@ export const PARTNERS: Record<Locale, PartnersTexts> = {
     intro:
       "Müşterilerinizde araç kurulumu mu yapıyorsunuz? TblFlow ile kendi faturaladığınız bakım ücretlerinizi korursunuz ve getirdiğiniz her müşterinin aboneliği üzerinden ayrıca yinelenen aylık komisyon kazanırsınız.",
     status:
-      "Program kademeli olarak açılıyor. Başvurular e-postayla tek tek incelenir, ayrıntılı koşullar imzadan önce size iletilir.",
+      "Program kademeli olarak açılıyor. Başvurular e-postayla tek tek incelenir, ayrıntılı koşullar imzadan önce size iletilir. Çevrimiçi başvuru yolu geliyor, tarih henüz açıklanmadı.",
     promiseTitle: "Ne kazanırsınız",
     promise:
       "Müşteriniz aktif kaldığı sürece yinelenen aylık komisyon; kendi bakım ücretlerinize ek olarak. Bu ücretler sizinle müşteriniz arasında kalır, TblFlow'un dışındadır.",
@@ -640,7 +640,7 @@ export const PARTNERS: Record<Locale, PartnersTexts> = {
     intro:
       "Ви впроваджуєте інструменти у клієнтів? З TblFlow ви зберігаєте власні гонорари за супровід, які виставляєте самі, і додатково отримуєте регулярну щомісячну комісію з підписки кожного приведеного клієнта.",
     status:
-      "Програма відкривається поступово. Заявки розглядаються по одній електронною поштою, детальні умови повідомляються до підписання.",
+      "Програма відкривається поступово. Заявки розглядаються по одній електронною поштою, детальні умови повідомляються до підписання. Онлайн-процес подання заявки з'явиться, дату поки не оголошено.",
     promiseTitle: "Що ви отримуєте",
     promise:
       "Регулярну щомісячну комісію, доки клієнт залишається активним, понад ваші гонорари за супровід. Ці гонорари залишаються між вами та клієнтом, поза TblFlow.",
@@ -715,7 +715,7 @@ export const PARTNERS: Record<Locale, PartnersTexts> = {
     intro:
       "您为客户部署工具吗？使用 TblFlow，您自行收取的维护费用完全归您，同时还能就您带来的每位客户的订阅获得持续的月度佣金。",
     status:
-      "该计划正在逐步开放。申请将通过电子邮件逐一审核，详细条款会在签署前告知您。",
+      "该计划正在逐步开放。申请将通过电子邮件逐一审核，详细条款会在签署前告知您。在线申请流程即将推出，暂无具体日期。",
     promiseTitle: "您将获得",
     promise:
       "只要客户保持活跃，就能持续获得月度佣金，另加您自己的维护费用。这些费用由您与客户直接结算，与 TblFlow 无关。",
