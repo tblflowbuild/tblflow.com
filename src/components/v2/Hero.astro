@@ -8,7 +8,7 @@
  */
 import HeroTour from '@/components/HeroTour.astro';
 import { pm } from '@/data/processMap';
-import type { Locale } from '@/config';
+import type { LandingVariant, Locale } from '@/config';
 import type { V2Copy } from '@/data/v2';
 
 interface Props {
@@ -21,16 +21,20 @@ interface Props {
   secondaryHref: string;
   /** Trial signup link, with the landing-page attribution parameters. */
   signupHref: string;
+  /** A: pain-led headline ("ressaisies"). B: "everything in one place" headline. Same buttons, same carousel. */
+  variant?: LandingVariant;
 }
 
-const { locale, hero, views, viewTabs, secondaryHref, signupHref } = Astro.props;
+const { locale, hero, views, viewTabs, secondaryHref, signupHref, variant = 'A' } = Astro.props;
+const headline = variant === 'B' ? hero.title : pm(locale, 'home.hero.title');
+const lead = variant === 'B' ? hero.subtitle : hero.title;
 ---
 
 <section class="relative mx-auto max-w-6xl px-4 pt-12 pb-14 sm:px-6 sm:pt-16 lg:pt-20">
   <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-12">
     <div>
-      <h1 class="max-w-2xl text-3xl leading-[1.1] font-medium tracking-[-0.03em] text-balance sm:text-5xl">{pm(locale, 'home.hero.title')}</h1>
-      <p class="animate-enter delay-1 mt-5 max-w-xl text-lg text-[var(--fg-muted)]">{hero.title}</p>
+      <h1 class="max-w-2xl text-3xl leading-[1.1] font-medium tracking-[-0.03em] text-balance sm:text-5xl">{headline}</h1>
+      <p class="animate-enter delay-1 mt-5 max-w-xl text-lg text-[var(--fg-muted)]">{lead}</p>
       <div class="animate-enter delay-2 mt-8 flex flex-col gap-3 sm:flex-row">
         <a href={signupHref} class="ai-gradient-bg rounded-lg px-6 py-3 text-center text-base font-medium text-white">{hero.cta}</a>
         <a href={secondaryHref} class="rounded-lg border border-[var(--border-strong)] px-6 py-3 text-center text-base font-medium transition-colors hover:bg-[var(--bg-subtle)]">{hero.ctaSecondary}</a>
