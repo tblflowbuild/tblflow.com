@@ -15,6 +15,8 @@ const copy: V2Copy = {
     cta: '免费试用，无需绑卡',
     ctaSecondary: '体验演示',
   },
+  /** Pricing-grid buttons: one label per tier, not the hero's. */
+  tierCta: { free: '创建免费账户', pro: '14天试用，无需绑卡', business: '选择团队版' },
   casesTitle: '从第一天到自动化的四种场景',
   cases: [
     {

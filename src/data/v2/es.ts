@@ -15,6 +15,8 @@ const copy: V2Copy = {
     cta: 'Probar gratis, sin tarjeta',
     ctaSecondary: 'Probar la demo',
   },
+  /** Pricing-grid buttons: one label per tier, not the hero's. */
+  tierCta: { free: 'Crear una cuenta gratuita', pro: 'Prueba de 14 días, sin tarjeta', business: 'Elegir Equipo' },
   casesTitle: 'Cuatro situaciones, del primer día a la automatización',
   cases: [
     {

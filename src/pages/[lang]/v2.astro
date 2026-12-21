@@ -17,7 +17,8 @@ import { AUDIENCE_SLUGS, SOLUTIONS } from '@/data/solutions';
 import { useTranslations } from '@/i18n/ui';
 import { v2 } from '@/data/v2';
 import { localePath } from '@/i18n/utils';
-import { APP_URL, LOCALES, SIGNUP_TRIAL_URL, type Locale } from '@/config';
+import { features } from '@/data/features';
+import { APP_URL, LOCALES, ORG, SIGNUP_FREE_URL, SIGNUP_TRIAL_URL, type Locale } from '@/config';
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
@@ -27,8 +28,12 @@ const locale = Astro.params.lang as Locale;
 const c = v2(locale);
 const x = c.extra;
 const t = useTranslations(locale);
-/** The app's public quote form: the site itself collects nothing. */
-const QUOTE_URL = `${APP_URL}/enterprise-quote`;
+/** Pricing-grid buttons: one label and destination per tier (Enterprise keeps its quote form). */
+const TIER_CTAS = {
+  free: { label: c.tierCta.free, href: SIGNUP_FREE_URL },
+  pro: { label: c.tierCta.pro, href: SIGNUP_TRIAL_URL },
+  business: { label: c.tierCta.business, href: `${APP_URL}/auth/signup?plan=business` },
+};
 const secondaryHref = localePath(locale, 'demo');
 /** Home journey scene shown with each situation; null = the MCP scene. */
 const CASE_SCENE = [2, 3, 4, null] as const;
@@ -44,6 +49,7 @@ const mark = (i: number) => String(i + 1).padStart(2, '0');
   path={localePath(locale, 'v2')}
   noindex
   headerCta={c.hero.cta}
+  footerFaqHref="#faq"
 >
   {/* Visible marker so nobody mistakes this page for the current home. */}
   <div class="relative z-10 border-b border-[var(--border)] bg-[var(--bg-subtle)]">
@@ -194,7 +200,20 @@ const mark = (i: number) => String(i + 1).padStart(2, '0');
 
   <DemoPreview locale={locale} />
 
-  <PricingTable locale={locale} showQuotas={false} signupLabel={c.hero.cta} contactHref={QUOTE_URL} />
+  <div class="mx-auto max-w-6xl border-t border-[var(--border)] px-4 pt-16 sm:px-6 sm:pt-20">
+    <header class="max-w-2xl">
+      <h2 class="text-3xl font-medium sm:text-4xl">{t('pricing.title')}</h2>
+      <p class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
+        <a href={localePath(locale, 'compare')} class="inline-flex items-center gap-2 text-[var(--color-ai-2)] hover:underline">
+          {t('compare.seeAll')} <span aria-hidden="true">→</span>
+        </a>
+        <a href={localePath(locale, 'features')} class="inline-flex items-center gap-2 text-[var(--color-ai-2)] hover:underline">
+          {features(locale).home.link} <span aria-hidden="true">→</span>
+        </a>
+      </p>
+    </header>
+  </div>
+  <PricingTable locale={locale} showQuotas={false} tierCtas={TIER_CTAS} />
 
   <section class="mx-auto max-w-6xl border-t border-[var(--border)] px-4 py-16 sm:px-6">
     <h2 class="text-2xl font-medium">{c.techTitle}</h2>
@@ -215,7 +234,7 @@ const mark = (i: number) => String(i + 1).padStart(2, '0');
             <a href={SIGNUP_TRIAL_URL} class="ai-gradient-bg rounded-lg px-6 py-3 text-base font-medium text-white">{c.hero.cta}</a>
             <a href={secondaryHref} class="rounded-lg border border-[var(--border-strong)] px-6 py-3 text-base font-medium transition-colors hover:bg-[var(--bg-subtle)]">{c.hero.ctaSecondary}</a>
           </div>
-          <p class="mt-4 text-sm"><a class="underline underline-offset-2" href={QUOTE_URL}>{t('cta.secondary')}</a></p>
+          <p class="mt-4 text-sm"><a class="underline underline-offset-2" href={`mailto:${ORG.email}`}>{t('cta.secondary')}</a></p>
         </div>
       </section>
 </Base>

@@ -315,11 +315,11 @@ const ICON = APP_ICON;
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d={card.icon} stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
               </span>
               <span class="min-w-0 flex-1">
-                <span class="block text-sm">{i + 1}. {card.title}</span>
+                <span class="block text-sm"><span aria-hidden="true">{i + 1}. </span>{card.title}</span>
                 <span class="block truncate text-xs tf-muted">{card.desc}</span>
               </span>
               <span class="sc-stack flex-none text-xs" style={`--d:${900 + i * 500}`}>
-                <span class="sc-only-armed rounded-full border px-2 py-0.5 tf-muted">{card.badge}</span>
+                <span class="sc-only-armed rounded-full border px-2 py-0.5 tf-muted" aria-hidden="true">{card.badge}</span>
                 <span class="flex items-center gap-1 rounded-full border px-2 py-0.5 tf-muted">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" class="text-[var(--tf-positive)]" aria-hidden="true"><path d={ICON.check} stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
                   {card.badge}
