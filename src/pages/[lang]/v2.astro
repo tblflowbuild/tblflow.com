@@ -1,9 +1,9 @@
 ---
 /**
  * /{lang}/v2: the new presentation of TblFlow, shown in meetings (noindex).
- * Trust band, four animated situations, the five-step product window, the
- * agent you approve, proof, getting started, demo, pricing, roadmap of what is
- * still switched off, FAQ.
+ * Hero, trust band, customer proof slot, four animated situations, the agent
+ * you approve, what TblFlow replaces (with the time you get back), getting
+ * started, demo, pricing, FAQ, closing call to action.
  */
 import Base from '@/layouts/Base.astro';
 import BackgroundCubes from '@/components/BackgroundCubes.astro';
@@ -13,14 +13,12 @@ import Faq from '@/components/Faq.astro';
 import NoticeBanner from '@/components/v2/NoticeBanner.astro';
 import Hero from '@/components/v2/Hero.astro';
 import TrustBar from '@/components/v2/TrustBar.astro';
+import ProofSlot from '@/components/v2/ProofSlot.astro';
 import Situations from '@/components/v2/Situations.astro';
-import Tour from '@/components/v2/Tour.astro';
 import AiControl from '@/components/v2/AiControl.astro';
-import Result from '@/components/v2/Result.astro';
 import Replaces from '@/components/v2/Replaces.astro';
 import GetStarted from '@/components/v2/GetStarted.astro';
 import PricingIntro from '@/components/v2/PricingIntro.astro';
-import TechAndRoadmap from '@/components/v2/TechAndRoadmap.astro';
 import ClosingCta from '@/components/v2/ClosingCta.astro';
 import { v2 } from '@/data/v2';
 import { localePath } from '@/i18n/utils';
@@ -52,23 +50,21 @@ const WIDE_SCENE = 2;
   description={c.meta.description}
   path={localePath(locale, 'v2')}
   noindex
-  headerCta={c.hero.cta}
+  headerCta={c.headerCta}
   footerFaqHref="#faq"
 >
   <NoticeBanner locale={locale} badge={c.badge} banner={c.banner} />
   <BackgroundCubes />
   <Hero locale={locale} hero={c.hero} reassurance={x.reassurance} audience={x.audience} secondaryHref={secondaryHref} />
   <TrustBar locale={locale} trust={x.trust} />
+  <ProofSlot proof={x.proofCase} />
   <Situations locale={locale} title={c.casesTitle} cases={c.cases} caseScene={CASE_SCENE} wideScene={WIDE_SCENE} />
-  <Tour locale={locale} title={x.tourTitle} views={c.views} />
-  <AiControl locale={locale} title={c.controlTitle} control={c.control} modelChoice={x.modelChoice} keep={x.keep} />
-  <Result locale={locale} result={c.result} example={x.example} />
-  <Replaces proof={x.proof} />
+  <AiControl locale={locale} title={c.controlTitle} control={c.control} modelChoice={x.modelChoice} keep={x.keep} techShort={c.techShort} />
+  <Replaces locale={locale} proof={x.proof} result={c.result} example={x.example} />
   <GetStarted start={x.start} />
   <DemoPreview locale={locale} />
   <PricingIntro locale={locale} />
   <PricingTable locale={locale} showQuotas={false} tierCtas={TIER_CTAS} />
-  <TechAndRoadmap techTitle={c.techTitle} tech={c.tech} roadmap={c.roadmap} />
   <Faq locale={locale} extra={x.faq} />
   <ClosingCta locale={locale} closing={x.closing} hero={c.hero} secondaryHref={secondaryHref} />
 </Base>
