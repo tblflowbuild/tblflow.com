@@ -47,8 +47,8 @@ const copy: V2Copy = {
     },
     {
       label: 'Automatiser',
-      title: 'Un agent qui prépare, vous qui décidez',
-      body: 'Les tâches à règle simple passent en automatisation ; celles qui demandent de lire ou de rédiger vont à un agent.',
+      title: "Le devis accepté crée la commande, sans ressaisie",
+      body: "Une règle suffit : quand un devis passe à Accepté, la commande est créée et le client prévenu. Ce qui demande de lire ou de rédiger va à un agent.",
       points: [
         'Aucune action sensible sans votre validation',
         'Journal de ce que l’agent a fait et pourquoi',
@@ -98,10 +98,11 @@ const copy: V2Copy = {
   replay: "Rejouer",
   mcp: {
     connector: "TblFlow connecté (MCP)",
-    table: "Table · Factures",
-    prompt: "Quelles factures sont en retard ce mois-ci ?",
-    answer: "{{n}} factures en retard, {{total}} au total. Je prépare les relances selon votre procédure ? Rien ne part sans votre accord.",
+    table: "Table · Commandes",
+    prompt: "Quelles commandes sont en attente de validation ?",
+    answer: "{{n}} commandes en attente de validation, {{total}} au total. Je les marque comme validées ? Rien n’est modifié sans votre accord.",
   },
+  scenes: { agentTitle: "Agent « Relances »", autoConfirm: "Confirmer la commande au client" },
   result: {
     label: "Résultat",
     title: "Le temps rendu se voit sur la carte",

@@ -3,7 +3,7 @@
 import ProductScene from '@/components/scenes/ProductScene.astro';
 import McpScene from '@/components/scenes/McpScene.astro';
 import type { Locale } from '@/config';
-import type { V2Copy } from '@/data/v2';
+import { v2, type V2Copy } from '@/data/v2';
 
 interface Props {
   locale: Locale;
@@ -16,6 +16,7 @@ interface Props {
 }
 
 const { locale, title, cases, caseScene, wideScene } = Astro.props;
+const scenes = v2(locale).scenes;
 const mark = (i: number) => String(i + 1).padStart(2, '0');
 ---
 
@@ -38,7 +39,7 @@ const mark = (i: number) => String(i + 1).padStart(2, '0');
         </ul>
       </div>
       <div class:list={['min-w-0', caseScene[i] === wideScene ? 'lg:col-span-8' : 'lg:col-span-7']}>
-        {caseScene[i] === null ? <McpScene locale={locale} /> : <ProductScene locale={locale} step={caseScene[i]} />}
+        {caseScene[i] === null ? <McpScene locale={locale} /> : <ProductScene locale={locale} step={caseScene[i]} mailDesc={scenes.autoConfirm} />}
       </div>
     </div>
   ))}

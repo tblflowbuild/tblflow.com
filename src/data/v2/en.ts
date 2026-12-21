@@ -36,8 +36,8 @@ const copy: V2Copy = {
     },
     {
       label: 'Automate',
-      title: 'An agent that prepares, you who decide',
-      body: 'Tasks with a simple rule become automations; those that require reading or writing go to an agent.',
+      title: "An accepted quote creates the order, no re-entry",
+      body: "One rule is enough: when a quote becomes Accepted, the order is created and the customer is notified. Anything that requires reading or writing goes to an agent.",
       points: ['No sensitive action without your approval', 'A log of what the agent did and why', 'Notification when scheduled runs finish'],
     },
     {
@@ -65,10 +65,11 @@ const copy: V2Copy = {
   replay: "Replay",
   mcp: {
     connector: "TblFlow connected (MCP)",
-    table: "Table · Invoices",
-    prompt: "Which invoices are overdue this month?",
-    answer: "{{n}} overdue invoices, {{total}} in total. Shall I prepare reminders following your procedure? Nothing goes out without your approval.",
+    table: "Table · Orders",
+    prompt: "Which orders are waiting for approval?",
+    answer: "{{n}} orders waiting for approval, {{total}} in total. Shall I mark them as approved? Nothing is changed without your approval.",
   },
+  scenes: { agentTitle: "“Reminders” agent", autoConfirm: "Confirm the order to the customer" },
   result: {
     label: "Result",
     title: "The time you get back shows on the map",

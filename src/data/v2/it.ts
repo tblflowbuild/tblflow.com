@@ -36,8 +36,8 @@ const copy: V2Copy = {
     },
     {
       label: 'Automatizzare',
-      title: 'Un agente prepara, tu decidi',
-      body: 'I compiti con regola semplice diventano automazioni; quelli che richiedono di leggere o scrivere vanno a un agente.',
+      title: "Il preventivo accettato crea l’ordine, senza doppia digitazione",
+      body: "Basta una regola: quando un preventivo passa ad Accettato, l’ordine viene creato e il cliente avvisato. Ciò che richiede di leggere o scrivere va a un agente.",
       points: ['Nessuna azione sensibile senza la tua convalida', 'Registro di cosa ha fatto l’agente e perché', 'Notifica al termine delle esecuzioni pianificate'],
     },
     {
@@ -65,10 +65,11 @@ const copy: V2Copy = {
   replay: "Riproduci",
   mcp: {
     connector: "TblFlow collegato (MCP)",
-    table: "Tabella · Fatture",
-    prompt: "Quali fatture sono scadute questo mese?",
-    answer: "{{n}} fatture scadute, {{total}} in totale. Preparo i solleciti secondo la vostra procedura? Nulla parte senza la vostra approvazione.",
+    table: "Tabella · Ordini",
+    prompt: "Quali ordini sono in attesa di convalida?",
+    answer: "{{n}} ordini in attesa di convalida, {{total}} in totale. Li segno come convalidati? Nulla viene modificato senza la vostra approvazione.",
   },
+  scenes: { agentTitle: "Agente «Solleciti»", autoConfirm: "Confermare l’ordine al cliente" },
   result: {
     label: "Risultato",
     title: "Il tempo recuperato si vede sulla mappa",

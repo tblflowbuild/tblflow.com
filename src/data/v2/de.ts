@@ -36,8 +36,8 @@ const copy: V2Copy = {
     },
     {
       label: 'Automatisieren',
-      title: 'Ein Agent bereitet vor, Sie entscheiden',
-      body: 'Aufgaben mit einfacher Regel werden Automatisierungen; was Lesen oder Formulieren erfordert, geht an einen Agenten.',
+      title: "Das angenommene Angebot erzeugt den Auftrag, ohne Neuerfassung",
+      body: "Eine Regel genügt: Sobald ein Angebot auf Angenommen wechselt, wird der Auftrag angelegt und der Kunde benachrichtigt. Was Lesen oder Formulieren erfordert, geht an einen Agenten.",
       points: ['Keine sensible Aktion ohne Ihre Freigabe', 'Protokoll, was der Agent getan hat und warum', 'Benachrichtigung nach geplanten Ausführungen'],
     },
     {
@@ -65,10 +65,11 @@ const copy: V2Copy = {
   replay: "Erneut abspielen",
   mcp: {
     connector: "TblFlow verbunden (MCP)",
-    table: "Tabelle · Rechnungen",
-    prompt: "Welche Rechnungen sind diesen Monat überfällig?",
-    answer: "{{n}} überfällige Rechnungen, insgesamt {{total}}. Soll ich Mahnungen nach Ihrem Ablauf vorbereiten? Nichts geht ohne Ihre Freigabe raus.",
+    table: "Tabelle · Aufträge",
+    prompt: "Welche Aufträge warten auf Freigabe?",
+    answer: "{{n}} Aufträge warten auf Freigabe, insgesamt {{total}}. Soll ich sie als freigegeben markieren? Ohne Ihre Zustimmung wird nichts geändert.",
   },
+  scenes: { agentTitle: "Agent „Mahnungen“", autoConfirm: "Auftrag beim Kunden bestätigen" },
   result: {
     label: "Ergebnis",
     title: "Die gewonnene Zeit wird auf der Karte sichtbar",

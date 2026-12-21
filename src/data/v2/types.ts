@@ -77,6 +77,8 @@ export interface V2Copy {
   mcp: { connector: string; table: string; prompt: string; answer: string };
   /** Extra views of the product window's tables scene (gallery, calendar, Gantt) and its text. */
   views: { labels: [string, string, string]; p: string; alt: string };
+  /** Texts of the /v2 variants of the home scenes: the agent's name (invoice reminders) and the order confirmation step of the workflow. */
+  scenes: { agentTitle: string; autoConfirm: string };
   /** Heading next to the animated result scene (coverage and gain). */
   result: { label: string; title: string; body: string };
 }

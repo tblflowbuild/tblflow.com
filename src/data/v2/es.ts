@@ -36,8 +36,8 @@ const copy: V2Copy = {
     },
     {
       label: 'Automatizar',
-      title: 'Un agente que prepara, usted que decide',
-      body: 'Las tareas con regla sencilla pasan a automatización; las que exigen leer o redactar van a un agente.',
+      title: "El presupuesto aceptado crea el pedido, sin reintroducir datos",
+      body: "Basta una regla: cuando un presupuesto pasa a Aceptado, se crea el pedido y se avisa al cliente. Lo que exige leer o redactar va a un agente.",
       points: ['Ninguna acción sensible sin su validación', 'Registro de lo que hizo el agente y por qué', 'Notificación al terminar las ejecuciones programadas'],
     },
     {
@@ -65,10 +65,11 @@ const copy: V2Copy = {
   replay: "Repetir",
   mcp: {
     connector: "TblFlow conectado (MCP)",
-    table: "Tabla · Facturas",
-    prompt: "¿Qué facturas están vencidas este mes?",
-    answer: "{{n}} facturas vencidas, {{total}} en total. ¿Preparo los recordatorios según su procedimiento? Nada sale sin su aprobación.",
+    table: "Tabla · Pedidos",
+    prompt: "¿Qué pedidos están pendientes de validación?",
+    answer: "{{n}} pedidos pendientes de validación, {{total}} en total. ¿Los marco como validados? No se modifica nada sin su aprobación.",
   },
+  scenes: { agentTitle: "Agente «Recordatorios»", autoConfirm: "Confirmar el pedido al cliente" },
   result: {
     label: "Resultado",
     title: "El tiempo recuperado se ve en el mapa",

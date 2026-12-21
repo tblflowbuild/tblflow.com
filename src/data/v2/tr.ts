@@ -36,8 +36,8 @@ const copy: V2Copy = {
     },
     {
       label: 'Otomatikleştirmek',
-      title: 'Ajan hazırlar, siz karar verirsiniz',
-      body: 'Basit kurallı görevler otomasyona, okumayı veya yazmayı gerektirenler ajana gider.',
+      title: "Kabul edilen teklif, yeniden giriş olmadan siparişi oluşturur",
+      body: "Tek bir kural yeter: teklif Kabul edildi durumuna geçince sipariş oluşturulur ve müşteri bilgilendirilir. Okumayı veya yazmayı gerektiren işler ajana gider.",
       points: ['Onayınız olmadan hassas işlem yapılmaz', 'Ajanın ne yaptığının ve nedeninin kaydı', 'Zamanlanmış çalıştırmalar bitince bildirim'],
     },
     {
@@ -65,10 +65,11 @@ const copy: V2Copy = {
   replay: "Yeniden oynat",
   mcp: {
     connector: "TblFlow bağlı (MCP)",
-    table: "Tablo · Faturalar",
-    prompt: "Bu ay hangi faturaların vadesi geçti?",
-    answer: "Vadesi geçmiş {{n}} fatura, toplam {{total}}. Prosedürünüze göre hatırlatmaları hazırlayayım mı? Onayınız olmadan hiçbir şey gönderilmez.",
+    table: "Tablo · Siparişler",
+    prompt: "Hangi siparişler onay bekliyor?",
+    answer: "Onay bekleyen {{n}} sipariş, toplam {{total}}. Onaylandı olarak işaretleyeyim mi? Onayınız olmadan hiçbir şey değişmez.",
   },
+  scenes: { agentTitle: "«Hatırlatma» ajanı", autoConfirm: "Siparişi müşteriye onayla" },
   result: {
     label: "Sonuç",
     title: "Kazanılan zaman haritada görünür",
