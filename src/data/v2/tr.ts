@@ -15,6 +15,8 @@ const copy: V2Copy = {
     cta: 'Kart gerekmeden ücretsiz deneyin',
     ctaSecondary: 'Demoyu deneyin',
   },
+  /** Pricing-grid buttons: one label per tier, not the hero's. */
+  tierCta: { free: 'Ücretsiz hesap oluştur', pro: '14 gün deneme, kart gerekmez', business: 'Team planını seç' },
   casesTitle: 'İlk günden otomasyona dört durum',
   cases: [
     {

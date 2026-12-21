@@ -12,9 +12,11 @@ import { APP_URL, APP_LEGAL, type Locale } from '@/config';
 
 interface Props {
   locale: Locale;
+  /** Overrides the FAQ link (a page that carries its own FAQ points at it). */
+  faqHref?: string;
 }
 
-const { locale } = Astro.props;
+const { locale, faqHref = `${localePath(locale)}#faq` } = Astro.props;
 const t = useTranslations(locale);
 const year = new Date().getFullYear();
 
@@ -47,7 +49,7 @@ const columns: Array<{ title: string; links: Array<{ label: string; href: string
       { label: t('nav.docs'), href: localePath(locale, 'docs') },
       { label: t('footer.nav.changelog'), href: localePath(locale, 'changelog') },
       { label: t('compare.title'), href: localePath(locale, 'compare') },
-      { label: 'FAQ', href: `${localePath(locale)}#faq` },
+      { label: 'FAQ', href: faqHref },
       { label: 'RSS', href: localePath(locale, 'rss.xml') },
     ],
   },

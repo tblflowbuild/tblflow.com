@@ -15,6 +15,8 @@ const copy: V2Copy = {
     cta: 'Безкоштовно, без картки',
     ctaSecondary: 'Переглянути демо',
   },
+  /** Pricing-grid buttons: one label per tier, not the hero's. */
+  tierCta: { free: 'Створити безкоштовний акаунт', pro: '14 днів пробного періоду, без картки', business: 'Обрати Team' },
   casesTitle: 'Чотири ситуації — від першого дня до автоматизації',
   cases: [
     {

@@ -29,6 +29,8 @@ export interface V2Copy {
   banner: { text: string; link: string };
   meta: { title: string; description: string };
   hero: { title: string; subtitle: string; cta: string; ctaSecondary: string };
+  /** Pricing-grid buttons: free signup, 14-day Essential trial, Team checkout. */
+  tierCta: { free: string; pro: string; business: string };
   casesTitle: string;
   cases: { label: string; title: string; body: string; points: string[] }[];
   controlTitle: string;
