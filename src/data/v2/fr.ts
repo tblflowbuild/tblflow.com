@@ -105,8 +105,7 @@ const copy: V2Copy = {
   scenes: { agentTitle: "Agent « Relances »", autoConfirm: "Confirmer la commande au client" },
   result: {
     label: "Résultat",
-    title: "Le temps rendu se voit sur la carte",
-    body: "Chaque étape confiée à une automatisation ou à un agent fait monter la part couverte et le gain estimé, à partir de vos propres volumes et taux.",
+    title: "Le temps rendu, calculé avec vos volumes",
   },
   views: {
     labels: ["Galerie", "Calendrier", "Gantt"],
@@ -137,7 +136,6 @@ const copy: V2Copy = {
         'Vos données, exportables au format PostgreSQL standard',
       ],
     },
-    example: 'Exemple fictif : les montants de cet écran sont illustratifs, les vôtres se calculent avec vos volumes et vos taux.',
     proof: {
       title: 'Ce que TblFlow remplace',
       before: 'Aujourd’hui',

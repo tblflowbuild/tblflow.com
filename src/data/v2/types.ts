@@ -26,7 +26,6 @@ export interface V2Extra {
   tourTitle: string;
   modelChoice: string;
   keep: { title: string; items: string[] };
-  example: string;
   proof: { title: string; before: string; after: string; rows: { before: string; after: string }[] };
   start: { title: string; steps: { title: string; body: string }[] };
   faq: { question: string; answer: string }[];
@@ -80,6 +79,6 @@ export interface V2Copy {
   /** Texts of the /v2 variants of the home scenes: the agent's name (invoice reminders) and the order confirmation step of the workflow. */
   scenes: { agentTitle: string; autoConfirm: string };
   /** Heading next to the animated result scene (coverage and gain). */
-  result: { label: string; title: string; body: string };
+  result: { label: string; title: string };
 }
 

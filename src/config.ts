@@ -72,6 +72,34 @@ export const SIGNUP_TRIAL_URL = `${APP_URL}/auth/signup?plan=pro-trial`;
 /** Free account: the app's signup page with no `plan`, so no trial and no checkout. */
 export const SIGNUP_FREE_URL = `${APP_URL}/auth/signup`;
 
+/** Plans a signup link can target: 14-day trial, free account, Team checkout. */
+export type SignupPlan = 'trial' | 'free' | 'business';
+/** Landing-page variants of the (not yet running) A/B test. */
+export type LandingVariant = 'A' | 'B';
+
+const SIGNUP_PLAN_URL: Record<SignupPlan, string> = {
+  trial: SIGNUP_TRIAL_URL,
+  free: SIGNUP_FREE_URL,
+  business: `${APP_URL}/auth/signup?plan=business`,
+};
+
+/**
+ * Signup link of the /v2 landing page, with attribution parameters so the
+ * application can tie an account to the page and variant that produced it
+ * (utm_source=site, utm_medium=landing, utm_campaign=lp-v2, utm_content=A|B).
+ * Used by /v2 only: /fr, /pricing and the other pages keep the plain constants.
+ * The application keeping these parameters at account creation is to be
+ * validated on the product side (see docs/plans/lp-v2-test-ab.md).
+ */
+export function signupUrl(plan: SignupPlan, variant?: LandingVariant): string {
+  const url = new URL(SIGNUP_PLAN_URL[plan]);
+  url.searchParams.set('utm_source', 'site');
+  url.searchParams.set('utm_medium', 'landing');
+  url.searchParams.set('utm_campaign', 'lp-v2');
+  if (variant) url.searchParams.set('utm_content', variant);
+  return url.toString();
+}
+
 /**
  * The contractual documents live with the application, in the other repo, and
  * are served from there. This site links to them and never restates them: it

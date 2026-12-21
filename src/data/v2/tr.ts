@@ -72,8 +72,7 @@ const copy: V2Copy = {
   scenes: { agentTitle: "«Hatırlatma» ajanı", autoConfirm: "Siparişi müşteriye onayla" },
   result: {
     label: "Sonuç",
-    title: "Kazanılan zaman haritada görünür",
-    body: "Bir otomasyona veya ajana devredilen her adım, kapsanan payı ve tahmini kazancı kendi hacim ve oranlarınıza göre artırır.",
+    title: "Geri kazanılan zaman, kendi hacimlerinizle hesaplanır",
   },
   views: {
     labels: ["Galeri", "Takvim", "Gantt"],
@@ -104,7 +103,6 @@ const copy: V2Copy = {
         'Verileriniz, standart PostgreSQL biçiminde dışa aktarılabilir',
       ],
     },
-    example: 'Kurgusal örnek: bu ekrandaki tutarlar örnek amaçlıdır; sizinkiler kendi hacim ve oranlarınızla hesaplanır.',
     proof: {
       title: 'TblFlow neyin yerini alır',
       before: 'Bugün',

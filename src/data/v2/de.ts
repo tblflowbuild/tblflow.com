@@ -72,8 +72,7 @@ const copy: V2Copy = {
   scenes: { agentTitle: "Agent „Mahnungen“", autoConfirm: "Auftrag beim Kunden bestätigen" },
   result: {
     label: "Ergebnis",
-    title: "Die gewonnene Zeit wird auf der Karte sichtbar",
-    body: "Jeder Schritt, den eine Automatisierung oder ein Agent übernimmt, erhöht den abgedeckten Anteil und den geschätzten Gewinn – auf Basis Ihrer eigenen Mengen und Sätze.",
+    title: "Die zurückgewonnene Zeit, berechnet mit Ihren Mengen",
   },
   views: {
     labels: ["Galerie", "Kalender", "Gantt"],
@@ -104,7 +103,6 @@ const copy: V2Copy = {
         'Ihre Daten, exportierbar im Standardformat von PostgreSQL',
       ],
     },
-    example: 'Fiktives Beispiel: Die Beträge auf diesem Bildschirm dienen der Veranschaulichung; Ihre werden mit Ihren Mengen und Sätzen berechnet.',
     proof: {
       title: 'Was TblFlow ersetzt',
       before: 'Heute',
