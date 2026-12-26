@@ -797,6 +797,25 @@ export const QUOTAS: QuotaRow[] = [
     },
   },
   {
+    // advancedPermissionsEnable in plan-limits.ts: creating custom permissions starts at Équipe.
+    label: {
+      de: 'Eigene Berechtigungen (Space, Basis, Tabelle)', en: 'Custom permissions (space, base, table)',
+      es: 'Permisos personalizados (espacio, base, tabla)', fr: 'Permissions personnalisées (espace, base, table)',
+      it: 'Permessi personalizzati (spazio, base, tabella)', ja: 'カスタム権限（スペース・ベース・テーブル）',
+      ru: 'Пользовательские права (пространство, база, таблица)', tr: 'Özel izinler (alan, taban, tablo)',
+      uk: 'Користувацькі права (простір, база, таблиця)', zh: '自定义权限（空间、数据库、表格）',
+    },
+    values: { free: NO, pro: NO, business: all('✓'), enterprise: all('✓') },
+  },
+  {
+    label: {
+      de: 'Berechtigungen pro Feld', en: 'Field permissions', es: 'Permisos por campo',
+      fr: 'Permissions par champ', it: 'Permessi per campo', ja: 'フィールド単位の権限',
+      ru: 'Права на уровне полей', tr: 'Alan bazında izinler', uk: 'Права на рівні полів', zh: '字段权限',
+    },
+    values: { free: all('✓'), pro: all('✓'), business: all('✓'), enterprise: all('✓') },
+  },
+  {
     label: {
       de: 'Support', en: 'Support', es: 'Soporte', fr: 'Support', it: 'Supporto',
       ja: 'サポート', ru: 'Поддержка', tr: 'Destek', uk: 'Підтримка', zh: '支持',
