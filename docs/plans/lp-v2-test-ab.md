@@ -13,7 +13,14 @@ Mesurer si le nouveau hero (deux colonnes, H1 « ressaisies », carrousel) augme
 | A | v2 après la vague 1, hero actuel |
 | B | v2 après la vague 1, hero en deux colonnes avec H1 « ressaisies » et carrousel |
 
-Note : le code de la vague 2 contient déjà le nouveau hero. La variante B exacte (contenu du hero, sections qui l'entourent, ordre) reste donc **à figer avec Tommy** avant toute activation. Il faut aussi décider si le reste de la vague 2 (contenu allégé, animations, ordre des sections) est inclus dans B ou neutralisé, faute de quoi le test mesure plusieurs variables à la fois.
+**Variante B figée (proposition, à valider par Tommy) : une seule variable, le titre du hero.**
+
+| Variante | Titre (H1) | Phrase sous le titre |
+| --- | --- | --- |
+| A (`/{lang}/v2`) | « Repérez les ressaisies qui vous coûtent, puis supprimez-les. » (angle problème) | « Vos données, vos process et vos outils au même endroit. Une IA qui propose, vous qui validez. » |
+| B (`/{lang}/v2-b`) | « Vos données, vos process et vos outils au même endroit. Une IA qui propose, vous qui validez. » (angle solution) | « TblFlow remplace l'empilement de tableurs, d'outils isolés et de ressaisies par un seul espace de travail… » |
+
+Boutons, carrousel, sections, ordre, tarifs : identiques. Aucun texte nouveau : B réutilise des chaînes déjà traduites dans les 10 langues. Les deux pages partagent `src/components/v2/V2Page.astro` ; `/v2-b` est noindex, canonical vers `/v2`, hors sitemap, liens d'inscription en `utm_content=B`.
 
 ## 3. Indicateurs
 
