@@ -19,6 +19,8 @@ export interface PartnersTexts {
   profiles: { name: string; text: string }[];
   qualityTitle: string;
   quality: string;
+  clientTitle: string;
+  client: string[];
   stepsTitle: string;
   steps: string[];
   stepsNote: string;
@@ -62,6 +64,13 @@ export const PARTNERS: Record<Locale, PartnersTexts> = {
     qualityTitle: "La qualité, vérifiable",
     quality:
       "Chaque semestre, un rapport de retour sur investissement est confirmé par le client, avec une note de satisfaction. Sans confirmation ou avec une satisfaction insuffisante, la commission est gelée. Le badge est limité dans le temps, vérifiable publiquement et révocable.",
+    clientTitle: "Travailler chez votre client",
+    client: [
+      "Votre client reste propriétaire de son espace : c'est lui qui vous invite.",
+      "Votre accès a une date de fin, 90 jours par défaut. Il se renouvelle ou se retire en un clic, et s'arrête tout seul à la date prévue.",
+      "Vous voyez la structure et les données de l'espace pour travailler, mais vous ne pouvez ni exporter les données, ni inviter quelqu'un.",
+      "Ce que vous avez construit reste au client après votre départ. Les routines d'agents que vous avez créées sont conservées, mais ne s'exécutent plus.",
+    ],
     stepsTitle: "Candidater comme intégrateur",
     steps: [
       "Candidature : société, numéro SIREN, secteurs, références.",
@@ -137,6 +146,13 @@ export const PARTNERS: Record<Locale, PartnersTexts> = {
     qualityTitle: "Quality you can verify",
     quality:
       "Every six months, a return-on-investment report is confirmed by the client, with a satisfaction score. Without confirmation, or with insufficient satisfaction, the commission is frozen. The badge is time-limited, publicly verifiable and revocable.",
+    clientTitle: "Working in your client's workspace",
+    client: [
+      "Your client remains the owner of their workspace, and they are the one who invites you.",
+      "Your access has an end date, 90 days by default. It can be renewed or removed in one click, and it stops by itself on the set date.",
+      "You see the structure and data of the workspace so you can work, but you can neither export the data nor invite anyone.",
+      "What you built stays with the client after you leave. Agent routines you created are kept, but no longer run.",
+    ],
     stepsTitle: "Applying as an integrator",
     steps: [
       "Application: company, company registration number, sectors, references.",
@@ -212,6 +228,13 @@ export const PARTNERS: Record<Locale, PartnersTexts> = {
     qualityTitle: "Qualität, die sich prüfen lässt",
     quality:
       "Alle sechs Monate bestätigt der Kunde einen Bericht zum Return on Investment samt Zufriedenheitswert. Ohne Bestätigung oder bei zu geringer Zufriedenheit wird die Provision eingefroren. Das Abzeichen ist befristet, öffentlich überprüfbar und widerrufbar.",
+    clientTitle: "Beim Kunden arbeiten",
+    client: [
+      "Ihr Kunde bleibt Inhaber seines Bereichs, und er lädt Sie ein.",
+      "Ihr Zugang hat ein Enddatum, standardmäßig nach 90 Tagen. Er lässt sich mit einem Klick verlängern oder entziehen und endet zum festgelegten Datum von selbst.",
+      "Sie sehen Struktur und Daten des Bereichs, um arbeiten zu können, können aber weder Daten exportieren noch jemanden einladen.",
+      "Was Sie aufgebaut haben, bleibt nach Ihrem Ausscheiden beim Kunden. Von Ihnen angelegte Agenten-Routinen bleiben erhalten, werden aber nicht mehr ausgeführt.",
+    ],
     stepsTitle: "Als Integrator bewerben",
     steps: [
       "Bewerbung: Unternehmen, Handelsregisternummer, Branchen, Referenzen.",
@@ -287,6 +310,13 @@ export const PARTNERS: Record<Locale, PartnersTexts> = {
     qualityTitle: "Una calidad verificable",
     quality:
       "Cada semestre, el cliente confirma un informe de retorno de la inversión con una nota de satisfacción. Sin confirmación o con una satisfacción insuficiente, la comisión se congela. La insignia tiene vigencia limitada, es verificable públicamente y revocable.",
+    clientTitle: "Trabajar en el espacio de su cliente",
+    client: [
+      "Su cliente sigue siendo el propietario de su espacio, y es él quien le invita.",
+      "Su acceso tiene una fecha de fin, 90 días por defecto. Se renueva o se retira con un clic y termina solo en la fecha prevista.",
+      "Usted ve la estructura y los datos del espacio para poder trabajar, pero no puede exportar los datos ni invitar a nadie.",
+      "Lo que ha construido se queda con el cliente cuando usted se va. Las rutinas de agentes que haya creado se conservan, pero dejan de ejecutarse.",
+    ],
     stepsTitle: "Candidatura como integrador",
     steps: [
       "Candidatura: empresa, número de registro, sectores, referencias.",
@@ -362,6 +392,13 @@ export const PARTNERS: Record<Locale, PartnersTexts> = {
     qualityTitle: "Una qualità verificabile",
     quality:
       "Ogni semestre il cliente conferma un rapporto sul ritorno dell'investimento, con un voto di soddisfazione. Senza conferma o con soddisfazione insufficiente, la commissione viene congelata. Il badge ha durata limitata, è verificabile pubblicamente e revocabile.",
+    clientTitle: "Lavorare nello spazio del cliente",
+    client: [
+      "Il cliente resta proprietario del suo spazio ed è lui a invitarti.",
+      "Il tuo accesso ha una data di fine, 90 giorni per impostazione predefinita. Si rinnova o si revoca con un clic e termina da solo alla data prevista.",
+      "Vedi la struttura e i dati dello spazio per poter lavorare, ma non puoi esportare i dati né invitare nessuno.",
+      "Quello che hai costruito resta al cliente dopo la tua uscita. Le routine degli agenti che hai creato vengono conservate, ma non vengono più eseguite.",
+    ],
     stepsTitle: "Candidarsi come integratore",
     steps: [
       "Candidatura: società, numero di registrazione, settori, referenze.",
@@ -437,6 +474,13 @@ export const PARTNERS: Record<Locale, PartnersTexts> = {
     qualityTitle: "確認できる品質",
     quality:
       "半年ごとに、お客様が投資対効果のレポートと満足度を確認します。確認がない場合や満足度が不十分な場合、コミッションは凍結されます。バッジには有効期間があり、公開で確認でき、取り消すこともできます。",
+    clientTitle: "お客様のスペースで作業する",
+    client: [
+      "スペースの所有者はお客様のままで、お客様があなたを招待します。",
+      "アクセスには終了日があり、初期設定は90日です。ワンクリックで更新または解除でき、予定の日に自動で終了します。",
+      "作業のためにスペースの構成とデータを閲覧できますが、データのエクスポートや他の人の招待はできません。",
+      "あなたが作ったものは、離れた後もお客様のもとに残ります。あなたが作成したエージェントのルーティンは保存されますが、実行されなくなります。",
+    ],
     stepsTitle: "インテグレーターとして応募する",
     steps: [
       "応募：会社名、登記番号、対象業種、実績。",
@@ -512,6 +556,13 @@ export const PARTNERS: Record<Locale, PartnersTexts> = {
     qualityTitle: "Качество, которое можно проверить",
     quality:
       "Раз в полгода клиент подтверждает отчёт о возврате инвестиций с оценкой удовлетворённости. Без подтверждения или при недостаточной удовлетворённости комиссия замораживается. Значок действует ограниченное время, публично проверяется и может быть отозван.",
+    clientTitle: "Работа в пространстве клиента",
+    client: [
+      "Клиент остаётся владельцем своего пространства, и именно он вас приглашает.",
+      "У вашего доступа есть дата окончания, по умолчанию 90 дней. Его можно продлить или отозвать одним щелчком, а в назначенную дату он прекращается сам.",
+      "Вы видите структуру и данные пространства, чтобы работать, но не можете ни экспортировать данные, ни приглашать кого-либо.",
+      "Всё, что вы построили, остаётся у клиента после вашего ухода. Созданные вами расписания агентов сохраняются, но больше не выполняются.",
+    ],
     stepsTitle: "Заявка интегратора",
     steps: [
       "Заявка: компания, регистрационный номер, отрасли, примеры работ.",
@@ -587,6 +638,13 @@ export const PARTNERS: Record<Locale, PartnersTexts> = {
     qualityTitle: "Doğrulanabilir kalite",
     quality:
       "Her altı ayda bir müşteri, memnuniyet puanıyla birlikte bir yatırım getirisi raporunu onaylar. Onay yoksa ya da memnuniyet yetersizse komisyon dondurulur. Rozet süreli, herkese açık olarak doğrulanabilir ve geri alınabilir.",
+    clientTitle: "Müşterinizin çalışma alanında çalışmak",
+    client: [
+      "Müşteriniz çalışma alanının sahibi olarak kalır ve sizi davet eden odur.",
+      "Erişiminizin bir bitiş tarihi vardır; varsayılan süre 90 gündür. Tek tıkla yenilenir ya da kaldırılır ve belirlenen tarihte kendiliğinden sona erer.",
+      "Çalışabilmeniz için alanın yapısını ve verilerini görürsünüz, ancak verileri dışa aktaramaz ve kimseyi davet edemezsiniz.",
+      "Kurduklarınız siz ayrıldıktan sonra müşteride kalır. Oluşturduğunuz ajan rutinleri saklanır, ancak artık çalışmaz.",
+    ],
     stepsTitle: "Entegratör olarak başvuru",
     steps: [
       "Başvuru: şirket, sicil numarası, sektörler, referanslar.",
@@ -662,6 +720,13 @@ export const PARTNERS: Record<Locale, PartnersTexts> = {
     qualityTitle: "Якість, яку можна перевірити",
     quality:
       "Раз на пів року клієнт підтверджує звіт про віддачу від інвестицій з оцінкою задоволеності. Без підтвердження або за недостатньої задоволеності комісія заморожується. Значок діє обмежений час, публічно перевіряється і може бути відкликаний.",
+    clientTitle: "Робота в просторі клієнта",
+    client: [
+      "Клієнт залишається власником свого простору, і саме він вас запрошує.",
+      "Ваш доступ має дату завершення, типово 90 днів. Його можна поновити або скасувати одним клацанням, а в призначену дату він припиняється сам.",
+      "Ви бачите структуру й дані простору, щоб працювати, але не можете ні експортувати дані, ні запрошувати будь-кого.",
+      "Усе, що ви побудували, залишається клієнтові після вашого відходу. Створені вами розклади агентів зберігаються, але більше не виконуються.",
+    ],
     stepsTitle: "Заявка інтегратора",
     steps: [
       "Заявка: компанія, реєстраційний номер, галузі, приклади робіт.",
@@ -737,6 +802,13 @@ export const PARTNERS: Record<Locale, PartnersTexts> = {
     qualityTitle: "可验证的质量",
     quality:
       "每半年，客户会确认一份投资回报报告并给出满意度评分。未经确认或满意度不足时，佣金将被冻结。徽章有有效期，可公开验证，也可被撤销。",
+    clientTitle: "在客户的空间中工作",
+    client: [
+      "空间仍归客户所有，由客户邀请您加入。",
+      "您的访问权限设有结束日期，默认为 90 天。可一键续期或撤销，到期自动停止。",
+      "为完成工作，您可以看到空间的结构和数据，但不能导出数据，也不能邀请他人。",
+      "您搭建的内容在您离开后仍归客户所有。您创建的智能体定时任务会保留，但不再运行。",
+    ],
     stepsTitle: "以集成商身份申请",
     steps: [
       "提交申请：公司、注册号、行业、案例。",

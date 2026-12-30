@@ -68,6 +68,13 @@ const breadcrumbs = [
     </section>
 
     <section class="mt-14">
+      <h2 class="text-2xl font-medium">{texts.clientTitle}</h2>
+      <ul class="mt-4 grid list-disc gap-2 pl-5 text-[var(--fg-muted)]">
+        {texts.client.map((item) => <li>{item}</li>)}
+      </ul>
+    </section>
+
+    <section class="mt-14">
       <h2 class="text-2xl font-medium">{texts.stepsTitle}</h2>
       <ol class="mt-4 grid list-decimal gap-2 pl-5 text-[var(--fg-muted)]">
         {texts.steps.map((step) => <li>{step}</li>)}
