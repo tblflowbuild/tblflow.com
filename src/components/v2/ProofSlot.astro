@@ -1,0 +1,23 @@
+---
+/**
+ * Slot for a real customer case. Renders nothing until `proof` is provided
+ * (no invented figures or testimonials): the data lands in V2Extra.proofCase.
+ */
+import type { V2Extra } from '@/data/v2/types';
+
+interface Props {
+  proof?: V2Extra['proofCase'];
+}
+
+const { proof } = Astro.props;
+---
+
+{proof && (
+  <section class="mx-auto max-w-6xl border-t border-[var(--border)] px-4 py-16 sm:px-6">
+    <figure class="card p-6">
+      <blockquote class="text-lg">{proof.quote}</blockquote>
+      <figcaption class="mt-3 text-sm text-[var(--fg-muted)]">{proof.attribution}</figcaption>
+      {proof.result && <p class="mt-3 font-medium">{proof.result}</p>}
+    </figure>
+  </section>
+)}

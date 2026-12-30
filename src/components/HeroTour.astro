@@ -26,9 +26,13 @@ interface Props {
    * the home keeps three views). Labels and the scene text come with it.
    */
   moreViews?: { labels: [string, string, string]; p: string; alt: string };
+  /** Accessible name of the view tabs group (/v2); without it the group stays unnamed. */
+  viewsLabel?: string;
+  /** Accessible name of the whole carousel (/v2). */
+  label?: string;
 }
 
-const { locale, moreViews } = Astro.props;
+const { locale, moreViews, viewsLabel, label } = Astro.props;
 const base = HERO_TOUR[locale];
 const t = moreViews
   ? {
@@ -92,7 +96,8 @@ const AGENT_END = ['wait', 'done', 'done'] as const;
 const LOG_TIMES = ['09:00', '09:01', '09:04', '09:07'];
 ---
 
-<div class="ht" data-ht data-ht-more={moreViews ? '' : undefined}>
+<div class="ht-cq">
+<div class="ht" data-ht data-ht-more={moreViews ? '' : undefined} role={label ? 'group' : undefined} aria-label={label}>
   {SCENES.map((i) => <input type="radio" name="hero-tour" id={`ht-r${i}`} class="ht-radio sr-only" checked={i === 0} />)}
 
   <div class="ht-window tf-app text-left">
@@ -172,7 +177,7 @@ const LOG_TIMES = ['09:00', '09:01', '09:04', '09:07'];
         {/* 2. Tables: the same invoices as a grid, a kanban board and a form. */}
         <div class="ht-scene ht-s1" data-i="1" data-view="0">
           <p class="sr-only">{t.scenes[1].alt}</p>
-          <div class="ht-views">
+          <div class="ht-views" role={viewsLabel ? 'group' : undefined} aria-label={viewsLabel}>
             {
               t.views.map((view, i) => (
                 <button type="button" class="ht-view-tab" data-view-tab={i} aria-pressed={i === 0 ? 'true' : 'false'}>
@@ -365,6 +370,7 @@ const LOG_TIMES = ['09:00', '09:01', '09:04', '09:07'];
     </div>
   </div>
 </div>
+</div>
 
 <script>
   /** Durations: a scene stays at least long enough to read its text, and never under 10 s. */
@@ -374,7 +380,9 @@ const LOG_TIMES = ['09:00', '09:01', '09:04', '09:07'];
   /** Rough length of each scene's animation, so the progress bar matches it. */
   const ANIM_MS = [4300, 8300, 7000, 4800, 2300];
   /** Extra time of the tables scene when it also plays gallery, calendar and Gantt. */
-  const MORE_VIEWS_MS = 8500;
+  const MORE_VIEWS_MS = 13_000;
+  /** How long each extra view stays up before the next one, so it can be read. */
+  const VIEW_HOLD_MS = 2200;
 
   type Alive = () => boolean;
   const sleep = (ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, ms));
@@ -395,8 +403,23 @@ const LOG_TIMES = ['09:00', '09:01', '09:04', '09:07'];
         tab.setAttribute('aria-pressed', String(tab.dataset.viewTab === String(view)));
       });
     };
-    all<HTMLButtonElement>(tables, '[data-view-tab]').forEach((tab) => {
-      tab.addEventListener('click', () => setView(Number(tab.dataset.viewTab)));
+    /** Set below once the player exists; choosing a view takes control away from the automatic tour. */
+    let onViewPick: () => void = () => {};
+    const viewTabs = all<HTMLButtonElement>(tables, '[data-view-tab]');
+    viewTabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => {
+        onViewPick();
+        setView(i);
+      });
+      // Arrow keys, Home and End move between the view tabs, like the five scene tabs.
+      tab.addEventListener('keydown', (event) => {
+        const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+        const next = event.key === 'Home' ? 0 : event.key === 'End' ? viewTabs.length - 1 : step === undefined ? -1 : (i + step + viewTabs.length) % viewTabs.length;
+        if (next < 0) return;
+        event.preventDefault();
+        viewTabs[next].focus();
+        viewTabs[next].click();
+      });
     });
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
@@ -460,7 +483,7 @@ const LOG_TIMES = ['09:00', '09:01', '09:04', '09:07'];
             el.classList.add('is-show');
             await sleep(260);
           }
-          await sleep(900);
+          await sleep(VIEW_HOLD_MS);
         }
         await sleep(300);
         if (alive()) setView(0);
@@ -585,6 +608,15 @@ const LOG_TIMES = ['09:00', '09:01', '09:04', '09:07'];
       }
     }
 
+    onViewPick = () => {
+      // Pause, and show every view's items at once: the animation stops half way.
+      auto = false;
+      generation++;
+      all(tables, '.ht-row, .ht-kc, .ht-pop').forEach((el) => el.classList.add('is-show'));
+      all(tables, '.ht-fld').forEach((el) => el.classList.remove('is-on'));
+      refresh();
+    };
+
     const takeOver = (i: number) => {
       auto = false;
       void goTo(i);
@@ -629,6 +661,10 @@ const LOG_TIMES = ['09:00', '09:01', '09:04', '09:07'];
 </script>
 
 <style is:global>
+  /* The layout follows the width of the carousel's own column, not the screen: 720px is where the home (whole page width) switched at 768px. */
+  .ht-cq {
+    container: ht / inline-size;
+  }
   /* Accent for selection states: the app's violet (resource-interface), lighter on dark. */
   .ht {
     --ht-accent: #6f4de0;
@@ -680,6 +716,15 @@ const LOG_TIMES = ['09:00', '09:01', '09:04', '09:07'];
     }
     .ht-tab__l {
       display: inline;
+    }
+  }
+  /* In a narrow column (the /v2 hero) the numbers stay, whatever the screen. */
+  @container ht (max-width: 719.98px) {
+    .ht-tab__n {
+      display: inline;
+    }
+    .ht-tab__l {
+      display: none;
     }
   }
   :is(#ht-r0:checked ~ .ht-window label[for='ht-r0'], #ht-r1:checked ~ .ht-window label[for='ht-r1'], #ht-r2:checked ~ .ht-window label[for='ht-r2'], #ht-r3:checked ~ .ht-window label[for='ht-r3'], #ht-r4:checked ~ .ht-window label[for='ht-r4']) {
@@ -743,7 +788,7 @@ const LOG_TIMES = ['09:00', '09:01', '09:04', '09:07'];
     gap: 14px;
     padding: 1.25rem;
   }
-  @media (min-width: 768px) {
+  @container ht (min-width: 720px) {
     .ht-stage {
       grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
       grid-template-areas: 'head canvas' 'body canvas';
@@ -808,9 +853,15 @@ const LOG_TIMES = ['09:00', '09:01', '09:04', '09:07'];
     background: var(--tf-grid-bg);
     touch-action: pan-y;
   }
-  @media (min-width: 768px) {
+  @container ht (min-width: 720px) {
     .ht-canvas {
       aspect-ratio: 16 / 11;
+    }
+  }
+  /* /v2 hero: between a phone and the side-by-side layout (a half-width column) the illustration is wider than tall, with the text still above it. */
+  @container ht (min-width: 480px) and (max-width: 719.98px) {
+    .ht[data-ht-more] .ht-canvas {
+      aspect-ratio: 5 / 4;
     }
   }
   .ht-scene {
@@ -844,7 +895,7 @@ const LOG_TIMES = ['09:00', '09:01', '09:04', '09:07'];
     animation: ht-drift 5s ease-in-out infinite alternate;
     animation-delay: var(--d);
   }
-  @media (max-width: 767px) {
+  @container ht (max-width: 719.98px) {
     .ht-tile {
       width: 14%;
     }
@@ -1172,7 +1223,7 @@ const LOG_TIMES = ['09:00', '09:01', '09:04', '09:07'];
 
   /* Gallery, calendar and Gantt views (/v2 only). Six view tabs take two
      rows on a phone, so the views start below the second row there. */
-  @media (max-width: 639px) {
+  @container ht (max-width: 639px) {
     .ht[data-ht-more] .ht-s1 .ht-view {
       top: calc(5% + 62px);
     }
@@ -1392,7 +1443,7 @@ const LOG_TIMES = ['09:00', '09:01', '09:04', '09:07'];
     display: grid;
     gap: 8px;
   }
-  @media (max-width: 767px) {
+  @container ht (max-width: 719.98px) {
     .ht-pv {
       width: 12%;
     }

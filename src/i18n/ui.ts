@@ -64,7 +64,7 @@ export const ui = {
     'pricing.custom': 'Auf Anfrage',
     'pricing.cta': 'Loslegen',
     'pricing.cta.enterprise': 'Kontakt aufnehmen',
-    'pricing.popular': 'Am beliebtesten',
+    'pricing.popular': 'Empfohlen',
     'pricing.compare': 'Tarife im Detail vergleichen',
     'pricing.selfhost.title': 'Selbst hosten?',
     'pricing.selfhost.body':
@@ -229,7 +229,7 @@ export const ui = {
     'pricing.custom': 'Custom',
     'pricing.cta': 'Get started',
     'pricing.cta.enterprise': 'Contact us',
-    'pricing.popular': 'Most popular',
+    'pricing.popular': 'Recommended',
     'pricing.compare': 'Compare plans in detail',
     'pricing.selfhost.title': 'Need to self-host?',
     'pricing.selfhost.body':
@@ -394,7 +394,7 @@ export const ui = {
     'pricing.custom': 'A medida',
     'pricing.cta': 'Empezar',
     'pricing.cta.enterprise': 'Contactar',
-    'pricing.popular': 'El más elegido',
+    'pricing.popular': 'Recomendado',
     'pricing.compare': 'Comparar planes en detalle',
     'pricing.selfhost.title': '¿Necesitas autoalojamiento?',
     'pricing.selfhost.body':
@@ -559,7 +559,7 @@ export const ui = {
     'pricing.custom': 'Sur devis',
     'pricing.cta': 'Commencer',
     'pricing.cta.enterprise': 'Nous contacter',
-    'pricing.popular': 'Le plus choisi',
+    'pricing.popular': 'Recommandé',
     'pricing.compare': 'Comparer les paliers en détail',
     'pricing.selfhost.title': 'Besoin d’auto-hébergement ?',
     'pricing.selfhost.body':
@@ -724,7 +724,7 @@ export const ui = {
     'pricing.custom': 'Su preventivo',
     'pricing.cta': 'Inizia',
     'pricing.cta.enterprise': 'Contattaci',
-    'pricing.popular': 'Il più scelto',
+    'pricing.popular': 'Consigliato',
     'pricing.compare': 'Confronta i piani in dettaglio',
     'pricing.selfhost.title': 'Serve il self-hosting?',
     'pricing.selfhost.body':
@@ -889,7 +889,7 @@ export const ui = {
     'pricing.custom': '要お問い合わせ',
     'pricing.cta': 'はじめる',
     'pricing.cta.enterprise': 'お問い合わせ',
-    'pricing.popular': '人気No.1',
+    'pricing.popular': 'おすすめ',
     'pricing.compare': 'プランを詳しく比較',
     'pricing.selfhost.title': 'セルフホストが必要ですか？',
     'pricing.selfhost.body':
@@ -1054,7 +1054,7 @@ export const ui = {
     'pricing.custom': 'По запросу',
     'pricing.cta': 'Начать',
     'pricing.cta.enterprise': 'Связаться с нами',
-    'pricing.popular': 'Самый популярный',
+    'pricing.popular': 'Рекомендуем',
     'pricing.compare': 'Сравнить тарифы подробно',
     'pricing.selfhost.title': 'Нужен self-hosting?',
     'pricing.selfhost.body':
@@ -1219,7 +1219,7 @@ export const ui = {
     'pricing.custom': 'Teklif alın',
     'pricing.cta': 'Başla',
     'pricing.cta.enterprise': 'Bize ulaşın',
-    'pricing.popular': 'En çok tercih edilen',
+    'pricing.popular': 'Önerilen',
     'pricing.compare': 'Planları ayrıntılı karşılaştır',
     'pricing.selfhost.title': 'Kendi sunucunuzda mı barındırmak istiyorsunuz?',
     'pricing.selfhost.body':
@@ -1384,7 +1384,7 @@ export const ui = {
     'pricing.custom': 'За запитом',
     'pricing.cta': 'Почати',
     'pricing.cta.enterprise': 'Зв’язатися з нами',
-    'pricing.popular': 'Найпопулярніший',
+    'pricing.popular': 'Рекомендуємо',
     'pricing.compare': 'Порівняти тарифи детально',
     'pricing.selfhost.title': 'Потрібен self-hosting?',
     'pricing.selfhost.body':
@@ -1548,7 +1548,7 @@ export const ui = {
     'pricing.custom': '定制报价',
     'pricing.cta': '开始使用',
     'pricing.cta.enterprise': '联系我们',
-    'pricing.popular': '最受欢迎',
+    'pricing.popular': '推荐',
     'pricing.compare': '详细比较各套餐',
     'pricing.selfhost.title': '需要自行部署吗？',
     'pricing.selfhost.body': '在您自己的基础设施或自有 VPC 上部署属于企业版套餐，需定制报价，解锁全部功能。',

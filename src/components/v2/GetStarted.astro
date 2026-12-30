@@ -1,0 +1,24 @@
+---
+/** "Get started in four steps". */
+import type { V2Extra } from '@/data/v2/types';
+
+interface Props {
+  start: V2Extra['start'];
+}
+
+const { start } = Astro.props;
+const mark = (i: number) => String(i + 1).padStart(2, '0');
+---
+
+<section class="mx-auto max-w-6xl border-t border-[var(--border)] px-4 py-16 sm:px-6">
+  <h2 class="text-3xl font-medium sm:text-4xl">{start.title}</h2>
+  <ol class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    {start.steps.map((step, i) => (
+      <li class="border-t border-[var(--border-strong)] pt-4">
+        <p class="font-mono text-sm text-[var(--fg-subtle)]">{mark(i)}</p>
+        <h3 class="mt-2 text-base font-medium">{step.title}</h3>
+        <p class="mt-2 text-[var(--fg-muted)]">{step.body}</p>
+      </li>
+    ))}
+  </ol>
+</section>

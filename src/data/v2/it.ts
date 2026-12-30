@@ -12,9 +12,14 @@ const copy: V2Copy = {
     title: 'I tuoi dati, processi e strumenti in un unico posto. Un’IA che propone, tu che convalidi.',
     subtitle:
       'TblFlow sostituisce l’accumulo di fogli di calcolo, strumenti isolati e doppie immissioni con un unico spazio di lavoro: tu mantieni il controllo, l’IA prepara il lavoro ripetitivo.',
-    cta: 'Prova gratis, senza carta',
+    cta: 'Prova di 14 giorni, senza carta',
     ctaSecondary: 'Prova la demo',
+    trialNote: '14 giorni di prova gratuita, senza carta.',
+    tourLabel: 'Panoramica del prodotto in cinque passaggi',
   },
+  headerCta: 'Prova di 14 giorni',
+  /** Pricing-grid buttons: one label per tier, not the hero's. */
+  tierCta: { free: 'Crea un account gratuito', pro: 'Prova di 14 giorni, senza carta', business: 'Scegli Team' },
   casesTitle: 'Quattro situazioni, dal primo giorno all’automazione',
   cases: [
     {
@@ -31,8 +36,8 @@ const copy: V2Copy = {
     },
     {
       label: 'Automatizzare',
-      title: 'Un agente prepara, tu decidi',
-      body: 'I compiti con regola semplice diventano automazioni; quelli che richiedono di leggere o scrivere vanno a un agente.',
+      title: "Il preventivo accettato crea l’ordine, senza doppia digitazione",
+      body: "Basta una regola: quando un preventivo passa ad Accettato, l’ordine viene creato e il cliente avvisato. Ciò che richiede di leggere o scrivere va a un agente.",
       points: ['Nessuna azione sensibile senza la tua convalida', 'Registro di cosa ha fatto l’agente e perché', 'Notifica al termine delle esecuzioni pianificate'],
     },
     {
@@ -55,17 +60,19 @@ const copy: V2Copy = {
   },
   techTitle: 'Per i team tecnici',
   tech: 'Ogni tabella è una vera tabella PostgreSQL, interrogabile in SQL in sola lettura. Un server MCP e un’API permettono di collegare i tuoi strumenti e assistenti. L’applicazione è costruita con NestJS e Next.js.',
+  techShort: 'Ogni tabella è una vera tabella PostgreSQL, interrogabile in SQL in sola lettura. Un server MCP e un’API permettono di collegare i tuoi strumenti e assistenti.',
+  viewTabs: { label: 'Scegli una vista', names: ['Griglia', 'Kanban', 'Modulo', 'Galleria', 'Calendario', 'Gantt'] },
   replay: "Riproduci",
   mcp: {
     connector: "TblFlow collegato (MCP)",
-    table: "Tabella · Fatture",
-    prompt: "Quali fatture sono scadute questo mese?",
-    answer: "{{n}} fatture scadute, {{total}} in totale. Preparo i solleciti secondo la vostra procedura? Nulla parte senza la vostra approvazione.",
+    table: "Tabella · Ordini",
+    prompt: "Quali ordini sono in attesa di convalida?",
+    answer: "{{n}} ordini in attesa di convalida, {{total}} in totale. Li segno come convalidati? Nulla viene modificato senza la vostra approvazione.",
   },
+  scenes: { agentTitle: "Agente «Solleciti»", autoConfirm: "Confermare l’ordine al cliente" },
   result: {
     label: "Risultato",
-    title: "Il tempo recuperato si vede sulla mappa",
-    body: "Ogni passaggio affidato a un’automazione o a un agente fa salire la quota coperta e il guadagno stimato, a partire dai vostri volumi e tariffe.",
+    title: "Il tempo recuperato, calcolato con i tuoi volumi",
   },
   views: {
     labels: ["Galleria", "Calendario", "Gantt"],
@@ -84,6 +91,7 @@ const copy: V2Copy = {
         'Self-hosting possibile (Enterprise)',
       ],
       link: 'Vedi la pagina Fiducia',
+      linksLabel: 'Per ruolo:',
     },
     tourTitle: 'Il percorso in cinque passi',
     modelChoice: 'Scegli il modello: l’IA di TblFlow, a crediti, oppure la tua chiave presso il fornitore che preferisci.',
@@ -95,7 +103,6 @@ const copy: V2Copy = {
         'I tuoi dati, esportabili nel formato PostgreSQL standard',
       ],
     },
-    example: 'Esempio fittizio: gli importi di questa schermata sono illustrativi; i tuoi si calcolano con i tuoi volumi e le tue tariffe.',
     proof: {
       title: 'Ciò che TblFlow sostituisce',
       before: 'Oggi',

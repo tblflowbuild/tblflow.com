@@ -1,0 +1,31 @@
+---
+/** Thin band of reassurance points under the hero, then the by-role links. */
+import { localePath } from '@/i18n/utils';
+import { AUDIENCE_SLUGS, SOLUTIONS } from '@/data/solutions';
+import type { Locale } from '@/config';
+import type { V2Extra } from '@/data/v2/types';
+
+interface Props {
+  locale: Locale;
+  trust: V2Extra['trust'];
+}
+
+const { locale, trust } = Astro.props;
+---
+
+<section class="border-y border-[var(--border)] bg-[var(--bg-subtle)]">
+  <div class="mx-auto max-w-[90rem] px-4 py-3 sm:px-6">
+    <ul class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-[var(--fg)] lg:gap-x-3.5 lg:text-[11px]">
+      {trust.items.map((item) => (
+        <li class="flex gap-1.5 lg:whitespace-nowrap"><span class="text-[var(--color-ai-2)] lg:hidden" aria-hidden="true">✓</span>{item}</li>
+      ))}
+      <li><a class="underline underline-offset-2" href={localePath(locale, 'trust')}>{trust.link}</a></li>
+    </ul>
+    <p class="mt-2 text-center text-xs text-[var(--fg-muted)]">
+      {trust.linksLabel}{' '}
+      {AUDIENCE_SLUGS.map((slug, i) => (
+        <Fragment>{i > 0 && ' · '}<a class="underline underline-offset-2 hover:text-[var(--fg)]" href={localePath(locale, `for/${slug}`)}>{SOLUTIONS[locale].audiences[slug].nav}</a></Fragment>
+      ))}
+    </p>
+  </div>
+</section>

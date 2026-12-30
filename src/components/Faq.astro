@@ -49,7 +49,7 @@ const t = useTranslations(locale);
           data-faq-search
           placeholder={t('faq.search')}
           autocomplete="off"
-          class="w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-raised)] px-4 py-3 text-sm outline-none focus:border-transparent"
+          class="w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-raised)] px-4 py-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fg)]"
         />
       </label>
 
@@ -58,7 +58,7 @@ const t = useTranslations(locale);
           type="button"
           data-faq-filter="all"
           aria-pressed="true"
-          class="rounded-full border border-[var(--border-strong)] px-3 py-2 text-xs font-medium transition-colors aria-pressed:bg-[var(--fg)] aria-pressed:text-[var(--bg)]"
+          class="rounded-full border border-[var(--border-strong)] px-3 py-2 text-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fg)] font-medium transition-colors aria-pressed:bg-[var(--fg)] aria-pressed:text-[var(--bg)]"
         >
           {t('faq.all')}
         </button>
@@ -68,7 +68,7 @@ const t = useTranslations(locale);
               type="button"
               data-faq-filter={category.id}
               aria-pressed="false"
-              class="rounded-full border border-[var(--border-strong)] px-3 py-2 text-xs font-medium transition-colors aria-pressed:bg-[var(--fg)] aria-pressed:text-[var(--bg)]"
+              class="rounded-full border border-[var(--border-strong)] px-3 py-2 text-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fg)] font-medium transition-colors aria-pressed:bg-[var(--fg)] aria-pressed:text-[var(--bg)]"
             >
               {category.label[locale]}
             </button>
@@ -115,7 +115,7 @@ const t = useTranslations(locale);
       }
     </ul>
 
-    <p data-faq-empty hidden class="mt-6 text-center text-sm text-[var(--fg-subtle)]">
+    <p data-faq-empty hidden role="status" class="mt-6 text-center text-sm text-[var(--fg-subtle)]">
       {t('faq.empty')}
     </p>
   </div>

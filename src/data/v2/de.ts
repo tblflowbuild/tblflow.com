@@ -12,9 +12,14 @@ const copy: V2Copy = {
     title: 'Ihre Daten, Prozesse und Tools an einem Ort. Eine KI, die vorschlägt – Sie geben frei.',
     subtitle:
       'TblFlow ersetzt den Stapel aus Tabellen, isolierten Tools und Mehrfacheingaben durch einen einzigen Arbeitsbereich: Sie behalten die Kontrolle, die KI übernimmt die wiederkehrende Arbeit.',
-    cta: 'Kostenlos testen, ohne Karte',
+    cta: '14 Tage testen, ohne Karte',
     ctaSecondary: 'Demo testen',
+    trialNote: '14 Tage kostenlos testen, ohne Kreditkarte.',
+    tourLabel: 'Produktüberblick in fünf Schritten',
   },
+  headerCta: '14 Tage testen',
+  /** Pricing-grid buttons: one label per tier, not the hero's. */
+  tierCta: { free: 'Kostenloses Konto erstellen', pro: '14 Tage testen, ohne Karte', business: 'Team wählen' },
   casesTitle: 'Vier Situationen – vom ersten Tag bis zur Automatisierung',
   cases: [
     {
@@ -31,8 +36,8 @@ const copy: V2Copy = {
     },
     {
       label: 'Automatisieren',
-      title: 'Ein Agent bereitet vor, Sie entscheiden',
-      body: 'Aufgaben mit einfacher Regel werden Automatisierungen; was Lesen oder Formulieren erfordert, geht an einen Agenten.',
+      title: "Das angenommene Angebot erzeugt den Auftrag, ohne Neuerfassung",
+      body: "Eine Regel genügt: Sobald ein Angebot auf Angenommen wechselt, wird der Auftrag angelegt und der Kunde benachrichtigt. Was Lesen oder Formulieren erfordert, geht an einen Agenten.",
       points: ['Keine sensible Aktion ohne Ihre Freigabe', 'Protokoll, was der Agent getan hat und warum', 'Benachrichtigung nach geplanten Ausführungen'],
     },
     {
@@ -55,17 +60,19 @@ const copy: V2Copy = {
   },
   techTitle: 'Für technische Teams',
   tech: 'Jede Tabelle ist eine echte PostgreSQL-Tabelle, per SQL lesend abfragbar. Ein MCP-Server und eine API binden Ihre eigenen Tools und Assistenten an. Die Anwendung ist mit NestJS und Next.js entwickelt.',
+  techShort: 'Jede Tabelle ist eine echte PostgreSQL-Tabelle, per SQL lesend abfragbar. Ein MCP-Server und eine API binden Ihre eigenen Tools und Assistenten an.',
+  viewTabs: { label: 'Ansicht wählen', names: ['Raster', 'Kanban', 'Formular', 'Galerie', 'Kalender', 'Gantt'] },
   replay: "Erneut abspielen",
   mcp: {
     connector: "TblFlow verbunden (MCP)",
-    table: "Tabelle · Rechnungen",
-    prompt: "Welche Rechnungen sind diesen Monat überfällig?",
-    answer: "{{n}} überfällige Rechnungen, insgesamt {{total}}. Soll ich Mahnungen nach Ihrem Ablauf vorbereiten? Nichts geht ohne Ihre Freigabe raus.",
+    table: "Tabelle · Aufträge",
+    prompt: "Welche Aufträge warten auf Freigabe?",
+    answer: "{{n}} Aufträge warten auf Freigabe, insgesamt {{total}}. Soll ich sie als freigegeben markieren? Ohne Ihre Zustimmung wird nichts geändert.",
   },
+  scenes: { agentTitle: "Agent „Mahnungen“", autoConfirm: "Auftrag beim Kunden bestätigen" },
   result: {
     label: "Ergebnis",
-    title: "Die gewonnene Zeit wird auf der Karte sichtbar",
-    body: "Jeder Schritt, den eine Automatisierung oder ein Agent übernimmt, erhöht den abgedeckten Anteil und den geschätzten Gewinn – auf Basis Ihrer eigenen Mengen und Sätze.",
+    title: "Die zurückgewonnene Zeit, berechnet mit Ihren Mengen",
   },
   views: {
     labels: ["Galerie", "Kalender", "Gantt"],
@@ -84,6 +91,7 @@ const copy: V2Copy = {
         'Selbsthosting möglich (Enterprise)',
       ],
       link: 'Zur Seite „Vertrauen“',
+      linksLabel: 'Nach Rolle:',
     },
     tourTitle: 'Das Vorgehen in fünf Schritten',
     modelChoice: 'Sie wählen das Modell: die TblFlow-KI mit Credits oder Ihren eigenen Schlüssel beim Anbieter Ihrer Wahl.',
@@ -95,7 +103,6 @@ const copy: V2Copy = {
         'Ihre Daten, exportierbar im Standardformat von PostgreSQL',
       ],
     },
-    example: 'Fiktives Beispiel: Die Beträge auf diesem Bildschirm dienen der Veranschaulichung; Ihre werden mit Ihren Mengen und Sätzen berechnet.',
     proof: {
       title: 'Was TblFlow ersetzt',
       before: 'Heute',

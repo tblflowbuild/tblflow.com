@@ -1,5 +1,5 @@
 ---
-import { TIERS, QUOTAS, API_RATE_LIMIT_NOTE, CARTO_FREE_NOTE, WELCOME_CREDIT_NOTE } from '@/data/pricing';
+import { TIERS, QUOTAS, type TierId, API_RATE_LIMIT_NOTE, CARTO_FREE_NOTE, WELCOME_CREDIT_NOTE } from '@/data/pricing';
 import { useTranslations } from '@/i18n/ui';
 import { SUPPORT_EMAIL, formatPrice, formatMonthlyEquivalent, type Locale } from '@/config';
 
@@ -7,13 +7,13 @@ interface Props {
   locale: Locale;
   /** The full quota grid is worth it on /pricing, too heavy on the home page. */
   showQuotas?: boolean;
-  /** One primary label across a page (/v2): replaces the signup buttons' text. */
-  signupLabel?: string;
+  /** Per-tier button override (/v2): a label and a destination for each tier named. */
+  tierCtas?: Partial<Record<TierId, { label: string; href: string }>>;
   /** Where the self-hosting panel sends; mail by default. */
   contactHref?: string;
 }
 
-const { locale, showQuotas = true, signupLabel, contactHref = `mailto:${SUPPORT_EMAIL}` } = Astro.props;
+const { locale, showQuotas = true, tierCtas, contactHref = `mailto:${SUPPORT_EMAIL}` } = Astro.props;
 const t = useTranslations(locale);
 ---
 
@@ -118,7 +118,7 @@ const t = useTranslations(locale);
           </div>
 
           <a
-            href={tier.ctaHref}
+            href={tierCtas?.[tier.id]?.href ?? tier.ctaHref}
             class:list={[
               'mt-6 block rounded-lg px-4 py-2 text-center text-sm font-medium transition-colors',
               tier.featured
@@ -126,7 +126,7 @@ const t = useTranslations(locale);
                 : 'border border-[var(--border-strong)] hover:bg-[var(--bg-subtle)]',
             ]}
           >
-            {(tier.ctaHref.includes('/auth/signup') && signupLabel) || tier.cta[locale]}
+            {tierCtas?.[tier.id]?.label ?? tier.cta[locale]}
           </a>
 
           <ul class="mt-6 space-y-3 text-sm">

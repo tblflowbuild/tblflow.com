@@ -38,17 +38,78 @@ function countUp(el: HTMLElement): void {
   }, delay);
 }
 
-function play(scene: HTMLElement): void {
+const PLAY_TIMEOUT_MS = 9000;
+
+/** Starts the choreography; resolves when the scene has settled on its final frame. */
+async function play(scene: HTMLElement): Promise<void> {
   scene.removeAttribute('data-play');
   scene.removeAttribute('data-approved');
   // Reading layout restarts the CSS animations on the next attribute change.
   void scene.offsetWidth;
   scene.setAttribute('data-play', '');
-  if (!reduced) scene.querySelectorAll<HTMLElement>('[data-count-to]').forEach(countUp);
+  if (reduced) return;
+  const counters = Array.from(scene.querySelectorAll<HTMLElement>('[data-count-to]'));
+  counters.forEach(countUp);
+  const countMs = Math.max(0, ...counters.map((el) => Number(el.dataset.countDelay ?? 0) + COUNT_MS));
+  // Looping animations (the spinner) never finish: only finite ones count.
+  const finite = scene
+    .getAnimations({ subtree: true })
+    .filter((animation) => Number.isFinite(animation.effect?.getComputedTiming().endTime ?? Infinity))
+    .map((animation) => animation.finished.catch(() => undefined));
+  const settled = Promise.all([...finite, new Promise((done) => window.setTimeout(done, countMs))]);
+  const timeout = new Promise((done) => window.setTimeout(done, PLAY_TIMEOUT_MS));
+  await Promise.race([settled, timeout]);
+}
+
+/**
+ * One scene animates at a time. A scene that enters the screen while another
+ * plays waits its turn; if it has left the screen by then, it simply shows its
+ * finished frame. "Replay" goes through the same queue.
+ */
+const queue: Array<{ scene: HTMLElement; replay: boolean }> = [];
+const onScreen = new Set<HTMLElement>();
+const seen = new WeakSet<HTMLElement>();
+let active: HTMLElement | null = null;
+
+function settle(scene: HTMLElement): void {
+  scene.removeAttribute('data-armed');
+  scene.removeAttribute('data-play');
+}
+
+function next(): void {
+  if (active) return;
+  const item = queue.shift();
+  if (!item) return;
+  const { scene, replay } = item;
+  if (!replay && !onScreen.has(scene)) {
+    settle(scene);
+    next();
+    return;
+  }
+  active = scene;
+  scene.setAttribute('data-playing', '');
+  void play(scene).then(() => {
+    scene.removeAttribute('data-playing');
+    active = null;
+    next();
+  });
+}
+
+function enqueue(scene: HTMLElement, replay: boolean): void {
+  if (scene === active || queue.some((item) => item.scene === scene)) return;
+  scene.setAttribute('data-armed', '');
+  queue.push({ scene, replay });
+  next();
 }
 
 for (const scene of scenes) {
-  scene.querySelector('[data-replay]')?.addEventListener('click', () => play(scene));
+  const replayButton = scene.querySelector<HTMLElement>('[data-replay]');
+  if (reduced) {
+    // Nothing to replay: the finished frame is already on screen.
+    replayButton?.remove();
+  } else {
+    replayButton?.addEventListener('click', () => enqueue(scene, true));
+  }
 
   scene.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach((tab) => {
     tab.addEventListener('click', () => {
@@ -68,9 +129,15 @@ if (!reduced && 'IntersectionObserver' in window) {
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        observer.unobserve(entry.target);
-        play(entry.target as HTMLElement);
+        const scene = entry.target as HTMLElement;
+        if (!entry.isIntersecting) {
+          onScreen.delete(scene);
+          continue;
+        }
+        onScreen.add(scene);
+        if (seen.has(scene)) continue;
+        seen.add(scene);
+        enqueue(scene, false);
       }
     },
     { threshold: 0.35 }
