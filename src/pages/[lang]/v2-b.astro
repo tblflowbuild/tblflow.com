@@ -1,0 +1,12 @@
+---
+import V2Page from '@/components/v2/V2Page.astro';
+import { LOCALES, type Locale } from '@/config';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const locale = Astro.params.lang as Locale;
+---
+
+<V2Page locale={locale} variant="B" />

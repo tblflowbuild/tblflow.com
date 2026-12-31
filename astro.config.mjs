@@ -55,8 +55,8 @@ export default defineConfig({
       // gave it a bogus hreflang cluster alongside the real /fr and /en entries.
       filter: (page) => {
         const path = new URL(page).pathname.replace(/\/$/, '');
-        // /v2 is a noindex presentation page, not meant to be discovered.
-        return path !== '' && !path.includes('/404') && !path.endsWith('/v2');
+        // /v2 and /v2-b are noindex presentation page, not meant to be discovered.
+        return path !== '' && !path.includes('/404') && !path.endsWith('/v2') && !path.endsWith('/v2-b');
       },
     }),
     // French non-breaking spaces (before ? ! ; :, inside « », before € and %),
